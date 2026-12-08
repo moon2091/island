@@ -10,6 +10,7 @@ import {
   PhoneCall,
   Utensils,
 } from 'lucide-react';
+import { trackEvent } from '../utils/analytics';
 
 const GOOGLE_FORM_ACTION_URL =
   'https://docs.google.com/forms/d/e/1FAIpQLSdjw17xkfaTaEbOj8R1lFnAXB0Z_K1oVMfdcvjP7vJxHeKfbw/formResponse';
@@ -110,6 +111,14 @@ export function BookingModal({
           'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8',
         },
         body: params.toString(),
+      });
+
+      trackEvent('booking_form_submit', {
+        tour_name: 'Char Hare Winter Special Eco-Tour',
+        tour_date: tourDate,
+        guests: guestSelection,
+        value: estimatedTotalBdt,
+        currency: 'BDT',
       });
 
       setStep('confirmed');

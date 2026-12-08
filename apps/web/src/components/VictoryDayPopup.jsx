@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { X, MessageCircle } from 'lucide-react';
+import { trackEvent } from '../utils/analytics';
 
 // Auto-expires after 16 December 2026, 11:59:59 PM Bangladesh Time (UTC+6)
 const AD_EXPIRY_DATE = new Date('2026-12-16T23:59:59+06:00');
@@ -70,7 +71,10 @@ export function VictoryDayPopup() {
           href={WHATSAPP_16DEC_URL}
           target="_blank"
           rel="noreferrer"
-          onClick={handleClose}
+          onClick={() => {
+            trackEvent('ad_16dec_popup_click', { campaign: '16_dec_victory_day_special' });
+            handleClose();
+          }}
           className="block group"
           title="Click to book 16 December Special Package on WhatsApp"
         >

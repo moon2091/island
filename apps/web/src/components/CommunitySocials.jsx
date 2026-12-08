@@ -6,6 +6,7 @@ import {
   ExternalLink,
   QrCode,
 } from 'lucide-react';
+import { trackEvent } from '../utils/analytics';
 
 const WHATSAPP_COMMUNITY_URL =
   'https://chat.whatsapp.com/KfL57wvJKvQBmF0V4LkP34?s=cl&p=i&iam=2';
@@ -72,6 +73,7 @@ export function CommunitySocials() {
                   href={WHATSAPP_COMMUNITY_URL}
                   target="_blank"
                   rel="noreferrer"
+                  onClick={() => trackEvent('whatsapp_community_join_click', { location: 'community_section' })}
                   className="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-[#25D366] hover:bg-[#20ba59] text-emerald-950 font-black text-sm flex items-center justify-center gap-2 shadow-lg transition-transform active:scale-95"
                 >
                   <MessageCircle className="w-4 h-4 fill-emerald-950" />

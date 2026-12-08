@@ -15,6 +15,7 @@ import {
   UserCheck,
 } from 'lucide-react';
 import { WINTER_ECO_TOUR } from '../data/seedCampsites';
+import { trackEvent } from '../utils/analytics';
 
 export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
   const formattedPrice =
@@ -228,7 +229,10 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
 
                 {/* Primary Book Button */}
                 <button
-                  onClick={onBookTour}
+                  onClick={() => {
+                    trackEvent('book_tour_click', { source: 'winter_ecotour_card', value: 2500, currency: 'BDT' });
+                    onBookTour();
+                  }}
                   className="w-full py-3.5 bg-campfire hover:bg-campfire-hover text-white rounded-2xl font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg transition-transform active:scale-98"
                 >
                   <Flame className="w-4 h-4 fill-white" />

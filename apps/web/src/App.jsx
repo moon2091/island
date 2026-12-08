@@ -7,6 +7,7 @@ import { FeaturedVideos } from './components/FeaturedVideos';
 import { TravelArticles } from './components/TravelArticles';
 import { WinterEcoTour } from './components/WinterEcoTour';
 import { CommunitySocials } from './components/CommunitySocials';
+import { RegionalSeoGuide } from './components/RegionalSeoGuide';
 import { VictoryDayPopup } from './components/VictoryDayPopup';
 import { Footer } from './components/Footer';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
@@ -185,6 +186,9 @@ export function App() {
             <div id="travel-guides">
               <TravelArticles />
             </div>
+
+            {/* Authentic Regional Destination Hub & Traveler FAQ (SEO) */}
+            <RegionalSeoGuide />
           </div>
         )}
       </main>

@@ -36,6 +36,44 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
   const [showVictoryDetails, setShowVictoryDetails] = useState(false);
   const [mapModalOpen, setMapModalOpen] = useState(false);
 
+  const mealVisuals = [
+    {
+      image: '/images/menu/meal-1.jpg',
+      badge: 'MEAL 01 • SNACKS',
+      pill: 'Trawler Snacks',
+      pillClass: 'bg-campfire text-white',
+      borderClass: 'border-b-[#D5B594]',
+    },
+    {
+      image: '/images/menu/meal-2.jpg',
+      badge: 'MEAL 02 • LUNCH',
+      pill: 'Royal Feast',
+      pillClass: 'bg-olive-800 text-white',
+      borderClass: 'border-b-[#AFC3AE]',
+    },
+    {
+      image: '/images/menu/meal-3.jpg',
+      badge: 'MEAL 03 • BBQ',
+      pill: 'Beach BBQ Night',
+      pillClass: 'bg-campfire text-white',
+      borderClass: 'border-b-[#D49F82]',
+    },
+    {
+      image: '/images/menu/meal-4.jpg',
+      badge: 'MEAL 04 • DINNER',
+      pill: 'Starry Dinner',
+      pillClass: 'bg-sand-50 text-nature-950',
+      borderClass: 'border-b-[#A5BEB9]',
+    },
+    {
+      image: '/images/menu/meal-5.jpg',
+      badge: 'MEAL 05 • BREAKFAST',
+      pill: 'Hilsa Khichuri',
+      pillClass: 'bg-campfire-sunset text-nature-950',
+      borderClass: 'border-b-[#D7BE8E]',
+    },
+  ];
+
   const realGallery = [
     {
       src: '/images/real/char-hare-beach-clean.jpg',
@@ -734,6 +772,79 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
           </div>
         </div>
 
+        {/* 3. Compact 5-Column Vertical Illustrated Royal Menu Cards (Saves Space!) */}
+        <div className="mb-12">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+            <div>
+              <span className="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.2em] text-campfire">
+                <Utensils className="w-3.5 h-3.5" />
+                <span>ALL 5 MEALS INCLUDED • ৫ বেলার সম্পূর্ণ খাবার</span>
+              </span>
+              <h2 className="font-serif text-2xl sm:text-3xl font-extrabold text-nature-950 mt-1">
+                🍽️ রাজকীয় খাবারের মেনু (All 5 Meals Included)
+              </h2>
+            </div>
+            <span className="text-xs text-stone-600 font-semibold">
+              ১টি স্ন্যাকস • ১টি চিকেন BBQ • ২টি প্রধান খাবার • ১টি রাজকীয় নাস্তা
+            </span>
+          </div>
+
+          {/* Mobile: Horizontal Snap Strip | Desktop: Compact Single-Row 5 Vertical Illustrated Cards */}
+          <div className="flex lg:grid lg:grid-cols-5 gap-4 overflow-x-auto lg:overflow-visible pb-3 lg:pb-0 snap-x snap-mandatory no-scrollbar">
+            {WINTER_ECO_TOUR.royal_menu.map((course, idx) => {
+              const vis = mealVisuals[idx] || mealVisuals[0];
+              return (
+                <Tilt3DCard
+                  key={course.slot}
+                  maxTilt={5}
+                  className={`snap-center shrink-0 w-[230px] sm:w-[240px] lg:w-auto min-h-[370px] rounded-[34px] overflow-hidden relative flex flex-col justify-between border border-white/85 border-b-[5px] ${vis.borderClass} shadow-[0_20px_38px_-14px_rgba(45,33,20,0.24)] bg-sand-50`}
+                >
+                  {/* Full-Bleed Vertical Colorful Illustration */}
+                  <img
+                    src={vis.image}
+                    alt={`${course.slot} — ${course.en_slot}`}
+                    className="absolute inset-0 w-full h-full object-cover"
+                    loading="lazy"
+                  />
+                  {/* Soft Pastel Top Readability Wash (Preserves Open Sky Aesthetic) */}
+                  <div className="absolute inset-x-0 top-0 h-[56%] bg-gradient-to-b from-[#FFF9F0]/90 via-[#FFF9F0]/75 to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#1B2217]/65 to-transparent" />
+
+                  {/* Top Centered Editorial Header & Menu Items */}
+                  <div className="relative z-10 px-4 pt-5 pb-2 text-center">
+                    <div className="text-[9px] font-black uppercase tracking-[0.2em] text-campfire">
+                      {vis.badge}
+                    </div>
+                    <h3 className="font-serif text-base sm:text-[17px] font-extrabold text-nature-950 leading-snug mt-1">
+                      {course.slot}
+                    </h3>
+                    <ul className="mt-2.5 space-y-1 text-left bg-white/65 backdrop-blur-sm rounded-2xl px-3 py-2 border border-white/80 shadow-sm">
+                      {course.items.map((food) => (
+                        <li
+                          key={food}
+                          className="text-[11px] text-nature-950 font-bold leading-snug flex items-start gap-1.5"
+                        >
+                          <span className="text-campfire shrink-0">&bull;</span>
+                          <span>{food}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* Bottom Centered Pill Tag (Exact Vertical Banner Reference Style) */}
+                  <div className="relative z-10 px-4 pb-4 flex justify-center">
+                    <span
+                      className={`px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-[0.14em] shadow-md ${vis.pillClass}`}
+                    >
+                      {vis.pill}
+                    </span>
+                  </div>
+                </Tilt3DCard>
+              );
+            })}
+          </div>
+        </div>
+
         {/* Main 2-Column Content Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
           {/* Left Column (2 spans): Itinerary + Royal Menu */}
@@ -775,56 +886,6 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
                         {item.detail}
                       </p>
                     </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* 2. Royal 5-Stage Meal Plan */}
-            <div className="bg-sand-50 rounded-[28px] p-5 sm:p-8 border border-sand-300 shadow-card">
-              <div className="flex items-center gap-3 mb-6">
-                <div className="w-11 h-11 rounded-2xl bg-terracotta-100 text-campfire flex items-center justify-center shrink-0">
-                  <Utensils className="w-5 h-5" />
-                </div>
-                <div>
-                  <h3 className="font-serif text-xl sm:text-2xl font-extrabold text-nature-950">
-                    🍽️ রাজকীয় খাবারের মেনু (All 5 Meals Included)
-                  </h3>
-                  <p className="text-xs text-stone-500">
-                    ১টি স্ন্যাকস, ১টি প্রিমিয়াম বারবিকিউ, ২টি প্রধান খাবার ও ১টি রাজকীয় নাস্তা — সব প্যাকেজের অন্তর্ভুক্ত
-                  </p>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {WINTER_ECO_TOUR.royal_menu.map((course, index) => (
-                  <div
-                    key={course.slot}
-                    className={`rounded-2xl p-4 border ${
-                      index === 1
-                        ? 'sm:col-span-2 bg-gradient-to-br from-nature-100/70 to-sand-50 border-nature-200'
-                        : 'bg-white/80 border-sand-200'
-                    }`}
-                  >
-                    <div className="flex items-center justify-between gap-2 mb-2">
-                      <span className="font-extrabold text-sm text-nature-950">
-                        {course.slot}
-                      </span>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-stone-500 bg-sand-50 px-2.5 py-0.5 rounded-full border border-sand-300">
-                        {course.en_slot}
-                      </span>
-                    </div>
-                    <ul className="space-y-1.5">
-                      {course.items.map((food) => (
-                        <li
-                          key={food}
-                          className="text-xs sm:text-sm text-stone-700 flex items-start gap-2"
-                        >
-                          <CheckCircle2 className="w-3.5 h-3.5 text-olive-700 shrink-0 mt-0.5" />
-                          <span>{food}</span>
-                        </li>
-                      ))}
-                    </ul>
                   </div>
                 ))}
               </div>

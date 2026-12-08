@@ -8,11 +8,13 @@ import { TravelArticles } from './components/TravelArticles';
 import { WinterEcoTour } from './components/WinterEcoTour';
 import { CommunitySocials } from './components/CommunitySocials';
 import { RegionalSeoGuide } from './components/RegionalSeoGuide';
+import { DestinationLandingPage } from './components/DestinationLandingPage';
 import { VictoryDayPopup } from './components/VictoryDayPopup';
 import { Footer } from './components/Footer';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { fetchCampsites, fetchDestinations } from './api/client';
 import { SEED_CAMPSITES } from './data/seedCampsites';
+import { getSeoPageByPath } from './data/seoPages';
 
 const STORAGE_WISHLIST_KEY = 'island_camping_wishlist';
 
@@ -44,9 +46,34 @@ export function App() {
   const [showWishlistOnly, setShowWishlistOnly] = useState(false);
 
   // Active view states
+  const [currentPath, setCurrentPath] = useState(
+    () => (typeof window !== 'undefined' ? window.location.pathname : '/')
+  );
   const [activeCampsite, setActiveCampsite] = useState(null);
   const [bookingPayload, setBookingPayload] = useState(null);
   const [showLogistics, setShowLogistics] = useState(false);
+
+  // Sync browser back/forward navigation for dedicated SEO landing pages
+  useEffect(() => {
+    const onPopState = () => {
+      setCurrentPath(window.location.pathname || '/');
+      setActiveCampsite(null);
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  const navigateToPath = (path) => {
+    const target = path || '/';
+    if (typeof window !== 'undefined' && window.location.pathname !== target) {
+      window.history.pushState({}, '', target);
+    }
+    setCurrentPath(target);
+    setActiveCampsite(null);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const activeSeoPage = getSeoPageByPath(currentPath);
 
   // Load initial data once
   useEffect(() => {
@@ -90,11 +117,10 @@ export function App() {
 
   // Navigation helpers
   const handleNavigateHome = () => {
-    setActiveCampsite(null);
+    navigateToPath('/');
     setShowWishlistOnly(false);
     setSelectedDestination('All');
     setSelectedCategory('All Camps');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleOpenWinterBooking = () => {
@@ -116,12 +142,17 @@ export function App() {
   };
 
   const handleSelectFooterDestination = (destName) => {
-    if (destName === 'Char Hare' || destName === 'Char Heyar') {
-      setActiveCampsite(null);
-      setTimeout(() => {
-        const el = document.getElementById('winter-eco-tour');
-        if (el) el.scrollIntoView({ behavior: 'smooth' });
-      }, 60);
+    const slugMap = {
+      'Char Hare': '/char-hare',
+      'Char Heyar': '/char-hare',
+      'Char Montaz': '/char-montaz',
+      'Shonar Char': '/shonar-char',
+      'Char Kukri Mukri': '/char-kukri-mukri',
+      'Jahaj Mara': '/jahajmara',
+      Jahajmara: '/jahajmara',
+    };
+    if (slugMap[destName]) {
+      navigateToPath(slugMap[destName]);
       return;
     }
     const pool = campsites.length ? campsites : SEED_CAMPSITES;
@@ -152,7 +183,16 @@ export function App() {
 
       {/* Main Content Area */}
       <main className="flex-1">
-        {activeCampsite ? (
+        {activeSeoPage ? (
+          /* Dedicated Regional SEO Landing Page (/char-hare, /char-montaz, /shonar-char, /char-kukri-mukri, /jahajmara) */
+          <DestinationLandingPage
+            page={activeSeoPage}
+            currency={currency}
+            onBackHome={handleNavigateHome}
+            onNavigateSlug={navigateToPath}
+            onBookTour={handleOpenWinterBooking}
+          />
+        ) : activeCampsite ? (
           /* Detail View */
           <CampsiteDetail
             campsite={activeCampsite}
@@ -188,7 +228,7 @@ export function App() {
             </div>
 
             {/* Authentic Regional Destination Hub & Traveler FAQ (SEO) */}
-            <RegionalSeoGuide />
+            <RegionalSeoGuide onNavigateSlug={navigateToPath} />
           </div>
         )}
       </main>

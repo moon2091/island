@@ -10,13 +10,59 @@
       <image:loc>https://islandcampingbangladesh.com/images/winter-ecotour-hero.jpg</image:loc>
       <image:title>Char Hare &amp; Shonar Char Winter Special Eco-Tour</image:title>
     </image:image>
+  </url>
+  <url>
+    <loc>https://islandcampingbangladesh.com/char-hare</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
     <image:image>
       <image:loc>https://islandcampingbangladesh.com/images/char-heyar-watchtower.jpg</image:loc>
-      <image:title>Char Hare Watchtower and Beach Camping</image:title>
+      <image:title>Char Hare (চর হেয়ার) Watchtower and Beach Camping</image:title>
     </image:image>
     <image:image>
       <image:loc>https://islandcampingbangladesh.com/images/char-heyar-red-crabs.jpg</image:loc>
       <image:title>Char Hare Red Crabs Sanctuary Beach</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://islandcampingbangladesh.com/char-montaz</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://islandcampingbangladesh.com/images/manta-community-boats.jpg</image:loc>
+      <image:title>Char Montaz (চর মন্তাজ) &amp; Manta Community Boats</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://islandcampingbangladesh.com/shonar-char</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://islandcampingbangladesh.com/images/shonar-char-sunset.jpg</image:loc>
+      <image:title>Shonar Char (সোনারচর) Mangrove Forest &amp; Golden Beach</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://islandcampingbangladesh.com/char-kukri-mukri</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://islandcampingbangladesh.com/images/shonar-char-mangrove.jpg</image:loc>
+      <image:title>Char Kukri Mukri (চর কুকরি মুকরি) Wildlife Sanctuary</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://islandcampingbangladesh.com/jahajmara</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://islandcampingbangladesh.com/images/jahaj-mara-estuary.jpg</image:loc>
+      <image:title>Jahajmara (জাহাজমারা) Estuary Sunset Beach</image:title>
     </image:image>
   </url>
 </urlset>

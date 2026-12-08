@@ -12,6 +12,7 @@ import {
 
 const REGIONAL_DESTINATIONS = [
   {
+    path: '/char-hare',
     name: 'Char Hare (চর হেয়ার)',
     altNames: 'Char Heyar • Char Hair • চর হরে',
     region: 'রাঙ্গাবালী, পটুয়াখালী (Rangabali, Patuakhali)',
@@ -20,6 +21,7 @@ const REGIONAL_DESTINATIONS = [
       'কোটি লাল কাঁকড়ার সৈকত, নির্জন বালিয়াড়ি, ঝাউবন, সূর্যাস্ত-সূর্যোদয় এবং তারার নিচে তাঁবু ক্যাম্পিংয়ের জন্য বাংলাদেশের অন্যতম সেরা দ্বীপ।',
   },
   {
+    path: '/shonar-char',
     name: 'Shonar Char (সোনারচর / সোনার চর)',
     altNames: 'Sonar Char • Golden Island',
     region: 'রাঙ্গাবালী, পটুয়াখালী',
@@ -28,6 +30,7 @@ const REGIONAL_DESTINATIONS = [
       'সুন্দরবনের মতো ঘন ম্যানগ্রোভ বন, চিত্রা হরিণ, বুনো মহিষ, পরিযায়ী পাখি এবং একই সৈকত থেকে সূর্যোদয় ও সূর্যাস্ত দেখার বিরল সুযোগ।',
   },
   {
+    path: '/char-montaz',
     name: 'Char Montaz (চর মন্তাজ / চর মোন্তাজ)',
     altNames: 'Char Montaj • চরমোন্তাজ',
     region: 'রাঙ্গাবালী, পটুয়াখালী',
@@ -36,6 +39,7 @@ const REGIONAL_DESTINATIONS = [
       'চর হেয়ার ও সোনারচর যাওয়ার প্রধান গেটওয়ে। এখানকার শান্ত গ্রাম, ভিলেজ হোমস্টে এবং জলের যাযাবর মান্তা সম্প্রদায়ের (Manta Community) জীবনধারা বিশ্বখ্যাত।',
   },
   {
+    path: '/char-kukri-mukri',
     name: 'Char Kukri Mukri (চর কুকরি মুকরি / চর কুকরি)',
     altNames: 'Char Kukri • চর কুকরি',
     region: 'চরফ্যাশন, ভোলা (Char Fasson, Bhola)',
@@ -44,6 +48,7 @@ const REGIONAL_DESTINATIONS = [
       'দক্ষিণাঞ্চলের বৃহত্তম বন্যপ্রাণী অভয়ারণ্য, নারিকেল বাগান, বালুর চর, ম্যানগ্রোভ খাল এবং চর মোন্তাজ-চর হেয়ার রুটের কাছাকাছি অন্যতম জনপ্রিয় ইকো-ট্যুরিজম কেন্দ্র।',
   },
   {
+    path: '/jahajmara',
     name: 'Jahajmara (জাহাজমারা / জাহাজ মারা)',
     altNames: 'Jahaj Mara • জাহাজ মারা সি-বিচ',
     region: 'রাঙ্গাবালী, পটুয়াখালী',
@@ -76,7 +81,7 @@ const REGIONAL_FAQS = [
   },
 ];
 
-export function RegionalSeoGuide() {
+export function RegionalSeoGuide({ onNavigateSlug }) {
   const [openFaq, setOpenFaq] = useState(0);
 
   return (
@@ -122,11 +127,25 @@ export function RegionalSeoGuide() {
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-sand-200 text-[11px] text-stone-600 flex items-start gap-1.5">
-                  <Anchor className="w-3.5 h-3.5 text-nature-800 shrink-0 mt-0.5" />
-                  <span>
-                    <strong className="text-stone-800">যাতায়াত:</strong> {place.route}
-                  </span>
+                <div className="pt-3 border-t border-sand-200 space-y-2.5">
+                  <div className="text-[11px] text-stone-600 flex items-start gap-1.5">
+                    <Anchor className="w-3.5 h-3.5 text-nature-800 shrink-0 mt-0.5" />
+                    <span>
+                      <strong className="text-stone-800">যাতায়াত:</strong> {place.route}
+                    </span>
+                  </div>
+                  <a
+                    href={place.path}
+                    onClick={(e) => {
+                      if (onNavigateSlug) {
+                        e.preventDefault();
+                        onNavigateSlug(place.path);
+                      }
+                    }}
+                    className="inline-flex items-center gap-1 text-xs font-extrabold text-campfire hover:text-campfire-hover transition-colors"
+                  >
+                    <span>সম্পূর্ণ ভ্রমণ গাইড পড়ুন ({place.path}) &rarr;</span>
+                  </a>
                 </div>
               </article>
             ))}

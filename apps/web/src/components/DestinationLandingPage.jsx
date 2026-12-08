@@ -11,6 +11,8 @@ import {
   HelpCircle,
   Compass,
   ShieldAlert,
+  ExternalLink,
+  Navigation,
 } from 'lucide-react';
 import { SEO_LANDING_PAGES } from '../data/seoPages';
 import { trackEvent } from '../utils/analytics';
@@ -103,24 +105,24 @@ export function DestinationLandingPage({
           {/* Main Authentic Guide Column */}
           <div className="lg:col-span-2 space-y-6">
             {/* Overview */}
-            <section className="bg-white rounded-3xl p-5 sm:p-7 border border-sand-300 shadow-card">
-              <h2 className="text-lg sm:text-xl font-extrabold text-nature-950 mb-3">
+            <section className="card-3d rounded-[28px] p-5 sm:p-7">
+              <h2 className="font-serif text-xl sm:text-2xl font-extrabold text-nature-950 mb-3">
                 পরিচিতি ও প্রকৃতি ({page.name})
               </h2>
               <p className="text-sm sm:text-base text-stone-700 leading-relaxed">
                 {page.intro}
               </p>
 
-              {/* Photo Strip */}
+              {/* Authentic Real Photo Gallery Strip */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-5">
                 {page.gallery.map((img, i) => (
                   <div
                     key={img}
-                    className="aspect-[4/3] rounded-xl overflow-hidden bg-stone-200 border border-sand-200"
+                    className="aspect-[4/3] rounded-2xl overflow-hidden bg-stone-200 border border-sand-300 shadow-sm"
                   >
                     <img
                       src={img}
-                      alt={`${page.name} photo ${i + 1}`}
+                      alt={`${page.name} real photo ${i + 1}`}
                       className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
                       loading="lazy"
                     />
@@ -128,6 +130,49 @@ export function DestinationLandingPage({
                 ))}
               </div>
             </section>
+
+            {/* Interactive Google Map Section */}
+            {page.lat && page.lng && (
+              <section className="card-3d rounded-[28px] p-5 sm:p-7">
+                <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+                  <div>
+                    <div className="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.2em] text-campfire">
+                      <MapPin className="w-3.5 h-3.5" />
+                      <span>GOOGLE MAP &amp; GPS LOCATION</span>
+                    </div>
+                    <h2 className="font-serif text-xl sm:text-2xl font-extrabold text-nature-950 mt-0.5">
+                      {page.name} — Google Map
+                    </h2>
+                  </div>
+                  <a
+                    href={`https://www.google.com/maps/search/?api=1&query=${page.lat},${page.lng}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full btn-3d-ivory text-nature-950 text-xs font-extrabold"
+                  >
+                    <Navigation className="w-3.5 h-3.5 text-campfire" />
+                    <span>Open in Google Maps</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                </div>
+
+                <div className="rounded-2xl overflow-hidden border border-sand-300 shadow-inner bg-sand-200">
+                  <iframe
+                    title={`${page.name} Google Map`}
+                    src={`https://maps.google.com/maps?q=${page.lat},${page.lng}&t=h&z=12&ie=UTF8&iwloc=&output=embed`}
+                    className="w-full h-72 sm:h-80 border-0"
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                  />
+                </div>
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-stone-600 font-semibold">
+                  <span>
+                    📍 GPS Coordinates: <strong className="text-nature-950">{page.lat}° N, {page.lng}° E</strong>
+                  </span>
+                  <span>{page.region}</span>
+                </div>
+              </section>
+            )}
 
             {/* How to Go (Route & Launch/Trawler Schedule) */}
             <section className="bg-white rounded-3xl p-5 sm:p-7 border border-sand-300 shadow-card">
@@ -215,12 +260,12 @@ export function DestinationLandingPage({
 
           {/* Right Sticky Connect & Booking Card */}
           <aside className="lg:col-span-1 space-y-5 lg:sticky lg:top-32">
-            <div className="bg-white rounded-3xl p-6 border-2 border-nature-900 shadow-float space-y-4">
+            <div className="card-3d rounded-[28px] p-6 space-y-4">
               <div>
-                <span className="text-[10px] font-extrabold uppercase tracking-wider text-campfire block">
+                <span className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-campfire block">
                   Connect Directly With Local People
                 </span>
-                <h2 className="text-xl font-extrabold text-nature-950 mt-0.5">
+                <h2 className="font-serif text-xl font-extrabold text-nature-950 mt-0.5">
                   শীতের বিশেষ ইকো-ট্যুর ({formattedPrice}/জন)
                 </h2>
                 <p className="text-xs text-stone-600 mt-1 leading-relaxed">
@@ -231,9 +276,8 @@ export function DestinationLandingPage({
               <button
                 type="button"
                 onClick={onBookTour}
-                className="w-full py-3.5 bg-campfire hover:bg-campfire-hover text-white rounded-2xl font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg transition-transform active:scale-95"
+                className="w-full py-3.5 btn-3d-terracotta text-white rounded-full font-extrabold text-sm flex items-center justify-center"
               >
-                <Flame className="w-4 h-4 fill-white" />
                 <span>Book Tour Online ({formattedPrice})</span>
               </button>
 
@@ -241,7 +285,7 @@ export function DestinationLandingPage({
                 href={whatsappUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="w-full py-3 bg-[#25D366] hover:bg-[#20ba59] text-emerald-950 rounded-2xl font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm transition-colors"
+                className="w-full py-3 btn-3d-whatsapp text-emerald-950 rounded-full font-black text-xs sm:text-sm flex items-center justify-center gap-2"
               >
                 <MessageCircle className="w-4 h-4 fill-emerald-950" />
                 <span>WhatsApp: +8801713880032</span>
@@ -249,9 +293,9 @@ export function DestinationLandingPage({
 
               <a
                 href="tel:+8801719368178"
-                className="w-full py-3 bg-sand-100 hover:bg-sand-200 text-nature-950 border border-sand-300 rounded-2xl font-extrabold text-xs flex items-center justify-center gap-2 transition-colors"
+                className="w-full py-3 btn-3d-ivory text-nature-950 rounded-full font-extrabold text-xs flex items-center justify-center gap-2"
               >
-                <PhoneCall className="w-4 h-4 text-nature-800" />
+                <PhoneCall className="w-4 h-4 text-campfire" />
                 <span>Local Guide Aiub Khan: 01719368178</span>
               </a>
             </div>

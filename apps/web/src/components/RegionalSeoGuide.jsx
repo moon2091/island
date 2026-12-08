@@ -31,7 +31,7 @@ const REGIONAL_DESTINATIONS = [
     altNames: 'Sonar Char • Golden Island',
     region: 'রাঙ্গাবালী, পটুয়াখালী',
     route: 'চর মোন্তাজ লঞ্চঘাট থেকে ট্রলারে সোনারচর চ্যানেল হয়ে সোনারচর বিচ',
-    image: '/images/real/char-hare-5.jpg',
+    image: '/images/real/shonar-char-real-2.jpg',
     mood: 'sage',
     highlights:
       'সুন্দরবনের মতো ঘন ম্যানগ্রোভ বন, চিত্রা হরিণ, বুনো মহিষ, পরিযায়ী পাখি এবং একই সৈকত থেকে সূর্যোদয় ও সূর্যাস্ত দেখার বিরল সুযোগ।',

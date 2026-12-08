@@ -55,7 +55,7 @@ export function FeaturedVideos() {
             <div
               key={video.id}
               onClick={() => setActiveVideo(video)}
-              className="group bg-sand-50 rounded-[26px] overflow-hidden border border-sand-300 hover:border-campfire/50 shadow-card hover:shadow-float transition-all duration-300 cursor-pointer flex flex-col"
+              className="group card-3d rounded-[26px] overflow-hidden hover:-translate-y-1.5 transition-all duration-300 cursor-pointer flex flex-col"
             >
               {/* Thumbnail Container */}
               <div className="relative aspect-video w-full overflow-hidden bg-stone-900">

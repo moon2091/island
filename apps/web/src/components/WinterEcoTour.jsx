@@ -33,6 +33,7 @@ import {
   VICTORY_DAY_PACKAGE,
 } from '../data/seedCampsites';
 import { trackEvent } from '../utils/analytics';
+import { Tilt3DCard } from './Tilt3DCard';
 
 export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
   const [showVictoryDetails, setShowVictoryDetails] = useState(false);
@@ -105,87 +106,104 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
       className="py-8 sm:py-14 bg-sand-100 border-b border-sand-300"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* 1. Explorer Hero Canvas (Tactile Safari Pass + Olive Weather Widget + Editorial Serif) */}
-        <div className="relative rounded-[28px] sm:rounded-[36px] overflow-hidden shadow-float border border-sand-300 mb-10 sm:mb-12 bg-olive-900 min-h-[420px] sm:min-h-[480px] flex flex-col justify-between p-5 sm:p-8 lg:p-10">
-          {/* Background Image & Warm Coastal Vignette (Real Char Hare Beach & Trawlers) */}
-          <img
-            src="/images/real/char-hare-beach-clean.jpg"
-            alt={WINTER_ECO_TOUR.en_title}
-            className="absolute inset-0 w-full h-full object-cover opacity-85"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#1D2419] via-[#1D2419]/60 to-[#1D2419]/30" />
+        {/* 1. 3D Explorer Diorama Stage (Exact Tactile 3D Isometric Miniature Layout) */}
+        <div className="relative rounded-[32px] sm:rounded-[40px] overflow-hidden bg-gradient-to-b from-[#F6E9D3] via-[#F2E3C9] to-[#F3ECE1] border border-white/90 border-b-[6px] border-b-[#D5C2A3] shadow-[inset_0_2px_0_rgba(255,255,255,0.95),0_28px_60px_-16px_rgba(45,33,20,0.22)] mb-12 p-4 sm:p-7 lg:p-9">
+          {/* Top Row: Greeting + 3D Ticket Pass (Left) & 3D Olive Weather Widget (Right) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start mb-6">
+            {/* Left 8 cols: Explorer Greeting + 3D ISLAND PASS Ticket */}
+            <div className="lg:col-span-8 space-y-4">
+              <div>
+                <div className="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.22em] text-campfire">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>HELLO, EXPLORER 👋 • READY FOR YOUR NEXT ISLAND ADVENTURE?</span>
+                </div>
+                <h1 className="font-serif text-2xl sm:text-4xl lg:text-[42px] font-extrabold text-nature-950 leading-tight mt-1">
+                  {WINTER_ECO_TOUR.title} 🏕️✨
+                </h1>
+                <p className="text-xs sm:text-sm text-stone-600 font-medium mt-1">
+                  {WINTER_ECO_TOUR.en_title} &bull; {WINTER_ECO_TOUR.duration}
+                </p>
+              </div>
 
-          {/* Top Floating Widgets Row (Ticket Pass + Olive Weather Widget) */}
-          <div className="relative z-10 flex flex-col lg:flex-row items-stretch lg:items-start justify-between gap-4">
-            {/* Left: Ticket-Style ISLAND PASS */}
-            <div className="glass-ivory rounded-2xl shadow-glass overflow-hidden flex items-stretch max-w-md">
-              <div className="p-3.5 sm:p-4 flex-1">
-                <div className="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.2em] text-campfire">
-                  <Sparkles className="w-3 h-3 shrink-0" />
-                  <span>ISLAND CAMPING PASS</span>
+              {/* 3D Tactile Ticket-Style ISLAND PASS */}
+              <Tilt3DCard
+                maxTilt={4}
+                className="card-3d-widget rounded-[24px] overflow-hidden flex items-stretch max-w-lg"
+              >
+                <div className="p-4 sm:p-5 flex-1">
+                  <div className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-campfire">
+                    ISLAND PASS
+                  </div>
+                  <div className="font-serif font-extrabold text-xl sm:text-2xl text-nature-950 leading-tight mt-0.5">
+                    Char Hare &amp; Shonar Char
+                  </div>
+                  <div className="text-xs text-stone-500 font-semibold">
+                    Rangabali, Patuakhali • Bangladesh
+                  </div>
+                  <div className="mt-3 pt-2.5 border-t border-sand-300/70 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] font-bold text-stone-700">
+                    <span className="inline-flex items-center gap-1">
+                      <Calendar className="w-3.5 h-3.5 text-campfire" />
+                      2D/1N • 3N/2D
+                    </span>
+                    <span className="inline-flex items-center gap-1">
+                      <Tent className="w-3.5 h-3.5 text-olive-700" />
+                      Beach Camp
+                    </span>
+                    <span className="inline-flex items-center gap-1">
+                      <UserCheck className="w-3.5 h-3.5 text-olive-700" />
+                      Guide Included
+                    </span>
+                  </div>
                 </div>
-                <div className="font-serif font-extrabold text-lg sm:text-xl text-nature-950 leading-tight mt-0.5">
-                  Char Hare &amp; Shonar Char
-                </div>
-                <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-bold text-stone-700">
-                  <span className="inline-flex items-center gap-1">
-                    <Calendar className="w-3 h-3 text-campfire" />
-                    2D/1N • 3N/2D
+                {/* Golden Terracotta Ticket Stub with Barcode */}
+                <div className="w-28 sm:w-32 bg-gradient-to-b from-[#E5A94C] via-[#C97837] to-[#8C451C] text-white p-3.5 flex flex-col items-center justify-between text-center border-l-2 border-dashed border-[#FAF5EC] shrink-0">
+                  <span className="text-[9px] font-black uppercase tracking-[0.18em] text-white/90">
+                    ALL-INCLUSIVE
                   </span>
-                  <span className="inline-flex items-center gap-1">
-                    <Tent className="w-3 h-3 text-olive-700" />
-                    Beach Camp
-                  </span>
-                  <span className="inline-flex items-center gap-1">
-                    <UserCheck className="w-3 h-3 text-olive-700" />
-                    Guide Included
-                  </span>
+                  <div>
+                    <div className="text-xl sm:text-2xl font-black leading-none drop-shadow-sm">
+                      {formattedPrice}
+                    </div>
+                    <div className="text-[10px] font-semibold text-white/90 mt-0.5">/ person</div>
+                  </div>
+                  <div className="w-full h-4 flex items-center justify-center gap-[2px] opacity-85" aria-hidden="true">
+                    <span className="w-[2px] h-full bg-[#2A170B]" />
+                    <span className="w-[1px] h-full bg-[#2A170B]" />
+                    <span className="w-[3px] h-full bg-[#2A170B]" />
+                    <span className="w-[1px] h-full bg-[#2A170B]" />
+                    <span className="w-[2px] h-full bg-[#2A170B]" />
+                    <span className="w-[2px] h-full bg-[#2A170B]" />
+                    <span className="w-[1px] h-full bg-[#2A170B]" />
+                    <span className="w-[3px] h-full bg-[#2A170B]" />
+                    <span className="w-[1px] h-full bg-[#2A170B]" />
+                    <span className="w-[2px] h-full bg-[#2A170B]" />
+                  </div>
                 </div>
-              </div>
-              {/* Golden Terracotta Ticket Stub */}
-              <div className="w-24 sm:w-28 bg-gradient-to-b from-campfire-sunset to-campfire text-white p-3 flex flex-col items-center justify-between text-center border-l border-dashed border-sand-400/70 shrink-0">
-                <span className="text-[9px] font-black uppercase tracking-[0.16em] text-white/90">
-                  FROM
-                </span>
-                <div>
-                  <div className="text-lg sm:text-xl font-black leading-none">{formattedPrice}</div>
-                  <div className="text-[10px] font-semibold text-white/90 mt-0.5">/ person</div>
-                </div>
-                {/* Decorative Ticket Barcode */}
-                <div className="w-full h-3.5 flex items-center justify-center gap-[2px] opacity-80" aria-hidden="true">
-                  <span className="w-[2px] h-full bg-olive-900/80" />
-                  <span className="w-[1px] h-full bg-olive-900/80" />
-                  <span className="w-[3px] h-full bg-olive-900/80" />
-                  <span className="w-[1px] h-full bg-olive-900/80" />
-                  <span className="w-[2px] h-full bg-olive-900/80" />
-                  <span className="w-[2px] h-full bg-olive-900/80" />
-                  <span className="w-[1px] h-full bg-olive-900/80" />
-                  <span className="w-[3px] h-full bg-olive-900/80" />
-                  <span className="w-[1px] h-full bg-olive-900/80" />
-                  <span className="w-[2px] h-full bg-olive-900/80" />
-                </div>
-              </div>
+              </Tilt3DCard>
             </div>
 
-            {/* Right: Olive-Moss Island Weather & Tide Widget */}
-            <div className="glass-olive rounded-2xl p-3.5 sm:p-4 text-sand-50 shadow-glass sm:min-w-[270px]">
-              <div className="flex items-center justify-between gap-4">
-                <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 rounded-xl bg-campfire-sunset/20 border border-campfire-sunset/40 flex items-center justify-center text-campfire-sunset">
-                    <Sun className="w-5 h-5" />
+            {/* Right 4 cols: 3D Embossed Olive-Moss Weather Widget */}
+            <Tilt3DCard
+              maxTilt={5}
+              className="lg:col-span-4 card-3d-olive rounded-[26px] p-4 sm:p-5 text-sand-50"
+            >
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <div className="w-11 h-11 rounded-2xl bg-campfire-sunset/20 border border-campfire-sunset/40 flex items-center justify-center text-campfire-sunset shadow-inner">
+                    <Sun className="w-6 h-6" />
                   </div>
                   <div>
-                    <div className="text-xl font-black leading-none text-white">24°C</div>
-                    <div className="text-[11px] text-sand-200 font-semibold mt-0.5">
-                      Clear • Calm Sea
+                    <div className="text-2xl sm:text-3xl font-black leading-none text-white">24°C</div>
+                    <div className="text-xs text-sand-200 font-semibold mt-0.5">
+                      Sunny • Calm Winter Sea
                     </div>
                   </div>
                 </div>
-                <span className="px-2.5 py-1 rounded-full bg-campfire-sunset/20 text-campfire-sunset text-[10px] font-extrabold uppercase tracking-wider">
-                  Peak Season
+                <span className="px-2.5 py-1 rounded-full bg-campfire-sunset/20 text-campfire-sunset text-[10px] font-extrabold uppercase tracking-wider border border-campfire-sunset/30">
+                  Nov–Mar
                 </span>
               </div>
-              <div className="mt-3 pt-2.5 border-t border-white/15 grid grid-cols-4 gap-2 text-center text-[10px]">
+              <div className="mt-4 pt-3 border-t border-white/15 grid grid-cols-4 gap-2 text-center text-[11px]">
                 <div>
                   <div className="text-sand-300">Dawn</div>
                   <div className="font-extrabold text-white mt-0.5">20°</div>
@@ -201,87 +219,153 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
                 <div>
                   <div className="text-sand-300">Camp</div>
                   <div className="font-extrabold text-white mt-0.5 flex items-center justify-center gap-0.5">
-                    <Moon className="w-2.5 h-2.5 text-campfire-sunset" />
+                    <Moon className="w-3 h-3 text-campfire-sunset" />
                     19°
                   </div>
                 </div>
               </div>
-            </div>
+            </Tilt3DCard>
           </div>
 
-          {/* Bottom Editorial Headline, Route Trail & Best Time Card */}
-          <div className="relative z-10 mt-8 sm:mt-12 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-            <div className="max-w-3xl">
-              <span className="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.22em] text-campfire-sunset mb-2">
-                <Waves className="w-3.5 h-3.5" />
-                <span>SOUTHERN BAY OF BENGAL • ECO-LUXURY ISLAND EXPEDITION</span>
-              </span>
-              <h1 className="font-serif text-2xl sm:text-4xl md:text-[42px] font-extrabold text-white leading-snug sm:leading-[1.15] drop-shadow-md">
-                {WINTER_ECO_TOUR.title} 🏕️✨
-              </h1>
-              <p className="text-xs sm:text-sm text-sand-200 mt-2 font-medium">
-                {WINTER_ECO_TOUR.en_title} &bull; {WINTER_ECO_TOUR.duration}
-              </p>
+          {/* Center 3D Isometric Miniature Diorama + Right Floating 3D Map & Top Experiences */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            {/* Left 8 cols: 3D Isometric Miniature Char Hare Island Diorama */}
+            <div className="lg:col-span-8 relative">
+              <Tilt3DCard
+                maxTilt={3.5}
+                glare={false}
+                className="relative rounded-[30px] overflow-hidden shadow-[0_30px_60px_-20px_rgba(68,46,20,0.35)] border border-white/70 bg-[#F2E2C4]"
+              >
+                <img
+                  src="/images/char-hare-3d-diorama.jpg"
+                  alt="3D Isometric Miniature Diorama of Char Hare Island — Tents, Campfire, Hanging Bridge, Trawler & Red Crabs"
+                  className="w-full h-auto object-cover block"
+                />
 
-              {/* Route Trail Pills */}
+                {/* Floating 3D Best Time to Visit Badge on Bottom-Left Rim */}
+                <div className="hidden sm:block absolute bottom-4 left-4 card-3d-widget rounded-2xl p-3.5 max-w-[230px] animate-float-slow">
+                  <div className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-campfire">
+                    Best Time to Visit
+                  </div>
+                  <div className="font-serif font-extrabold text-base text-nature-950 mt-0.5">
+                    November – March
+                  </div>
+                  <p className="text-[11px] text-stone-700 mt-0.5 leading-snug">
+                    Calm winter sea, red crabs &amp; starry beach camping.
+                  </p>
+                </div>
+              </Tilt3DCard>
+
+              {/* Route Trail 3D Pills Below Diorama */}
               <div className="mt-4 flex flex-wrap items-center gap-1.5 sm:gap-2">
                 {WINTER_ECO_TOUR.route_stops.map((stop, idx) => (
                   <React.Fragment key={stop}>
-                    <span className="px-3 py-1 rounded-full bg-sand-50/15 backdrop-blur-md border border-sand-50/25 text-white text-[11px] sm:text-xs font-bold">
+                    <span className="px-3 py-1.5 rounded-full btn-3d-ivory text-nature-950 text-[11px] sm:text-xs font-extrabold">
                       {stop}
                     </span>
                     {idx < WINTER_ECO_TOUR.route_stops.length - 1 && (
-                      <span className="text-campfire-sunset font-bold text-xs">
-                        &rarr;
-                      </span>
+                      <span className="text-campfire font-black text-xs">&rarr;</span>
                     )}
                   </React.Fragment>
                 ))}
               </div>
             </div>
 
-            {/* Best Time to Visit + Floating Char Hare Map Mini Card (Reference 3 Safari UI) */}
-            <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0 w-full lg:w-[270px]">
-              {/* Interactive Mini Map Card */}
-              <button
-                type="button"
-                onClick={() => setMapModalOpen(true)}
-                className="group glass-ivory rounded-2xl p-2.5 text-left shadow-glass hover:scale-[1.02] transition-transform"
+            {/* Right 4 cols: Stacked 3D Floating Map Card + 3D Top Experiences Card */}
+            <div className="lg:col-span-4 space-y-5">
+              {/* 3D Miniature Char Hare Route Map Card */}
+              <Tilt3DCard
+                maxTilt={5}
+                className="card-3d-widget rounded-[26px] p-3.5 sm:p-4"
               >
-                <div className="flex items-center justify-between px-1 mb-1.5">
-                  <span className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-nature-950 flex items-center gap-1">
-                    <MapIcon className="w-3 h-3 text-campfire" />
-                    <span>Char Hare Map</span>
+                <div className="flex items-center justify-between px-1 mb-2.5">
+                  <span className="font-serif font-extrabold text-sm sm:text-base text-nature-950 flex items-center gap-1.5">
+                    <MapIcon className="w-4 h-4 text-campfire" />
+                    <span>Char Hare Island</span>
                   </span>
-                  <span className="text-[10px] font-bold text-campfire flex items-center gap-0.5">
-                    <span>Zoom</span>
-                    <Maximize2 className="w-2.5 h-2.5" />
-                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setMapModalOpen(true)}
+                    className="text-[11px] font-extrabold text-campfire hover:underline"
+                  >
+                    Zoom
+                  </button>
                 </div>
-                <div className="relative h-24 w-full rounded-xl overflow-hidden bg-white border border-sand-300">
+                <button
+                  type="button"
+                  onClick={() => setMapModalOpen(true)}
+                  className="group relative block w-full aspect-[4/3] rounded-2xl overflow-hidden border border-sand-300 bg-[#B6CEC4] shadow-inner"
+                >
                   <img
-                    src="/images/real/char-hare-map.png"
-                    alt="Official Char Hare Island Map"
+                    src="/images/char-hare-3d-map.jpg"
+                    alt="3D Miniature Route Map of Char Hare Island"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
-                  <span className="absolute bottom-1.5 right-1.5 px-2.5 py-0.5 rounded-full bg-sand-50/95 text-nature-950 text-[10px] font-extrabold shadow-sm border border-sand-300">
-                    Explore Map &rarr;
+                  <span className="absolute bottom-2.5 right-2.5 px-3.5 py-1.5 rounded-full btn-3d-ivory text-nature-950 text-[11px] font-extrabold flex items-center gap-1">
+                    <span>Explore Map</span>
+                    <Navigation className="w-3 h-3 text-campfire" />
                   </span>
-                </div>
-              </button>
+                </button>
+              </Tilt3DCard>
 
-              {/* Best Time to Visit Mini Frosted Card */}
-              <div className="glass-ivory rounded-2xl p-3.5 shadow-glass">
-                <div className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-campfire">
-                  Best Time to Visit
+              {/* 3D Top Experiences Mini-List Card (Exact Reference Style) */}
+              <Tilt3DCard
+                maxTilt={5}
+                className="card-3d-widget rounded-[26px] p-4"
+              >
+                <div className="flex items-center justify-between mb-3">
+                  <h3 className="font-serif font-extrabold text-sm sm:text-base text-nature-950">
+                    Top Experiences
+                  </h3>
+                  <a
+                    href="#regional-guide"
+                    className="text-[11px] font-bold text-campfire hover:underline"
+                  >
+                    View all
+                  </a>
                 </div>
-                <div className="font-serif font-extrabold text-base text-nature-950 mt-0.5">
-                  November – March
+                <div className="space-y-2.5">
+                  <div className="flex items-center gap-3 p-2 rounded-2xl bg-white/80 border border-sand-200 shadow-sm">
+                    <img
+                      src="/images/real/char-hare-5.jpg"
+                      alt="Hanging Bridge Trail"
+                      className="w-12 h-12 rounded-xl object-cover shrink-0 shadow-sm"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <div className="text-xs font-extrabold text-nature-950 truncate">
+                        Hanging Bridge Trail
+                      </div>
+                      <div className="text-[11px] text-stone-500">Mangrove Forest • 1–2 hrs</div>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3 p-2 rounded-2xl bg-white/80 border border-sand-200 shadow-sm">
+                    <img
+                      src="/images/real/char-hare-7.jpg"
+                      alt="Beach Camping & BBQ"
+                      className="w-12 h-12 rounded-xl object-cover shrink-0 shadow-sm"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <div className="text-xs font-extrabold text-nature-950 truncate">
+                        Beach Tent &amp; BBQ
+                      </div>
+                      <div className="text-[11px] text-stone-500">Sunset &amp; Campfire • Overnight</div>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3 p-2 rounded-2xl bg-white/80 border border-sand-200 shadow-sm">
+                    <img
+                      src="/images/real/char-hare-3.jpg"
+                      alt="Mini Sundarbans Boating"
+                      className="w-12 h-12 rounded-xl object-cover shrink-0 shadow-sm"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <div className="text-xs font-extrabold text-nature-950 truncate">
+                        Mini Sundarbans Cruise
+                      </div>
+                      <div className="text-[11px] text-stone-500">Shonar Char Deer • 3–4 hrs</div>
+                    </div>
+                  </div>
                 </div>
-                <p className="text-[11px] text-stone-700 mt-1 leading-snug">
-                  Calm winter tides, millions of red crabs on Char Hare &amp; starry beach campfires.
-                </p>
-              </div>
+              </Tilt3DCard>
             </div>
           </div>
         </div>
@@ -302,12 +386,15 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
             </span>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
-            {/* Package 1: ৳2,500 Char Montaz to Char Montaz (2D/1N) */}
-            <div className="bg-sand-50 rounded-[26px] p-5 sm:p-6 border border-sand-300 hover:border-campfire/60 shadow-card hover:shadow-float transition-all flex flex-col justify-between">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-7 items-stretch">
+            {/* Package 1: ৳2,500 Char Montaz to Char Montaz (2D/1N) — 3D Tactile Card */}
+            <Tilt3DCard
+              maxTilt={5}
+              className="card-3d rounded-[28px] p-5 sm:p-6 flex flex-col justify-between"
+            >
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                  <span className="px-3 py-1 rounded-full bg-nature-100 text-nature-900 text-[10px] font-extrabold uppercase tracking-[0.14em]">
+                  <span className="px-3 py-1 rounded-full bg-nature-100 text-nature-900 text-[10px] font-extrabold uppercase tracking-[0.14em] border border-nature-200">
                     Package 1 &bull; চরমোন্তাজ থেকে
                   </span>
                   <span className="text-xs font-bold text-stone-500">২ দিন ১ রাত</span>
@@ -328,14 +415,14 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
                   ))}
                 </ul>
               </div>
-              <div className="mt-6 pt-4 border-t border-sand-200 flex flex-col gap-2">
+              <div className="mt-6 pt-4 border-t border-sand-200 flex flex-col gap-2.5">
                 <button
                   type="button"
                   onClick={() => {
                     trackEvent('book_tour_click', { source: 'package_2500_card', value: 2500, currency: 'BDT' });
                     onBookTour();
                   }}
-                  className="w-full py-3 px-4 bg-campfire hover:bg-campfire-hover text-white rounded-full font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-md transition-transform active:scale-95"
+                  className="w-full py-3 px-4 btn-3d-terracotta text-white rounded-full font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5"
                 >
                   <Flame className="w-4 h-4 fill-white" />
                   <span>Book Online ({formattedPrice})</span>
@@ -344,16 +431,19 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="w-full py-2.5 px-4 bg-[#25D366]/15 hover:bg-[#25D366]/25 text-emerald-950 border border-emerald-300 rounded-full font-extrabold text-xs flex items-center justify-center gap-1.5 transition-colors"
+                  className="w-full py-2.5 px-4 btn-3d-ivory text-emerald-950 rounded-full font-extrabold text-xs flex items-center justify-center gap-1.5"
                 >
                   <MessageCircle className="w-4 h-4 fill-[#25D366] text-[#25D366]" />
                   <span>WhatsApp Query (+8801713880032)</span>
                 </a>
               </div>
-            </div>
+            </Tilt3DCard>
 
-            {/* Package 2: ৳6,200 Dhaka – Char Montaz – Char Hare – Dhaka (3N/2D Launch Cabin) */}
-            <div className="bg-gradient-to-br from-olive-900 via-nature-900 to-olive-800 text-white rounded-[26px] p-5 sm:p-6 border-2 border-campfire shadow-float flex flex-col justify-between">
+            {/* Package 2: ৳6,200 Dhaka – Char Montaz – Char Hare – Dhaka (3N/2D Launch Cabin) — 3D Olive Featured Card */}
+            <Tilt3DCard
+              maxTilt={5}
+              className="card-3d-olive text-white rounded-[28px] p-5 sm:p-6 flex flex-col justify-between ring-2 ring-campfire/70"
+            >
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                   <span className="px-3 py-1 rounded-full bg-campfire text-white text-[10px] font-extrabold uppercase tracking-[0.14em] shadow-sm">
@@ -382,7 +472,7 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
                   ))}
                 </ul>
               </div>
-              <div className="mt-6 pt-4 border-t border-white/15 space-y-2">
+              <div className="mt-6 pt-4 border-t border-white/15 space-y-2.5">
                 <a
                   href={whatsappDhakaUrl}
                   target="_blank"
@@ -394,7 +484,7 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
                       currency: 'BDT',
                     })
                   }
-                  className="w-full py-3.5 px-4 bg-[#25D366] hover:bg-[#20ba59] text-emerald-950 rounded-full font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg transition-transform active:scale-95"
+                  className="w-full py-3.5 px-4 btn-3d-whatsapp text-emerald-950 rounded-full font-black text-xs sm:text-sm flex items-center justify-center gap-2"
                 >
                   <MessageCircle className="w-4 h-4 fill-emerald-950" />
                   <span>Book on WhatsApp ({formattedDhakaPrice})</span>
@@ -403,10 +493,13 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
                   ঢাকা ↔ চরমোন্তাজ লঞ্চ কেবিন, ডিনার ও সকালের নাস্তা সহ
                 </p>
               </div>
-            </div>
+            </Tilt3DCard>
 
-            {/* Package 3: 16 December Victory Day Special (3D/2N — 7 Meals) */}
-            <div className="bg-sand-50 rounded-[26px] p-5 sm:p-6 border-2 border-olive-700 shadow-card hover:shadow-float transition-all flex flex-col justify-between relative">
+            {/* Package 3: 16 December Victory Day Special (3D/2N — 7 Meals) — 3D Tactile Card */}
+            <Tilt3DCard
+              maxTilt={5}
+              className="card-3d rounded-[28px] p-5 sm:p-6 flex flex-col justify-between relative ring-2 ring-olive-700/40"
+            >
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                   <span className="px-3 py-1 rounded-full bg-olive-800 text-white text-[10px] font-extrabold uppercase tracking-[0.14em]">
@@ -432,7 +525,7 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
                 </ul>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-sand-200 space-y-2">
+              <div className="mt-6 pt-4 border-t border-sand-200 space-y-2.5">
                 <a
                   href={whatsappVictoryUrl}
                   target="_blank"
@@ -442,7 +535,7 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
                       package: 'victory_day_16dec_3d2n',
                     })
                   }
-                  className="w-full py-3 px-4 bg-[#25D366] hover:bg-[#20ba59] text-emerald-950 rounded-full font-black text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-md transition-transform active:scale-95"
+                  className="w-full py-3 px-4 btn-3d-whatsapp text-emerald-950 rounded-full font-black text-xs sm:text-sm flex items-center justify-center gap-1.5"
                 >
                   <MessageCircle className="w-4 h-4 fill-emerald-950" />
                   <span>Book 16 Dec Batch on WhatsApp</span>
@@ -450,7 +543,7 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
                 <button
                   type="button"
                   onClick={() => setShowVictoryDetails((v) => !v)}
-                  className="w-full py-2.5 px-3 bg-sand-100 hover:bg-sand-200 text-nature-950 border border-sand-300 rounded-full font-bold text-xs flex items-center justify-center gap-1.5 transition-colors"
+                  className="w-full py-2.5 px-3 btn-3d-ivory text-nature-950 rounded-full font-bold text-xs flex items-center justify-center gap-1.5"
                 >
                   <span>
                     {showVictoryDetails
@@ -464,7 +557,7 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
                   )}
                 </button>
               </div>
-            </div>
+            </Tilt3DCard>
           </div>
 
           {/* Expandable Full 16 December (3D/2N) Itinerary & 7-Meal Menu Drawer */}
@@ -584,22 +677,25 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
               ))}
             </div>
 
-            {/* Right 4 cols: Interactive Char Hare Island Map Card */}
-            <div className="lg:col-span-4 bg-sand-50 rounded-[26px] p-4 sm:p-5 border border-sand-300 shadow-card flex flex-col justify-between">
+            {/* Right 4 cols: Interactive 3D Char Hare Island Map Card */}
+            <Tilt3DCard
+              maxTilt={5}
+              className="lg:col-span-4 card-3d rounded-[28px] p-4 sm:p-5 flex flex-col justify-between"
+            >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
                   <div>
                     <span className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-campfire block">
-                      ISLAND TOPOGRAPHY
+                      3D ISLAND ROUTE MAP
                     </span>
                     <h3 className="font-serif text-lg font-extrabold text-nature-950">
-                      Char Hare Official Map
+                      Char Hare 3D Map
                     </h3>
                   </div>
                   <button
                     type="button"
                     onClick={() => setMapModalOpen(true)}
-                    className="p-2 rounded-full bg-sand-200 hover:bg-campfire hover:text-white text-nature-950 transition-colors"
+                    className="p-2 rounded-full btn-3d-ivory text-nature-950"
                     title="Open full-resolution map"
                   >
                     <Maximize2 className="w-4 h-4" />
@@ -609,31 +705,31 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
                 <button
                   type="button"
                   onClick={() => setMapModalOpen(true)}
-                  className="block w-full rounded-2xl overflow-hidden border border-sand-300 bg-white shadow-inner group relative"
+                  className="block w-full rounded-2xl overflow-hidden border border-sand-300 bg-[#B6CEC4] shadow-inner group relative"
                 >
                   <img
-                    src="/images/real/char-hare-map.png"
-                    alt="Char Hare Island Official Mouza Map"
-                    className="w-full h-52 sm:h-56 object-contain bg-white group-hover:scale-105 transition-transform duration-500 p-1"
+                    src="/images/char-hare-3d-map.jpg"
+                    alt="3D Miniature Route Map of Char Hare Island"
+                    className="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500"
                     loading="lazy"
                   />
-                  <span className="absolute bottom-2.5 right-2.5 px-3 py-1 rounded-full bg-olive-800/90 text-white text-[10px] font-bold shadow-md">
-                    Tap to Enlarge
+                  <span className="absolute bottom-2.5 right-2.5 px-3.5 py-1.5 rounded-full btn-3d-ivory text-nature-950 text-[10px] font-extrabold">
+                    Explore Map &rarr;
                   </span>
                 </button>
               </div>
 
               <div className="mt-4 pt-3 border-t border-sand-200 text-xs text-stone-600 flex items-center justify-between gap-2">
-                <span>চর হেয়ার দ্বীপের সীমানা ও ভৌগোলিক মানচিত্র</span>
+                <span>চর হেয়ার দ্বীপের ৩ডি রুট ও টপোগ্রাফিক ম্যাপ</span>
                 <button
                   type="button"
                   onClick={() => setMapModalOpen(true)}
                   className="font-extrabold text-campfire hover:text-campfire-hover whitespace-nowrap"
                 >
-                  Open Map &rarr;
+                  Official Map &rarr;
                 </button>
               </div>
-            </div>
+            </Tilt3DCard>
           </div>
         </div>
 
@@ -648,9 +744,12 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {/* BEFORE: Dhaka City Chaos */}
-            <div className="bg-[#FDF8F2] rounded-[28px] p-5 sm:p-6 border border-terracotta-200/80 shadow-card">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
+            {/* BEFORE: Dhaka City Chaos — 3D Tactile Card */}
+            <Tilt3DCard
+              maxTilt={4}
+              className="bg-gradient-to-b from-[#FFFBF5] to-[#F7ECE0] rounded-[28px] p-5 sm:p-6 border border-white/85 border-b-[6px] border-b-[#DFC2A7] shadow-[inset_0_2px_0_rgba(255,255,255,0.95),0_22px_40px_-14px_rgba(45,33,20,0.2)]"
+            >
               <div className="flex items-center justify-between mb-4">
                 <div>
                   <h3 className="font-serif text-xl font-extrabold text-nature-950">Before</h3>
@@ -691,10 +790,13 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
                   <span className="font-extrabold text-stone-700">35%</span>
                 </div>
               </div>
-            </div>
+            </Tilt3DCard>
 
-            {/* AFTER: Char Hare Island Calm */}
-            <div className="bg-[#F0F7F2] rounded-[28px] p-5 sm:p-6 border border-nature-200 shadow-card">
+            {/* AFTER: Char Hare Island Calm — 3D Tactile Card */}
+            <Tilt3DCard
+              maxTilt={4}
+              className="bg-gradient-to-b from-[#F5FBF6] to-[#E6F1E9] rounded-[28px] p-5 sm:p-6 border border-white/85 border-b-[6px] border-b-[#B5CBB9] shadow-[inset_0_2px_0_rgba(255,255,255,0.95),0_22px_40px_-14px_rgba(31,43,34,0.2)]"
+            >
               <div className="flex items-center justify-between mb-4">
                 <div>
                   <h3 className="font-serif text-xl font-extrabold text-nature-950">After</h3>
@@ -735,7 +837,7 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
                   <span className="font-extrabold text-emerald-700">96%</span>
                 </div>
               </div>
-            </div>
+            </Tilt3DCard>
           </div>
         </div>
 

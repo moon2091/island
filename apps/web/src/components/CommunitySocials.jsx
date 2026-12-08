@@ -7,6 +7,7 @@ import {
   QrCode,
 } from 'lucide-react';
 import { trackEvent } from '../utils/analytics';
+import { Tilt3DCard } from './Tilt3DCard';
 
 const WHATSAPP_COMMUNITY_URL =
   'https://chat.whatsapp.com/KfL57wvJKvQBmF0V4LkP34?s=cl&p=i&iam=2';
@@ -35,8 +36,11 @@ export function CommunitySocials() {
 
         {/* 2-Column Featured Grid: WhatsApp Community (with QR) + Official Facebook Page */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
-          {/* Left: Char Hare WhatsApp Community Card with Scannable QR */}
-          <div className="lg:col-span-7 bg-gradient-to-br from-olive-900 via-nature-900 to-olive-800 text-white rounded-[30px] p-6 sm:p-8 shadow-float border border-olive-700 flex flex-col sm:flex-row items-center gap-6 sm:gap-8">
+          {/* Left: Char Hare WhatsApp Community 3D Olive Card with Scannable QR */}
+          <Tilt3DCard
+            maxTilt={4}
+            className="lg:col-span-7 card-3d-olive text-white rounded-[30px] p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-6 sm:gap-8"
+          >
             {/* Scannable QR Code Frame */}
             <div className="w-48 sm:w-52 shrink-0 bg-white rounded-2xl p-2 shadow-xl overflow-hidden">
               <div className="aspect-[3/4] w-full rounded-xl overflow-hidden bg-[#25D366]">
@@ -86,14 +90,14 @@ export function CommunitySocials() {
                 মোবাইল থেকে বাটনে ট্যাপ করুন অথবা ডেস্কটপ থেকে WhatsApp ক্যামেরা দিয়ে QR কোড স্ক্যান করুন।
               </p>
             </div>
-          </div>
+          </Tilt3DCard>
 
-          {/* Right: Prominent Official Facebook Page Card */}
+          {/* Right: Prominent Official Facebook Page 3D Tactile Card */}
           <a
             href={FACEBOOK_URL}
             target="_blank"
             rel="noreferrer"
-            className="lg:col-span-5 group bg-sand-50 hover:bg-[#1877F2] rounded-[30px] p-6 sm:p-8 border border-sand-300 hover:border-[#1877F2] shadow-card hover:shadow-float transition-all duration-300 flex flex-col justify-between"
+            className="lg:col-span-5 group card-3d hover:bg-[#1877F2] hover:bg-none rounded-[30px] p-6 sm:p-8 transition-all duration-300 flex flex-col justify-between hover:-translate-y-1.5"
           >
             <div>
               <div className="flex items-start justify-between gap-4">

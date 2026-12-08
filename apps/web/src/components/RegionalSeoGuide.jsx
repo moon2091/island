@@ -9,6 +9,7 @@ import {
   HelpCircle,
   Anchor,
 } from 'lucide-react';
+import { Tilt3DCard } from './Tilt3DCard';
 
 const REGIONAL_DESTINATIONS = [
   {
@@ -120,16 +121,17 @@ export function RegionalSeoGuide({ onNavigateSlug }) {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
             {REGIONAL_DESTINATIONS.map((place) => {
               const isApricot = place.mood === 'apricot';
               return (
-                <article
+                <Tilt3DCard
                   key={place.name}
-                  className={`group rounded-[30px] overflow-hidden border shadow-card hover:shadow-float transition-all duration-300 flex flex-col justify-between ${
+                  maxTilt={5}
+                  className={`group rounded-[30px] overflow-hidden flex flex-col justify-between transition-shadow duration-300 ${
                     isApricot
-                      ? 'bg-gradient-to-b from-[#F8EAD5] via-[#F6EFE4] to-[#FAF5EC] border-terracotta-200/80'
-                      : 'bg-gradient-to-b from-[#E1ECE4] via-[#ECF2EC] to-[#F5F8F4] border-nature-200'
+                      ? 'bg-gradient-to-b from-[#F8EAD5] via-[#F6EFE4] to-[#FAF5EC] border border-white/80 border-b-[6px] border-b-[#D5B796] shadow-[inset_0_2px_0_rgba(255,255,255,0.95),0_22px_40px_-14px_rgba(45,33,20,0.24)]'
+                      : 'bg-gradient-to-b from-[#E1ECE4] via-[#ECF2EC] to-[#F5F8F4] border border-white/80 border-b-[6px] border-b-[#B7CBB8] shadow-[inset_0_2px_0_rgba(255,255,255,0.95),0_22px_40px_-14px_rgba(31,43,34,0.22)]'
                   }`}
                 >
                   {/* Open Editorial Sky Header */}
@@ -152,7 +154,7 @@ export function RegionalSeoGuide({ onNavigateSlug }) {
                     </p>
                   </div>
 
-                  {/* Layered Scenic Photo Canvas with Centered Bottom Pill CTA */}
+                  {/* Layered Scenic Photo Canvas with Centered Bottom 3D Pill CTA */}
                   <div className="relative h-56 sm:h-60 w-full overflow-hidden mt-auto">
                     <img
                       src={place.image}
@@ -167,7 +169,7 @@ export function RegionalSeoGuide({ onNavigateSlug }) {
                     />
                     <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#1D2419]/90 via-[#1D2419]/40 to-transparent" />
 
-                    {/* Route micro-caption & Centered Pill CTA */}
+                    {/* Route micro-caption & Centered 3D Pushable Pill CTA */}
                     <div className="absolute inset-x-4 bottom-4 flex flex-col items-center text-center gap-2.5">
                       <p className="text-[11px] text-sand-100/95 font-medium line-clamp-1 drop-shadow">
                         <Anchor className="w-3 h-3 inline mr-1 text-campfire-sunset" />
@@ -181,24 +183,27 @@ export function RegionalSeoGuide({ onNavigateSlug }) {
                             onNavigateSlug(place.path);
                           }
                         }}
-                        className={`px-5 py-2 rounded-full text-[11px] font-extrabold uppercase tracking-[0.12em] shadow-md transition-all active:scale-95 ${
+                        className={`px-5 py-2 rounded-full text-[11px] font-extrabold uppercase tracking-[0.12em] ${
                           isApricot
-                            ? 'bg-campfire hover:bg-campfire-hover text-white'
-                            : 'bg-sand-50 hover:bg-white text-nature-950'
+                            ? 'btn-3d-terracotta text-white'
+                            : 'btn-3d-ivory text-nature-950'
                         }`}
                       >
                         Explore Guide &rarr;
                       </a>
                     </div>
                   </div>
-                </article>
+                </Tilt3DCard>
               );
             })}
 
-            {/* Direct Connect With Local People Editorial Card */}
-            <div className="bg-gradient-to-b from-olive-900 via-nature-900 to-[#1D2419] text-white rounded-[30px] p-7 border border-olive-700 shadow-float flex flex-col justify-between text-center">
+            {/* Direct Connect With Local People 3D Olive Editorial Card */}
+            <Tilt3DCard
+              maxTilt={5}
+              className="card-3d-olive text-white rounded-[30px] p-7 flex flex-col justify-between text-center"
+            >
               <div className="pt-2">
-                <span className="inline-block px-3.5 py-1 rounded-full bg-campfire text-white text-[10px] font-extrabold uppercase tracking-[0.18em] mb-3 shadow-sm">
+                <span className="inline-block px-3.5 py-1 rounded-full bg-campfire text-white text-[10px] font-extrabold uppercase tracking-[0.18em] mb-3 shadow-md">
                   Connect With Local People
                 </span>
                 <h3 className="font-serif text-2xl font-extrabold text-white leading-snug">
@@ -208,10 +213,10 @@ export function RegionalSeoGuide({ onNavigateSlug }) {
                   চর হেয়ার, চর মন্তাজ, সোনারচর, চর কুকরি বা জাহাজমারা ভ্রমণের যেকোনো তথ্যের জন্য কোনো দালাল ছাড়াই সরাসরি আমাদের স্থানীয় টিম ও গাইড আইয়ুব খানের সাথে যোগাযোগ করুন।
                 </p>
               </div>
-              <div className="mt-6 space-y-2.5">
+              <div className="mt-6 space-y-3">
                 <a
                   href="tel:+8801719368178"
-                  className="w-full py-3 px-4 rounded-full bg-sand-50 text-nature-950 hover:bg-white font-extrabold text-xs flex items-center justify-center gap-2 transition-colors shadow-sm"
+                  className="w-full py-3 px-4 rounded-full btn-3d-ivory text-nature-950 font-extrabold text-xs flex items-center justify-center gap-2"
                 >
                   <PhoneCall className="w-3.5 h-3.5 text-campfire" />
                   <span>Local Guide Aiub Khan: 01719368178</span>
@@ -220,13 +225,13 @@ export function RegionalSeoGuide({ onNavigateSlug }) {
                   href="https://wa.me/8801713880032?text=Hello%20Island%20Camping%20BD%2C%20I%20need%20authentic%20info%20for%20Char%20Hare%20%2F%20Char%20Montaz%20%2F%20Char%20Kukri%20%2F%20Jahajmara."
                   target="_blank"
                   rel="noreferrer"
-                  className="w-full py-3 px-4 rounded-full bg-[#25D366] hover:bg-[#20ba59] text-emerald-950 font-black text-xs flex items-center justify-center gap-2 transition-colors shadow-md"
+                  className="w-full py-3 px-4 rounded-full btn-3d-whatsapp text-emerald-950 font-black text-xs flex items-center justify-center gap-2"
                 >
                   <MessageCircle className="w-3.5 h-3.5 fill-emerald-950" />
                   <span>WhatsApp Desk: +8801713880032</span>
                 </a>
               </div>
-            </div>
+            </Tilt3DCard>
           </div>
         </div>
 

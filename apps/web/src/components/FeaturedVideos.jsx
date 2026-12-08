@@ -19,12 +19,12 @@ export function FeaturedVideos() {
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-campfire/10 text-campfire text-xs font-extrabold uppercase tracking-wider mb-3">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sand-50 text-campfire border border-sand-300 text-[11px] font-extrabold uppercase tracking-[0.18em] mb-3 shadow-sm">
               <Youtube className="w-4 h-4 fill-campfire text-white" />
               <span>বাস্তব ভ্রমণ অভিজ্ঞতা (Visual Travel Vlogs)</span>
             </div>
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-nature-950 tracking-tight">
-              See the Real Adventure of Char Hare & Shonar Char
+            <h2 className="font-serif text-2xl sm:text-4xl font-extrabold text-nature-950 tracking-tight">
+              See the Real Adventure of Char Hare &amp; Shonar Char
             </h2>
             <p className="mt-2 text-xs sm:text-sm text-stone-600 max-w-2xl leading-relaxed">
               অভিযাত্রীদের ক্যামেরায় ধারণ করা চর হেয়ারের কোটি লাল কাঁকড়া, কাঠের ওয়াচ টাওয়ার, নির্জন বালিয়াড়ি ও সোনার চরের হরিণের ট্রেইলের বাস্তব ভিডিও চিত্র দেখে নিন।
@@ -37,10 +37,10 @@ export function FeaturedVideos() {
               <button
                 key={cat}
                 onClick={() => setFilterCategory(cat)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all whitespace-nowrap ${
+                className={`px-4 py-2 rounded-full text-xs font-bold transition-all whitespace-nowrap ${
                   filterCategory === cat
-                    ? 'bg-nature-900 text-white shadow-sm'
-                    : 'bg-white text-stone-700 hover:bg-sand-300 border border-sand-400'
+                    ? 'bg-olive-800 text-white shadow-sm'
+                    : 'bg-sand-50 text-stone-700 hover:bg-sand-300 border border-sand-300'
                 }`}
               >
                 {cat === 'All' ? 'All Videos' : cat}
@@ -55,7 +55,7 @@ export function FeaturedVideos() {
             <div
               key={video.id}
               onClick={() => setActiveVideo(video)}
-              className="group bg-white rounded-2xl overflow-hidden border border-sand-300 hover:border-stone-400 shadow-card hover:shadow-float transition-all duration-300 cursor-pointer flex flex-col"
+              className="group bg-sand-50 rounded-[26px] overflow-hidden border border-sand-300 hover:border-campfire/50 shadow-card hover:shadow-float transition-all duration-300 cursor-pointer flex flex-col"
             >
               {/* Thumbnail Container */}
               <div className="relative aspect-video w-full overflow-hidden bg-stone-900">

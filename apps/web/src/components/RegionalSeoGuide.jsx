@@ -14,45 +14,60 @@ const REGIONAL_DESTINATIONS = [
   {
     path: '/char-hare',
     name: 'Char Hare (চর হেয়ার)',
+    eyebrow: 'RANGABALI • PATUAKHALI',
     altNames: 'Char Heyar • Char Hair • চর হরে',
     region: 'রাঙ্গাবালী, পটুয়াখালী (Rangabali, Patuakhali)',
     route: 'ঢাকা সদরঘাট → চর মোন্তাজ লঞ্চ → ট্রলারে ৪৫-৬০ মিনিটে চর হেয়ার',
+    image: '/images/real/char-hare-7.jpg',
+    mood: 'apricot',
     highlights:
       'কোটি লাল কাঁকড়ার সৈকত, নির্জন বালিয়াড়ি, ঝাউবন, সূর্যাস্ত-সূর্যোদয় এবং তারার নিচে তাঁবু ক্যাম্পিংয়ের জন্য বাংলাদেশের অন্যতম সেরা দ্বীপ।',
   },
   {
     path: '/shonar-char',
-    name: 'Shonar Char (সোনারচর / সোনার চর)',
+    name: 'Shonar Char (সোনারচর)',
+    eyebrow: 'MINI SUNDARBANS • PATUAKHALI',
     altNames: 'Sonar Char • Golden Island',
     region: 'রাঙ্গাবালী, পটুয়াখালী',
     route: 'চর মোন্তাজ লঞ্চঘাট থেকে ট্রলারে সোনারচর চ্যানেল হয়ে সোনারচর বিচ',
+    image: '/images/real/char-hare-5.jpg',
+    mood: 'sage',
     highlights:
       'সুন্দরবনের মতো ঘন ম্যানগ্রোভ বন, চিত্রা হরিণ, বুনো মহিষ, পরিযায়ী পাখি এবং একই সৈকত থেকে সূর্যোদয় ও সূর্যাস্ত দেখার বিরল সুযোগ।',
   },
   {
     path: '/char-montaz',
-    name: 'Char Montaz (চর মন্তাজ / চর মোন্তাজ)',
+    name: 'Char Montaz (চর মোন্তাজ)',
+    eyebrow: 'ISLAND GATEWAY • MANTA TRIBE',
     altNames: 'Char Montaj • চরমোন্তাজ',
     region: 'রাঙ্গাবালী, পটুয়াখালী',
     route: 'ঢাকা সদরঘাট থেকে প্রতিদিন বিকেল ৫:৩০ টায় সরাসরি লঞ্চ (সকাল ৭:৩০ টায় পৌঁছায়)',
+    image: '/images/char-montaz-village.jpg',
+    mood: 'apricot',
     highlights:
       'চর হেয়ার ও সোনারচর যাওয়ার প্রধান গেটওয়ে। এখানকার শান্ত গ্রাম, ভিলেজ হোমস্টে এবং জলের যাযাবর মান্তা সম্প্রদায়ের (Manta Community) জীবনধারা বিশ্বখ্যাত।',
   },
   {
     path: '/char-kukri-mukri',
-    name: 'Char Kukri Mukri (চর কুকরি মুকরি / চর কুকরি)',
-    altNames: 'Char Kukri • চর কুকরি',
+    name: 'Char Kukri Mukri (চর কুকরি)',
+    eyebrow: 'CHAR FASSON • BHOLA',
+    altNames: 'Char Kukri • চর কুকরি মুকরি',
     region: 'চরফ্যাশন, ভোলা (Char Fasson, Bhola)',
     route: 'ঢাকা সদরঘাট → বেতুয়া / ঘোষেরহাট লঞ্চ → কচ্ছপিয়া ঘাট → ট্রলারে চর কুকরি মুকরি',
+    image: '/images/shonar-char-mangrove.jpg',
+    mood: 'sage',
     highlights:
       'দক্ষিণাঞ্চলের বৃহত্তম বন্যপ্রাণী অভয়ারণ্য, নারিকেল বাগান, বালুর চর, ম্যানগ্রোভ খাল এবং চর মোন্তাজ-চর হেয়ার রুটের কাছাকাছি অন্যতম জনপ্রিয় ইকো-ট্যুরিজম কেন্দ্র।',
   },
   {
     path: '/jahajmara',
-    name: 'Jahajmara (জাহাজমারা / জাহাজ মারা)',
+    name: 'Jahajmara (জাহাজমারা)',
+    eyebrow: 'ESTUARY BEACH • PATUAKHALI',
     altNames: 'Jahaj Mara • জাহাজ মারা সি-বিচ',
     region: 'রাঙ্গাবালী, পটুয়াখালী',
     route: 'গলাচিপা বা চর মোন্তাজ থেকে ট্রলার/বোট অথবা কুয়াকাটা গঙ্গামতি হয়ে মোহনা পথ',
+    image: '/images/jahaj-mara-estuary.jpg',
+    mood: 'apricot',
     highlights:
       'নিভৃত ঝাউবন, শান্ত নদীর মোহনা, লাল কাঁকড়া ও জনকোলাহলমুক্ত নিরিবিলি সূর্যাস্ত উপভোগের জন্য আদর্শ দ্বীপ সৈকত।',
   },
@@ -90,92 +105,122 @@ export function RegionalSeoGuide({ onNavigateSlug }) {
       className="py-14 sm:py-20 bg-sand-100 border-b border-sand-300"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        {/* Regional Destination Hub */}
+        {/* Regional Destination Hub — Editorial Story Cards */}
         <div>
-          <div className="max-w-3xl mb-8">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-nature-100 text-nature-900 border border-nature-200 text-xs font-extrabold uppercase tracking-wider mb-3">
-              <Compass className="w-3.5 h-3.5 text-nature-800" />
+          <div className="max-w-3xl mb-10">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sand-50 text-olive-800 border border-sand-300 text-[11px] font-extrabold uppercase tracking-[0.18em] mb-3 shadow-sm">
+              <Compass className="w-3.5 h-3.5 text-campfire" />
               <span>দক্ষিণাঞ্চলের দ্বীপ ভ্রমণ গাইড • Authentic Regional Guide</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-nature-950 tracking-tight">
-              Char Hare, Char Montaz, Shonar Char, Char Kukri Mukri &amp; Jahajmara Travel Guide
+            <h2 className="font-serif text-2xl sm:text-4xl font-extrabold text-nature-950 tracking-tight leading-tight">
+              Char Hare, Char Montaz, Shonar Char, Char Kukri Mukri &amp; Jahajmara
             </h2>
-            <p className="mt-2 text-xs sm:text-sm text-stone-600 leading-relaxed">
+            <p className="mt-2.5 text-xs sm:text-sm text-stone-600 leading-relaxed">
               চর হেয়ার, চর মন্তাজ, সোনারচর, চর কুকরি মুকরি ও জাহাজমারা ভ্রমণের সঠিক তথ্য, যাতায়াতের রুট এবং স্থানীয় গাইডের সাথে সরাসরি যোগাযোগের নির্ভরযোগ্য মাধ্যম।
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {REGIONAL_DESTINATIONS.map((place) => (
-              <article
-                key={place.name}
-                className="bg-white rounded-2xl p-5 border border-sand-300 shadow-card flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center gap-1.5 text-[11px] font-bold text-nature-800 mb-1">
-                    <MapPin className="w-3.5 h-3.5 text-campfire shrink-0" />
-                    <span>{place.region}</span>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {REGIONAL_DESTINATIONS.map((place) => {
+              const isApricot = place.mood === 'apricot';
+              return (
+                <article
+                  key={place.name}
+                  className={`group rounded-[30px] overflow-hidden border shadow-card hover:shadow-float transition-all duration-300 flex flex-col justify-between ${
+                    isApricot
+                      ? 'bg-gradient-to-b from-[#F8EAD5] via-[#F6EFE4] to-[#FAF5EC] border-terracotta-200/80'
+                      : 'bg-gradient-to-b from-[#E1ECE4] via-[#ECF2EC] to-[#F5F8F4] border-nature-200'
+                  }`}
+                >
+                  {/* Open Editorial Sky Header */}
+                  <div className="px-6 pt-7 pb-5 text-center">
+                    <div
+                      className={`text-[10px] font-extrabold uppercase tracking-[0.22em] mb-2 ${
+                        isApricot ? 'text-campfire' : 'text-olive-700'
+                      }`}
+                    >
+                      {place.eyebrow}
+                    </div>
+                    <h3 className="font-serif text-xl sm:text-2xl font-extrabold text-nature-950 leading-snug">
+                      {place.name}
+                    </h3>
+                    <div className="text-[11px] text-stone-500 font-medium mt-1">
+                      {place.altNames}
+                    </div>
+                    <p className="text-xs sm:text-[13px] text-stone-700 leading-relaxed mt-3 line-clamp-3">
+                      {place.highlights}
+                    </p>
                   </div>
-                  <h3 className="font-extrabold text-base sm:text-lg text-nature-950">
-                    {place.name}
-                  </h3>
-                  <div className="text-[11px] text-stone-400 font-semibold mb-2.5">
-                    {place.altNames}
-                  </div>
-                  <p className="text-xs sm:text-sm text-stone-700 leading-relaxed mb-3">
-                    {place.highlights}
-                  </p>
-                </div>
 
-                <div className="pt-3 border-t border-sand-200 space-y-2.5">
-                  <div className="text-[11px] text-stone-600 flex items-start gap-1.5">
-                    <Anchor className="w-3.5 h-3.5 text-nature-800 shrink-0 mt-0.5" />
-                    <span>
-                      <strong className="text-stone-800">যাতায়াত:</strong> {place.route}
-                    </span>
-                  </div>
-                  <a
-                    href={place.path}
-                    onClick={(e) => {
-                      if (onNavigateSlug) {
-                        e.preventDefault();
-                        onNavigateSlug(place.path);
-                      }
-                    }}
-                    className="inline-flex items-center gap-1 text-xs font-extrabold text-campfire hover:text-campfire-hover transition-colors"
-                  >
-                    <span>সম্পূর্ণ ভ্রমণ গাইড পড়ুন ({place.path}) &rarr;</span>
-                  </a>
-                </div>
-              </article>
-            ))}
+                  {/* Layered Scenic Photo Canvas with Centered Bottom Pill CTA */}
+                  <div className="relative h-56 sm:h-60 w-full overflow-hidden mt-auto">
+                    <img
+                      src={place.image}
+                      alt={place.name}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      loading="lazy"
+                    />
+                    <div
+                      className={`absolute inset-x-0 top-0 h-14 bg-gradient-to-b ${
+                        isApricot ? 'from-[#FAF5EC]' : 'from-[#F5F8F4]'
+                      } to-transparent`}
+                    />
+                    <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#1D2419]/90 via-[#1D2419]/40 to-transparent" />
 
-            {/* Direct Connect With Local People Card */}
-            <div className="bg-gradient-to-br from-nature-950 to-emerald-900 text-white rounded-2xl p-5 border border-emerald-800 shadow-card flex flex-col justify-between">
-              <div>
-                <span className="inline-block px-2.5 py-0.5 rounded-full bg-campfire text-white text-[10px] font-extrabold uppercase tracking-wider mb-2">
+                    {/* Route micro-caption & Centered Pill CTA */}
+                    <div className="absolute inset-x-4 bottom-4 flex flex-col items-center text-center gap-2.5">
+                      <p className="text-[11px] text-sand-100/95 font-medium line-clamp-1 drop-shadow">
+                        <Anchor className="w-3 h-3 inline mr-1 text-campfire-sunset" />
+                        {place.route}
+                      </p>
+                      <a
+                        href={place.path}
+                        onClick={(e) => {
+                          if (onNavigateSlug) {
+                            e.preventDefault();
+                            onNavigateSlug(place.path);
+                          }
+                        }}
+                        className={`px-5 py-2 rounded-full text-[11px] font-extrabold uppercase tracking-[0.12em] shadow-md transition-all active:scale-95 ${
+                          isApricot
+                            ? 'bg-campfire hover:bg-campfire-hover text-white'
+                            : 'bg-sand-50 hover:bg-white text-nature-950'
+                        }`}
+                      >
+                        Explore Guide &rarr;
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+
+            {/* Direct Connect With Local People Editorial Card */}
+            <div className="bg-gradient-to-b from-olive-900 via-nature-900 to-[#1D2419] text-white rounded-[30px] p-7 border border-olive-700 shadow-float flex flex-col justify-between text-center">
+              <div className="pt-2">
+                <span className="inline-block px-3.5 py-1 rounded-full bg-campfire text-white text-[10px] font-extrabold uppercase tracking-[0.18em] mb-3 shadow-sm">
                   Connect With Local People
                 </span>
-                <h3 className="font-extrabold text-lg text-white leading-snug">
+                <h3 className="font-serif text-2xl font-extrabold text-white leading-snug">
                   স্থানীয় গাইড ও ট্রলার বুকিংয়ের জন্য সরাসরি কথা বলুন
                 </h3>
-                <p className="text-xs text-sand-200 mt-2 leading-relaxed">
+                <p className="text-xs sm:text-sm text-sand-200 mt-3 leading-relaxed">
                   চর হেয়ার, চর মন্তাজ, সোনারচর, চর কুকরি বা জাহাজমারা ভ্রমণের যেকোনো তথ্যের জন্য কোনো দালাল ছাড়াই সরাসরি আমাদের স্থানীয় টিম ও গাইড আইয়ুব খানের সাথে যোগাযোগ করুন।
                 </p>
               </div>
-              <div className="mt-4 space-y-2">
+              <div className="mt-6 space-y-2.5">
                 <a
                   href="tel:+8801719368178"
-                  className="w-full py-2.5 px-3 rounded-xl bg-white text-nature-950 hover:bg-sand-200 font-extrabold text-xs flex items-center justify-center gap-1.5 transition-colors"
+                  className="w-full py-3 px-4 rounded-full bg-sand-50 text-nature-950 hover:bg-white font-extrabold text-xs flex items-center justify-center gap-2 transition-colors shadow-sm"
                 >
-                  <PhoneCall className="w-3.5 h-3.5 text-nature-800" />
+                  <PhoneCall className="w-3.5 h-3.5 text-campfire" />
                   <span>Local Guide Aiub Khan: 01719368178</span>
                 </a>
                 <a
                   href="https://wa.me/8801713880032?text=Hello%20Island%20Camping%20BD%2C%20I%20need%20authentic%20info%20for%20Char%20Hare%20%2F%20Char%20Montaz%20%2F%20Char%20Kukri%20%2F%20Jahajmara."
                   target="_blank"
                   rel="noreferrer"
-                  className="w-full py-2.5 px-3 rounded-xl bg-[#25D366] hover:bg-[#20ba59] text-emerald-950 font-black text-xs flex items-center justify-center gap-1.5 transition-colors"
+                  className="w-full py-3 px-4 rounded-full bg-[#25D366] hover:bg-[#20ba59] text-emerald-950 font-black text-xs flex items-center justify-center gap-2 transition-colors shadow-md"
                 >
                   <MessageCircle className="w-3.5 h-3.5 fill-emerald-950" />
                   <span>WhatsApp Desk: +8801713880032</span>
@@ -187,14 +232,14 @@ export function RegionalSeoGuide({ onNavigateSlug }) {
 
         {/* Authentic Traveler FAQ (Matches FAQPage Schema.org JSON-LD) */}
         <div className="max-w-4xl mx-auto">
-          <div className="flex items-center gap-2 mb-5">
+          <div className="flex items-center gap-2.5 mb-5">
             <HelpCircle className="w-5 h-5 text-campfire" />
-            <h3 className="text-xl sm:text-2xl font-extrabold text-nature-950">
+            <h3 className="font-serif text-xl sm:text-2xl font-extrabold text-nature-950">
               সাধারণ জিজ্ঞাসা (Frequently Asked Questions)
             </h3>
           </div>
 
-          <div className="bg-white rounded-2xl border border-sand-300 divide-y divide-sand-200 overflow-hidden shadow-sm">
+          <div className="bg-sand-50 rounded-[26px] border border-sand-300 divide-y divide-sand-200 overflow-hidden shadow-card">
             {REGIONAL_FAQS.map((item, idx) => {
               const isOpen = openFaq === idx;
               return (

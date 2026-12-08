@@ -11,20 +11,20 @@ export function TravelArticles() {
         
         {/* Section Header */}
         <div className="mb-8 sm:mb-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-nature-100 text-nature-900 border border-nature-200 text-xs font-extrabold uppercase tracking-wider mb-3">
-            <Newspaper className="w-3.5 h-3.5 text-nature-800" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sand-100 text-olive-800 border border-sand-300 text-[11px] font-extrabold uppercase tracking-[0.18em] mb-3">
+            <Newspaper className="w-3.5 h-3.5 text-campfire" />
             <span>গণমাধ্যম ও ভ্রমণ প্রকাশনা (Media Press &amp; Travel Blog)</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-nature-950 tracking-tight">
+          <h2 className="font-serif text-2xl sm:text-4xl font-extrabold text-nature-950 tracking-tight">
             National Media Features on Char Heyar &amp; Shonar Char
           </h2>
-          <p className="mt-1.5 text-xs sm:text-sm text-stone-600 leading-relaxed">
+          <p className="mt-2 text-xs sm:text-sm text-stone-600 leading-relaxed">
             দৈনিক ইত্তেফাক, দৈনিক জনকণ্ঠ, আজকের পত্রিকা এবং ভ্রমণ গাইডের বিশেষ প্রতিবেদন ও ভ্রমণ গাইডলাইন। শিরোনামে ক্লিক করে মূল প্রতিবেদন পড়ুন।
           </p>
         </div>
 
         {/* Blog-Style Clickable Headlines List */}
-        <div className="bg-white rounded-2xl sm:rounded-3xl border border-sand-300 shadow-card divide-y divide-sand-200 overflow-hidden">
+        <div className="bg-white/90 rounded-[28px] border border-sand-300 shadow-card divide-y divide-sand-200 overflow-hidden">
           {TRAVEL_ARTICLES.map((article, idx) => (
             <article
               key={article.id}

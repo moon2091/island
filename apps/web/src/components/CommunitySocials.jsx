@@ -21,14 +21,14 @@ export function CommunitySocials() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-200 text-xs font-extrabold uppercase tracking-wider mb-3">
-            <Users className="w-4 h-4 text-emerald-700" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sand-50 text-olive-800 border border-sand-300 text-[11px] font-extrabold uppercase tracking-[0.18em] mb-3 shadow-sm">
+            <Users className="w-3.5 h-3.5 text-campfire" />
             <span>আমাদের কমিউনিটি ও ফেসবুক পেজ • Join Our Community</span>
           </div>
-          <h2 className="text-2xl sm:text-4xl font-extrabold text-nature-950 tracking-tight">
+          <h2 className="font-serif text-2xl sm:text-4xl font-extrabold text-nature-950 tracking-tight">
             Join Char Hare Tour Community &amp; Follow Us on Facebook
           </h2>
-          <p className="mt-2 text-xs sm:text-sm text-stone-600 leading-relaxed">
+          <p className="mt-2.5 text-xs sm:text-sm text-stone-600 leading-relaxed">
             আসন্ন শীতের গ্রুপ ট্যুর, চর হেয়ার ও সোনারচরের লাইভ আপডেট, ছবি এবং ভ্রমণসঙ্গী পেতে আমাদের WhatsApp Community ও Facebook পেজে যুক্ত হোন।
           </p>
         </div>
@@ -36,7 +36,7 @@ export function CommunitySocials() {
         {/* 2-Column Featured Grid: WhatsApp Community (with QR) + Official Facebook Page */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
           {/* Left: Char Hare WhatsApp Community Card with Scannable QR */}
-          <div className="lg:col-span-7 bg-gradient-to-br from-emerald-950 via-nature-950 to-emerald-900 text-white rounded-3xl p-6 sm:p-8 shadow-float border border-emerald-800/60 flex flex-col sm:flex-row items-center gap-6 sm:gap-8">
+          <div className="lg:col-span-7 bg-gradient-to-br from-olive-900 via-nature-900 to-olive-800 text-white rounded-[30px] p-6 sm:p-8 shadow-float border border-olive-700 flex flex-col sm:flex-row items-center gap-6 sm:gap-8">
             {/* Scannable QR Code Frame */}
             <div className="w-48 sm:w-52 shrink-0 bg-white rounded-2xl p-2 shadow-xl overflow-hidden">
               <div className="aspect-[3/4] w-full rounded-xl overflow-hidden bg-[#25D366]">
@@ -60,7 +60,7 @@ export function CommunitySocials() {
                 <span>Official WhatsApp Group</span>
               </div>
 
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+              <h3 className="font-serif text-2xl sm:text-3xl font-extrabold text-white leading-tight">
                 Char Hare Tour Community
               </h3>
 
@@ -74,7 +74,7 @@ export function CommunitySocials() {
                   target="_blank"
                   rel="noreferrer"
                   onClick={() => trackEvent('whatsapp_community_join_click', { location: 'community_section' })}
-                  className="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-[#25D366] hover:bg-[#20ba59] text-emerald-950 font-black text-sm flex items-center justify-center gap-2 shadow-lg transition-transform active:scale-95"
+                  className="w-full sm:w-auto px-6 py-3.5 rounded-full bg-[#25D366] hover:bg-[#20ba59] text-emerald-950 font-black text-sm flex items-center justify-center gap-2 shadow-lg transition-transform active:scale-95"
                 >
                   <MessageCircle className="w-4 h-4 fill-emerald-950" />
                   <span>Join WhatsApp Community</span>
@@ -93,7 +93,7 @@ export function CommunitySocials() {
             href={FACEBOOK_URL}
             target="_blank"
             rel="noreferrer"
-            className="lg:col-span-5 group bg-white hover:bg-[#1877F2] rounded-3xl p-6 sm:p-8 border border-sand-300 hover:border-[#1877F2] shadow-card hover:shadow-float transition-all duration-300 flex flex-col justify-between"
+            className="lg:col-span-5 group bg-sand-50 hover:bg-[#1877F2] rounded-[30px] p-6 sm:p-8 border border-sand-300 hover:border-[#1877F2] shadow-card hover:shadow-float transition-all duration-300 flex flex-col justify-between"
           >
             <div>
               <div className="flex items-start justify-between gap-4">

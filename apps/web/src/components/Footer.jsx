@@ -19,20 +19,20 @@ export function Footer({ onOpenLogistics, onSelectDestination }) {
     'https://wa.me/8801713880032?text=Hello%20Island%20Camping%20BD%2C%20I%20want%20to%20inquire%20about%20Char%20Hare%20and%20southern%20island%20camps%20(Booking%20%26%20Queries)';
 
   return (
-    <footer className="bg-nature-950 text-sand-200 pt-16 pb-24 sm:pb-12 border-t border-nature-900">
+    <footer className="bg-olive-900 text-sand-200 pt-16 pb-24 sm:pb-12 border-t border-olive-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Top Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-nature-800">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-olive-700/70">
           
           {/* Col 1: Brand & Bio & Socials */}
           <div className="md:col-span-1 space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-nature-900 flex items-center justify-center text-campfire shadow-inner">
-                <Flame className="w-6 h-6 fill-campfire" />
+              <div className="w-10 h-10 rounded-2xl bg-olive-800 border border-olive-700 flex items-center justify-center text-campfire-sunset shadow-inner">
+                <Flame className="w-6 h-6 fill-campfire-sunset" />
               </div>
-              <span className="font-extrabold text-xl text-white tracking-tight">
-                Island Camping <span className="text-campfire">BD</span>
+              <span className="font-serif font-extrabold text-xl text-white tracking-tight">
+                Island Camping <span className="font-sans text-campfire-sunset">BD</span>
               </span>
             </div>
             <p className="text-xs text-sand-300 leading-relaxed">
@@ -203,7 +203,7 @@ export function Footer({ onOpenLogistics, onSelectDestination }) {
             </h4>
 
             {/* WhatsApp Business Card */}
-            <div className="p-4 rounded-2xl bg-gradient-to-br from-nature-900 to-emerald-950/80 border border-emerald-800/60 shadow-lg space-y-2.5">
+            <div className="p-5 rounded-[24px] bg-gradient-to-br from-olive-800 to-nature-950 border border-olive-700 shadow-lg space-y-2.5">
               <div className="flex items-center gap-2 text-emerald-400 font-bold text-xs uppercase tracking-wide">
                 <MessageCircle className="w-4 h-4 text-[#25D366] fill-[#25D366]" />
                 <span>WhatsApp Business (Booking)</span>

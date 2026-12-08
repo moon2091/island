@@ -28,21 +28,21 @@ export function Navbar({
 
   return (
     <>
-      <header className="sticky top-0 z-40 bg-sand-50/95 backdrop-blur-md border-b border-sand-300">
-        {/* Top Utility Contact Bar (Always visible on mobile & desktop) */}
-        <div className="bg-nature-950 text-sand-100 border-b border-nature-900">
+      <header className="sticky top-0 z-40 glass-ivory border-b border-sand-300/80 shadow-sm">
+        {/* Top Utility Contact Bar (Olive-Moss Explorer Bar — Always visible) */}
+        <div className="bg-olive-900 text-sand-100 border-b border-olive-800">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex flex-wrap items-center justify-center sm:justify-between gap-x-4 gap-y-1 text-[11px] sm:text-xs font-semibold">
             <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
               <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 text-[#25D366] hover:text-emerald-300 transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 text-[#5CE68B] hover:text-emerald-200 transition-colors whitespace-nowrap"
               >
-                <MessageCircle className="w-3.5 h-3.5 fill-[#25D366] shrink-0" />
+                <MessageCircle className="w-3.5 h-3.5 fill-[#25D366] text-[#25D366] shrink-0" />
                 <span>WhatsApp Booking: +8801713880032</span>
               </a>
-              <span className="hidden sm:inline text-nature-700">|</span>
+              <span className="hidden sm:inline text-olive-600">|</span>
               <a
                 href="tel:+8801719368178"
                 className="inline-flex items-center gap-1.5 text-campfire-sunset hover:text-white transition-colors whitespace-nowrap"
@@ -51,30 +51,30 @@ export function Navbar({
                 <span>Local Guide Aiub Khan: 01719368178</span>
               </a>
             </div>
-            <span className="hidden lg:inline text-sand-300 font-medium whitespace-nowrap">
-              শীতের বিশেষ ইকো-ট্যুর • Char Montaz → Shonar Char → Char Hare (৳2,500)
+            <span className="hidden lg:inline text-sand-200/90 font-medium tracking-wide whitespace-nowrap">
+              শীতের বিশেষ ইকো-ট্যুর • Nov–Mar • Char Montaz → Shonar Char → Char Hare
             </span>
           </div>
         </div>
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16 sm:h-20 gap-3 sm:gap-4">
+          <div className="flex items-center justify-between h-16 sm:h-[76px] gap-3 sm:gap-4">
             
-            {/* 1. Left: Brand Logo (Always shrink-0 and clean single-line) */}
+            {/* 1. Left: Brand Logo (Warm Olive Badge + Editorial Serif Title) */}
             <div
               onClick={onNavigateHome}
               className="flex items-center gap-2.5 sm:gap-3 cursor-pointer group shrink-0 select-none"
             >
-              <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-nature-900 flex items-center justify-center text-campfire shadow-md group-hover:scale-105 transition-transform duration-200 shrink-0">
-                <Flame className="w-5 h-5 sm:w-6 sm:h-6 fill-campfire" />
+              <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-olive-800 flex items-center justify-center text-campfire-sunset shadow-md group-hover:scale-105 transition-transform duration-200 shrink-0 border border-olive-700">
+                <Flame className="w-5 h-5 sm:w-6 sm:h-6 fill-campfire-sunset" />
               </div>
               <div className="flex flex-col shrink-0 justify-center">
-                <div className="font-extrabold text-base sm:text-xl tracking-tight text-nature-950 flex items-center gap-1 sm:gap-1.5 whitespace-nowrap leading-none">
+                <div className="font-serif font-extrabold text-base sm:text-xl tracking-tight text-nature-950 flex items-center gap-1 sm:gap-1.5 whitespace-nowrap leading-none">
                   <span>Island Camping</span>
-                  <span className="text-campfire font-black">BD</span>
+                  <span className="text-campfire font-sans font-black">BD</span>
                 </div>
-                <span className="text-[9px] sm:text-[11px] font-bold text-stone-500 tracking-wider uppercase mt-1 whitespace-nowrap leading-none">
-                  Eco Adventure & Glamping
+                <span className="text-[9px] sm:text-[10px] font-bold text-stone-500 tracking-[0.18em] uppercase mt-1 whitespace-nowrap leading-none">
+                  Coastal Eco-Glamping
                 </span>
               </div>
             </div>
@@ -91,10 +91,10 @@ export function Navbar({
                     if (el) el.scrollIntoView({ behavior: 'smooth' });
                   }, 100);
                 }}
-                className="text-campfire hover:text-campfire-hover bg-campfire/10 hover:bg-campfire/15 text-xs 2xl:text-sm font-extrabold flex items-center gap-1.5 transition-colors py-2 px-3 rounded-lg whitespace-nowrap shrink-0"
+                className="text-campfire hover:text-campfire-hover bg-terracotta-100 hover:bg-terracotta-200/70 border border-terracotta-200 text-xs 2xl:text-sm font-extrabold flex items-center gap-1.5 transition-colors py-2 px-3.5 rounded-full whitespace-nowrap shrink-0"
               >
                 <Flame className="w-4 h-4 fill-campfire shrink-0" />
-                <span>Winter Tour (৳2,500)</span>
+                <span>Packages (৳2,500+)</span>
               </a>
 
               <a

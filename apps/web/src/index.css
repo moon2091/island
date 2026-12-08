@@ -5,8 +5,8 @@
 @layer base {
   html,
   body {
-    background-color: #FBF9F5;
-    color: #1c1917;
+    background-color: #F3ECE1;
+    color: #231E1A;
     overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -14,26 +14,40 @@
   }
 }
 
-/* Custom subtle scrollbar */
+@layer utilities {
+  .glass-ivory {
+    background: rgba(250, 245, 236, 0.86);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+  }
+  .glass-olive {
+    background: rgba(45, 58, 43, 0.84);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+  }
+}
+
+/* Custom subtle warm scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #F4F1EA;
+  background: #EBE0CF;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #D5CEC0;
+  background: #CBB89D;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #40916C;
+  background: #B85C3E;
 }
 
-/* Hide scrollbar for category pills carousel */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }

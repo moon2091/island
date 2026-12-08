@@ -501,13 +501,8 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
                     trackEvent('book_tour_click', { source: 'package_2500_card', value: 2500, currency: 'BDT' });
                     onBookTour();
                   }}
-                  className="w-full py-2.5 px-4 btn-3d-terracotta text-white rounded-full font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2"
+                  className="w-full py-3 px-4 btn-3d-terracotta text-white rounded-full font-extrabold text-xs sm:text-sm flex items-center justify-center"
                 >
-                  <img
-                    src="/images/campfire-3d-icon.png"
-                    alt=""
-                    className="w-6 h-6 rounded-full object-cover ring-1 ring-white/40 shrink-0"
-                  />
                   <span>Book Online ({formattedPrice})</span>
                 </button>
                 <a

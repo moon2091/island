@@ -18,9 +18,6 @@ import {
   ChevronDown,
   ChevronUp,
   Calendar,
-  AlertCircle,
-  Zap,
-  Clock,
   Tent,
   Map as MapIcon,
   Maximize2,
@@ -728,114 +725,6 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
                 >
                   Official Map &rarr;
                 </button>
-              </div>
-            </Tilt3DCard>
-          </div>
-        </div>
-
-        {/* 3. Before / After Escape Contrast Strip (City Burnout vs. Island Peace) */}
-        <div className="mb-12">
-          <div className="text-center max-w-2xl mx-auto mb-6">
-            <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.22em] text-campfire">
-              WEEKEND RESET • শহর থেকে নির্জন দ্বীপে
-            </span>
-            <h2 className="font-serif text-xl sm:text-3xl font-extrabold text-nature-950 mt-1">
-              Trade City Traffic for Starry Sea Breezes
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
-            {/* BEFORE: Dhaka City Chaos — 3D Tactile Card */}
-            <Tilt3DCard
-              maxTilt={4}
-              className="bg-gradient-to-b from-[#FFFBF5] to-[#F7ECE0] rounded-[28px] p-5 sm:p-6 border border-white/85 border-b-[6px] border-b-[#DFC2A7] shadow-[inset_0_2px_0_rgba(255,255,255,0.95),0_22px_40px_-14px_rgba(45,33,20,0.2)]"
-            >
-              <div className="flex items-center justify-between mb-4">
-                <div>
-                  <h3 className="font-serif text-xl font-extrabold text-nature-950">Before</h3>
-                  <p className="text-xs text-stone-500 font-medium">Unfocused &amp; City Burnout</p>
-                </div>
-                <span className="px-3 py-1 rounded-full bg-terracotta-100 text-terracotta-900 text-[11px] font-bold">
-                  Thursday 5 PM
-                </span>
-              </div>
-
-              <div className="p-3.5 rounded-2xl bg-white border border-terracotta-200/60 flex items-center gap-3 mb-4 shadow-sm">
-                <div className="w-9 h-9 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
-                  <AlertCircle className="w-5 h-5" />
-                </div>
-                <div>
-                  <div className="text-xs sm:text-sm font-extrabold text-nature-950">
-                    High Stress &amp; Screen Fatigue
-                  </div>
-                  <div className="text-[11px] text-stone-500">
-                    যানজট, কোলাহল আর সপ্তাহজুড়ে কাজের ক্লান্তি
-                  </div>
-                </div>
-              </div>
-
-              <div className="space-y-2.5">
-                <div className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white/80 border border-sand-200 text-xs">
-                  <span className="flex items-center gap-2 font-semibold text-stone-700">
-                    <Clock className="w-4 h-4 text-campfire" />
-                    Daily Traffic &amp; Noise
-                  </span>
-                  <span className="font-extrabold text-rose-700">3h 40m</span>
-                </div>
-                <div className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white/80 border border-sand-200 text-xs">
-                  <span className="flex items-center gap-2 font-semibold text-stone-700">
-                    <Zap className="w-4 h-4 text-amber-600" />
-                    Energy Level
-                  </span>
-                  <span className="font-extrabold text-stone-700">35%</span>
-                </div>
-              </div>
-            </Tilt3DCard>
-
-            {/* AFTER: Char Hare Island Calm — 3D Tactile Card */}
-            <Tilt3DCard
-              maxTilt={4}
-              className="bg-gradient-to-b from-[#F5FBF6] to-[#E6F1E9] rounded-[28px] p-5 sm:p-6 border border-white/85 border-b-[6px] border-b-[#B5CBB9] shadow-[inset_0_2px_0_rgba(255,255,255,0.95),0_22px_40px_-14px_rgba(31,43,34,0.2)]"
-            >
-              <div className="flex items-center justify-between mb-4">
-                <div>
-                  <h3 className="font-serif text-xl font-extrabold text-nature-950">After</h3>
-                  <p className="text-xs text-olive-700 font-medium">Char Hare &amp; Shonar Char Reset</p>
-                </div>
-                <span className="px-3 py-1 rounded-full bg-nature-100 text-nature-900 text-[11px] font-bold">
-                  Island Weekend
-                </span>
-              </div>
-
-              <div className="p-3.5 rounded-2xl bg-white border border-nature-200 flex items-center gap-3 mb-4 shadow-sm">
-                <div className="w-9 h-9 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
-                  <CheckCircle2 className="w-5 h-5" />
-                </div>
-                <div>
-                  <div className="text-xs sm:text-sm font-extrabold text-nature-950">
-                    Deep Coastal Peace &amp; Refreshed Mind
-                  </div>
-                  <div className="text-[11px] text-olive-700">
-                    লাল কাঁকড়ার সৈকত, সাগরের ঢেউ, BBQ আর তারার নিচে তাঁবু
-                  </div>
-                </div>
-              </div>
-
-              <div className="space-y-2.5">
-                <div className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white/85 border border-nature-200/80 text-xs">
-                  <span className="flex items-center gap-2 font-semibold text-stone-700">
-                    <Waves className="w-4 h-4 text-nature-800" />
-                    Pure Beach &amp; Mangrove Time
-                  </span>
-                  <span className="font-extrabold text-nature-900">100% Off-Grid</span>
-                </div>
-                <div className="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-white/85 border border-nature-200/80 text-xs">
-                  <span className="flex items-center gap-2 font-semibold text-stone-700">
-                    <Zap className="w-4 h-4 text-emerald-600" />
-                    Energy Level
-                  </span>
-                  <span className="font-extrabold text-emerald-700">96%</span>
-                </div>
               </div>
             </Tilt3DCard>
           </div>

@@ -217,49 +217,84 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
               </Tilt3DCard>
             </div>
 
-            {/* Right 4 cols: 3D Embossed Olive-Moss Weather Widget */}
-            <Tilt3DCard
-              maxTilt={5}
-              className="lg:col-span-4 card-3d-olive rounded-[26px] p-4 sm:p-5 text-sand-50"
-            >
-              <div className="flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3">
-                  <div className="w-11 h-11 rounded-2xl bg-campfire-sunset/20 border border-campfire-sunset/40 flex items-center justify-center text-campfire-sunset shadow-inner">
-                    <Sun className="w-6 h-6" />
+            {/* Right 4 cols: 3D Olive Weather Widget + Compact Emergency Packing Card */}
+            <div className="lg:col-span-4 space-y-4">
+              <Tilt3DCard
+                maxTilt={5}
+                className="card-3d-olive rounded-[26px] p-4 sm:p-5 text-sand-50"
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <div className="w-11 h-11 rounded-2xl bg-campfire-sunset/20 border border-campfire-sunset/40 flex items-center justify-center text-campfire-sunset shadow-inner">
+                      <Sun className="w-6 h-6" />
+                    </div>
+                    <div>
+                      <div className="text-2xl sm:text-3xl font-black leading-none text-white">24°C</div>
+                      <div className="text-xs text-sand-200 font-semibold mt-0.5">
+                        Sunny • Calm Winter Sea
+                      </div>
+                    </div>
+                  </div>
+                  <span className="px-2.5 py-1 rounded-full bg-campfire-sunset/20 text-campfire-sunset text-[10px] font-extrabold uppercase tracking-wider border border-campfire-sunset/30">
+                    Nov–Mar
+                  </span>
+                </div>
+                <div className="mt-4 pt-3 border-t border-white/15 grid grid-cols-4 gap-2 text-center text-[11px]">
+                  <div>
+                    <div className="text-sand-300">Dawn</div>
+                    <div className="font-extrabold text-white mt-0.5">20°</div>
                   </div>
                   <div>
-                    <div className="text-2xl sm:text-3xl font-black leading-none text-white">24°C</div>
-                    <div className="text-xs text-sand-200 font-semibold mt-0.5">
-                      Sunny • Calm Winter Sea
+                    <div className="text-sand-300">Noon</div>
+                    <div className="font-extrabold text-white mt-0.5">26°</div>
+                  </div>
+                  <div>
+                    <div className="text-sand-300">Sunset</div>
+                    <div className="font-extrabold text-campfire-sunset mt-0.5">23°</div>
+                  </div>
+                  <div>
+                    <div className="text-sand-300">Camp</div>
+                    <div className="font-extrabold text-white mt-0.5 flex items-center justify-center gap-0.5">
+                      <Moon className="w-3 h-3 text-campfire-sunset" />
+                      19°
                     </div>
                   </div>
                 </div>
-                <span className="px-2.5 py-1 rounded-full bg-campfire-sunset/20 text-campfire-sunset text-[10px] font-extrabold uppercase tracking-wider border border-campfire-sunset/30">
-                  Nov–Mar
-                </span>
-              </div>
-              <div className="mt-4 pt-3 border-t border-white/15 grid grid-cols-4 gap-2 text-center text-[11px]">
-                <div>
-                  <div className="text-sand-300">Dawn</div>
-                  <div className="font-extrabold text-white mt-0.5">20°</div>
-                </div>
-                <div>
-                  <div className="text-sand-300">Noon</div>
-                  <div className="font-extrabold text-white mt-0.5">26°</div>
-                </div>
-                <div>
-                  <div className="text-sand-300">Sunset</div>
-                  <div className="font-extrabold text-campfire-sunset mt-0.5">23°</div>
-                </div>
-                <div>
-                  <div className="text-sand-300">Camp</div>
-                  <div className="font-extrabold text-white mt-0.5 flex items-center justify-center gap-0.5">
-                    <Moon className="w-3 h-3 text-campfire-sunset" />
-                    19°
+              </Tilt3DCard>
+
+              {/* Emergency / Essential Packing Advisory Card (Top-Right Hero Slot) */}
+              <Tilt3DCard
+                maxTilt={4}
+                className="bg-gradient-to-b from-[#FFF8EE] to-[#FAEBD6] rounded-[24px] p-3.5 sm:p-4 border border-white/85 border-b-[5px] border-b-[#DEC099] shadow-[inset_0_2px_0_rgba(255,255,255,0.95),0_18px_36px_-12px_rgba(120,62,24,0.22)] space-y-2"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-1.5 text-terracotta-900 font-extrabold text-xs">
+                    <Backpack className="w-4 h-4 text-campfire shrink-0" />
+                    <span>🎒 সাথে কী কী নিয়ে আসবেন (জরুরি)</span>
                   </div>
+                  <span className="px-2 py-0.5 rounded-full bg-campfire/15 text-campfire text-[9px] font-black uppercase tracking-wider shrink-0">
+                    Essential
+                  </span>
                 </div>
-              </div>
-            </Tilt3DCard>
+
+                <div className="px-2.5 py-1.5 rounded-xl bg-white/80 border border-terracotta-200/70 flex items-start gap-1.5 text-[11px] text-amber-950 font-semibold leading-snug">
+                  <Sun className="w-3.5 h-3.5 text-campfire shrink-0 mt-0.5" />
+                  <span>{WINTER_ECO_TOUR.packing_notice}</span>
+                </div>
+
+                <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-x-2 gap-y-1">
+                  {WINTER_ECO_TOUR.packing_items.map((item) => (
+                    <li
+                      key={item}
+                      className="text-[11px] text-amber-950 flex items-start gap-1.5 font-medium leading-snug"
+                    >
+                      <ShieldAlert className="w-3 h-3 text-campfire shrink-0 mt-0.5" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </Tilt3DCard>
+            </div>
           </div>
 
           {/* Center 3D Isometric Miniature Diorama + Right Floating 3D Map & Top Experiences */}
@@ -773,7 +808,7 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
         </div>
 
         {/* 3. Compact 5-Column Vertical Illustrated Royal Menu Cards (Saves Space!) */}
-        <div className="mb-12">
+        <div className="mb-2">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
             <div>
               <span className="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.2em] text-campfire">
@@ -842,203 +877,6 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
                 </Tilt3DCard>
               );
             })}
-          </div>
-        </div>
-
-        {/* Main 2-Column Content Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-          {/* Left Column (2 spans): Itinerary + Royal Menu */}
-          <div className="lg:col-span-2 space-y-8">
-            {/* 1. Itinerary Timeline */}
-            <div className="bg-sand-50 rounded-[28px] p-5 sm:p-8 border border-sand-300 shadow-card">
-              <div className="flex items-center gap-3 mb-6">
-                <div className="w-11 h-11 rounded-2xl bg-nature-100 text-olive-800 flex items-center justify-center shrink-0">
-                  <Navigation className="w-5 h-5" />
-                </div>
-                <div>
-                  <h3 className="font-serif text-xl sm:text-2xl font-extrabold text-nature-950">
-                    🗺️ ভ্রমণসূচি (2-Day Adventure Itinerary)
-                  </h3>
-                  <p className="text-xs text-stone-500">
-                    চরমোন্তাজ লঞ্চঘাট থেকে শুরু হয়ে সোনারচর ও চর হেয়ার ঘুরে পরদিন সকাল ১১:০০ টায় প্রত্যাবর্তন
-                  </p>
-                </div>
-              </div>
-
-              <div className="relative pl-6 sm:pl-8 space-y-5 before:content-[''] before:absolute before:left-[11px] sm:before:left-[15px] before:top-2 before:bottom-2 before:w-0.5 before:bg-sand-300">
-                {WINTER_ECO_TOUR.itinerary.map((item) => (
-                  <div key={item.step} className="relative">
-                    {/* Timeline Node */}
-                    <div className="absolute -left-6 sm:-left-8 top-0.5 w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-olive-800 text-white text-[11px] sm:text-xs font-extrabold flex items-center justify-center ring-4 ring-sand-50 shadow-sm">
-                      {item.step}
-                    </div>
-
-                    <div className="bg-white/80 hover:bg-white transition-colors rounded-2xl p-4 border border-sand-200">
-                      <div className="flex flex-wrap items-center gap-2 mb-1">
-                        <span className="px-2.5 py-0.5 rounded-full bg-terracotta-100 text-terracotta-900 text-[10px] font-extrabold uppercase tracking-wider">
-                          {item.day}
-                        </span>
-                        <h4 className="font-extrabold text-sm sm:text-base text-nature-950">
-                          {item.title}
-                        </h4>
-                      </div>
-                      <p className="text-xs sm:text-sm text-stone-700 leading-relaxed">
-                        {item.detail}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Right Column (1 span, sticky): Pricing, Inclusions, Packing Notice & Contacts */}
-          <div className="lg:col-span-1 space-y-6 lg:sticky lg:top-32">
-            {/* Pricing & Booking Card */}
-            <div className="bg-sand-50 rounded-[28px] overflow-hidden border-2 border-olive-800 shadow-float">
-              {/* Visual Creative Poster Strip (Real Char Hare Beach Tents) */}
-              <div className="relative h-44 w-full overflow-hidden bg-olive-900">
-                <img
-                  src="/images/real/char-hare-7.jpg"
-                  alt="Shonar Char & Char Hare Winter Eco-Tour Real Beach Tents"
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-nature-950/90 via-nature-950/30 to-transparent" />
-                <div className="absolute bottom-3 left-4 right-4 flex items-end justify-between">
-                  <div>
-                    <span className="text-[10px] font-extrabold uppercase tracking-wider text-campfire-sunset block">
-                      💰 অল-ইনক্লুসিভ প্যাকেজ মূল্য
-                    </span>
-                    <div className="text-2xl sm:text-3xl font-black text-white leading-tight">
-                      {formattedPrice}
-                      <span className="text-xs font-semibold text-sand-200 ml-1">
-                        / প্রতি জন
-                      </span>
-                    </div>
-                  </div>
-                  <span className="px-2.5 py-1 rounded-full bg-emerald-500 text-emerald-950 text-[10px] font-black uppercase">
-                    Trawler + 5 Meals
-                  </span>
-                </div>
-              </div>
-
-              <div className="p-5 sm:p-6 space-y-5">
-                {/* Inclusions */}
-                <div>
-                  <h4 className="text-xs font-extrabold text-stone-500 uppercase tracking-wider mb-3">
-                    প্যাকেজে যা যা থাকছে (What&apos;s Included)
-                  </h4>
-                  <ul className="space-y-2.5">
-                    {WINTER_ECO_TOUR.inclusions.map((inc) => (
-                      <li
-                        key={inc}
-                        className="flex items-start gap-2 text-xs sm:text-sm text-stone-800 font-medium leading-snug"
-                      >
-                        <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                        <span>{inc}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* Primary 3D Book Button */}
-                <button
-                  onClick={() => {
-                    trackEvent('book_tour_click', { source: 'winter_ecotour_card', value: 2500, currency: 'BDT' });
-                    onBookTour();
-                  }}
-                  className="w-full py-3 btn-3d-terracotta text-white rounded-full font-extrabold text-sm flex items-center justify-center gap-2"
-                >
-                  <img
-                    src="/images/campfire-3d-icon.png"
-                    alt=""
-                    className="w-6 h-6 rounded-full object-cover ring-1 ring-white/40 shrink-0"
-                  />
-                  <span>Book Winter Eco-Tour ({formattedPrice})</span>
-                </button>
-
-                {/* Dual Official Contacts */}
-                <div className="pt-4 border-t border-sand-200 space-y-3">
-                  <div className="text-[11px] font-extrabold uppercase tracking-wider text-stone-500">
-                    📞 বুকিং ও যেকোনো তথ্যের জন্য যোগাযোগ
-                  </div>
-
-                  {/* 1. WhatsApp Business */}
-                  <a
-                    href={whatsappUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="w-full p-3 rounded-2xl bg-[#25D366]/15 hover:bg-[#25D366]/25 border border-emerald-300 flex items-center justify-between gap-2 transition-colors"
-                  >
-                    <div className="flex items-center gap-2.5">
-                      <div className="w-9 h-9 rounded-xl bg-[#25D366] text-emerald-950 flex items-center justify-center shrink-0">
-                        <MessageCircle className="w-5 h-5 fill-emerald-950" />
-                      </div>
-                      <div>
-                        <div className="text-[11px] font-bold text-emerald-900">
-                          WhatsApp Business (Booking &amp; Queries)
-                        </div>
-                        <div className="text-sm font-black text-emerald-950">
-                          +8801713880032
-                        </div>
-                      </div>
-                    </div>
-                    <span className="text-[10px] font-extrabold uppercase bg-[#25D366] text-emerald-950 px-2 py-1 rounded-lg shrink-0">
-                      Chat
-                    </span>
-                  </a>
-
-                  {/* 2. Local Guide Aiub Khan */}
-                  <a
-                    href="tel:+8801719368178"
-                    className="w-full p-3 rounded-2xl bg-sand-100 hover:bg-sand-200 border border-sand-300 flex items-center justify-between gap-2 transition-colors"
-                  >
-                    <div className="flex items-center gap-2.5">
-                      <div className="w-9 h-9 rounded-xl bg-nature-900 text-white flex items-center justify-center shrink-0">
-                        <UserCheck className="w-5 h-5" />
-                      </div>
-                      <div>
-                        <div className="text-[11px] font-bold text-stone-600">
-                          Local Guide Aiub Khan (Any Queries)
-                        </div>
-                        <div className="text-sm font-black text-nature-950">
-                          01719368178
-                        </div>
-                      </div>
-                    </div>
-                    <span className="text-[10px] font-extrabold uppercase bg-nature-900 text-white px-2 py-1 rounded-lg flex items-center gap-1 shrink-0">
-                      <PhoneCall className="w-3 h-3" />
-                      Call
-                    </span>
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            {/* Packing & Off-Grid Solar Power Advisory */}
-            <div className="bg-amber-50 rounded-3xl p-5 border border-amber-200 shadow-sm space-y-3">
-              <div className="flex items-center gap-2 text-amber-950 font-extrabold text-sm">
-                <Backpack className="w-5 h-5 text-amber-700 shrink-0" />
-                <span>🎒 সাথে কী কী নিয়ে আসবেন (জরুরি)</span>
-              </div>
-
-              <div className="p-3 rounded-xl bg-white/80 border border-amber-200/80 flex items-start gap-2.5 text-xs text-amber-950 font-semibold leading-relaxed">
-                <Sun className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-                <span>{WINTER_ECO_TOUR.packing_notice}</span>
-              </div>
-
-              <ul className="space-y-1.5">
-                {WINTER_ECO_TOUR.packing_items.map((item) => (
-                  <li
-                    key={item}
-                    className="text-xs text-amber-950 flex items-center gap-2 font-medium"
-                  >
-                    <ShieldAlert className="w-3.5 h-3.5 text-amber-700 shrink-0" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
           </div>
         </div>
       </div>

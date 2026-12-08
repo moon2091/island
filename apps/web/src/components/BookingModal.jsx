@@ -11,6 +11,7 @@ import {
   Utensils,
 } from 'lucide-react';
 import { trackEvent } from '../utils/analytics';
+import { CustomDatePicker } from './CustomDatePicker';
 
 const GOOGLE_FORM_ACTION_URL =
   'https://docs.google.com/forms/d/e/1FAIpQLSdjw17xkfaTaEbOj8R1lFnAXB0Z_K1oVMfdcvjP7vJxHeKfbw/formResponse';
@@ -141,7 +142,7 @@ export function BookingModal({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="bg-sand-50 rounded-2xl sm:rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-5 sm:p-8 shadow-2xl border border-sand-300 relative animate-in fade-in zoom-in-95 duration-200"
+        className="card-3d rounded-[28px] sm:rounded-[32px] max-w-xl w-full max-h-[90vh] overflow-y-auto p-5 sm:p-8 relative animate-in fade-in zoom-in-95 duration-200"
       >
         {/* Close Button */}
         <button
@@ -154,14 +155,28 @@ export function BookingModal({
 
         {step === 'form' ? (
           <div>
-            <div className="flex items-center gap-2 mb-1 text-campfire text-xs font-bold uppercase tracking-wider">
-              <Flame className="w-4 h-4 fill-campfire" />
-              <span>সহজ ও দ্রুত বুকিং • Simple Tour Booking</span>
+            <div className="flex items-center gap-3 mb-4 pr-8">
+              <div className="w-12 h-12 rounded-full overflow-hidden shadow-md ring-2 ring-sand-300 shrink-0 bg-sand-50">
+                <img
+                  src="/images/brand-logo-3d.png"
+                  alt="Island Camping BD 3D Logo"
+                  className="w-full h-full object-cover scale-110"
+                />
+              </div>
+              <div>
+                <div className="flex items-center gap-1.5 text-campfire text-[11px] font-extrabold uppercase tracking-[0.14em]">
+                  <img
+                    src="/images/campfire-3d-icon.png"
+                    alt=""
+                    className="w-4 h-4 rounded-full object-cover"
+                  />
+                  <span>সহজ ও দ্রুত বুকিং • Simple Tour Booking</span>
+                </div>
+                <h2 className="font-serif text-xl sm:text-2xl font-extrabold text-nature-950 leading-tight mt-0.5">
+                  Book Winter Special Eco-Tour
+                </h2>
+              </div>
             </div>
-
-            <h2 className="text-xl sm:text-2xl font-extrabold text-nature-950 mb-1 pr-6">
-              Book Winter Special Eco-Tour
-            </h2>
             <p className="text-xs text-stone-500 mb-5">
               {campsite?.bn_title || 'চরমোন্তাজ – সোনারচর – চর হেয়ার এডভেঞ্চার'} &bull; ২,৫০০ টাকা / প্রতি জন (All-Inclusive)
             </p>
@@ -207,16 +222,13 @@ export function BookingModal({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-bold text-stone-700 mb-1 flex items-center gap-1">
-                    <Calendar className="w-3.5 h-3.5 text-nature-800" />
+                    <Calendar className="w-3.5 h-3.5 text-campfire" />
                     <span>Tour Start Date (ভ্রমণের তারিখ) *</span>
                   </label>
-                  <input
-                    type="date"
-                    required
-                    min={new Date().toISOString().split('T')[0]}
+                  <CustomDatePicker
                     value={tourDate}
-                    onChange={(e) => setTourDate(e.target.value)}
-                    className="w-full px-3.5 py-2.5 bg-white border border-sand-300 rounded-xl text-base sm:text-sm font-semibold focus:ring-2 focus:ring-nature-800 focus:outline-none"
+                    minDate={new Date().toISOString().split('T')[0]}
+                    onChange={setTourDate}
                   />
                 </div>
 
@@ -307,16 +319,21 @@ export function BookingModal({
                 </span>
               </div>
 
-              {/* Primary Submit Button */}
+              {/* Primary 3D Submit Button with 3D Campfire Icon */}
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-3.5 bg-campfire hover:bg-campfire-hover text-white rounded-2xl font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg transition-transform active:scale-98 disabled:opacity-50"
+                className="w-full py-3.5 btn-3d-terracotta text-white rounded-full font-extrabold text-sm flex items-center justify-center gap-2 disabled:opacity-50"
               >
                 {loading ? (
                   <span>Submitting Booking Request...</span>
                 ) : (
                   <>
+                    <img
+                      src="/images/campfire-3d-icon.png"
+                      alt=""
+                      className="w-6 h-6 rounded-full object-cover ring-1 ring-white/40 shrink-0"
+                    />
                     <span>Submit Booking Request (বুকিং জমা দিন)</span>
                     <ArrowRight className="w-4 h-4" />
                   </>

@@ -419,9 +419,13 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
                     trackEvent('book_tour_click', { source: 'package_2500_card', value: 2500, currency: 'BDT' });
                     onBookTour();
                   }}
-                  className="w-full py-3 px-4 btn-3d-terracotta text-white rounded-full font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5"
+                  className="w-full py-2.5 px-4 btn-3d-terracotta text-white rounded-full font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2"
                 >
-                  <Flame className="w-4 h-4 fill-white" />
+                  <img
+                    src="/images/campfire-3d-icon.png"
+                    alt=""
+                    className="w-6 h-6 rounded-full object-cover ring-1 ring-white/40 shrink-0"
+                  />
                   <span>Book Online ({formattedPrice})</span>
                 </button>
                 <a
@@ -876,15 +880,19 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
                   </ul>
                 </div>
 
-                {/* Primary Book Button */}
+                {/* Primary 3D Book Button */}
                 <button
                   onClick={() => {
                     trackEvent('book_tour_click', { source: 'winter_ecotour_card', value: 2500, currency: 'BDT' });
                     onBookTour();
                   }}
-                  className="w-full py-3.5 bg-campfire hover:bg-campfire-hover text-white rounded-2xl font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg transition-transform active:scale-98"
+                  className="w-full py-3 btn-3d-terracotta text-white rounded-full font-extrabold text-sm flex items-center justify-center gap-2"
                 >
-                  <Flame className="w-4 h-4 fill-white" />
+                  <img
+                    src="/images/campfire-3d-icon.png"
+                    alt=""
+                    className="w-6 h-6 rounded-full object-cover ring-1 ring-white/40 shrink-0"
+                  />
                   <span>Book Winter Eco-Tour ({formattedPrice})</span>
                 </button>
 

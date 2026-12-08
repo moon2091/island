@@ -28,8 +28,12 @@ export function Footer({ onOpenLogistics, onSelectDestination }) {
           {/* Col 1: Brand & Bio & Socials */}
           <div className="md:col-span-1 space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-olive-800 border border-olive-700 flex items-center justify-center text-campfire-sunset shadow-inner">
-                <Flame className="w-6 h-6 fill-campfire-sunset" />
+              <div className="w-11 h-11 rounded-full overflow-hidden ring-2 ring-olive-700 shadow-md shrink-0 bg-sand-50">
+                <img
+                  src="/images/brand-logo-3d.png"
+                  alt="Island Camping Bangladesh 3D Logo"
+                  className="w-full h-full object-cover scale-110"
+                />
               </div>
               <span className="font-serif font-extrabold text-xl text-white tracking-tight">
                 Island Camping <span className="font-sans text-campfire-sunset">BD</span>

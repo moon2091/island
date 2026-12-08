@@ -60,13 +60,17 @@ export function Navbar({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16 sm:h-[76px] gap-3 sm:gap-4">
             
-            {/* 1. Left: Brand Logo (Warm Olive Badge + Editorial Serif Title) */}
+            {/* 1. Left: Brand Logo (3D Circular Medallion + Editorial Serif Title) */}
             <div
               onClick={onNavigateHome}
               className="flex items-center gap-2.5 sm:gap-3 cursor-pointer group shrink-0 select-none"
             >
-              <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-olive-800 flex items-center justify-center text-campfire-sunset shadow-md group-hover:scale-105 transition-transform duration-200 shrink-0 border border-olive-700">
-                <Flame className="w-5 h-5 sm:w-6 sm:h-6 fill-campfire-sunset" />
+              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-full overflow-hidden shadow-md ring-2 ring-sand-300/90 group-hover:scale-105 transition-transform duration-200 shrink-0 bg-sand-50">
+                <img
+                  src="/images/brand-logo-3d.png"
+                  alt="Island Camping Bangladesh 3D Logo"
+                  className="w-full h-full object-cover scale-110"
+                />
               </div>
               <div className="flex flex-col shrink-0 justify-center">
                 <div className="font-serif font-extrabold text-base sm:text-xl tracking-tight text-nature-950 flex items-center gap-1 sm:gap-1.5 whitespace-nowrap leading-none">
@@ -91,9 +95,13 @@ export function Navbar({
                     if (el) el.scrollIntoView({ behavior: 'smooth' });
                   }, 100);
                 }}
-                className="text-campfire hover:text-campfire-hover bg-terracotta-100 hover:bg-terracotta-200/70 border border-terracotta-200 text-xs 2xl:text-sm font-extrabold flex items-center gap-1.5 transition-colors py-2 px-3.5 rounded-full whitespace-nowrap shrink-0"
+                className="text-campfire hover:text-campfire-hover bg-terracotta-100 hover:bg-terracotta-200/70 border border-terracotta-200 text-xs 2xl:text-sm font-extrabold flex items-center gap-1.5 transition-colors py-1.5 px-3 rounded-full whitespace-nowrap shrink-0"
               >
-                <Flame className="w-4 h-4 fill-campfire shrink-0" />
+                <img
+                  src="/images/campfire-3d-icon.png"
+                  alt=""
+                  className="w-5 h-5 rounded-full object-cover shrink-0 shadow-sm"
+                />
                 <span>Packages (৳2,500+)</span>
               </a>
 
@@ -170,12 +178,16 @@ export function Navbar({
                 {currency === 'BDT' ? '🇧🇩 BDT' : '🌐 USD'}
               </button>
 
-              {/* Direct Book Now CTA (Replaces unused Wishlist button) */}
+              {/* Direct 3D Book Now CTA with 3D Campfire Emblem */}
               <button
                 onClick={onBookNow}
-                className="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-campfire hover:bg-campfire-hover text-white font-extrabold text-xs shadow-sm transition-all active:scale-95 whitespace-nowrap shrink-0"
+                className="flex items-center gap-2 pl-2 pr-4 py-1.5 rounded-full btn-3d-terracotta text-white font-extrabold text-xs whitespace-nowrap shrink-0"
               >
-                <Flame className="w-3.5 h-3.5 fill-white shrink-0" />
+                <img
+                  src="/images/campfire-3d-icon.png"
+                  alt=""
+                  className="w-6 h-6 rounded-full object-cover shrink-0 ring-1 ring-white/40 shadow-sm"
+                />
                 <span>Book Now</span>
               </button>
 

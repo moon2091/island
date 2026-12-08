@@ -7,6 +7,7 @@ import { FeaturedVideos } from './components/FeaturedVideos';
 import { TravelArticles } from './components/TravelArticles';
 import { WinterEcoTour } from './components/WinterEcoTour';
 import { CommunitySocials } from './components/CommunitySocials';
+import { VictoryDayPopup } from './components/VictoryDayPopup';
 import { Footer } from './components/Footer';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { fetchCampsites, fetchDestinations } from './api/client';
@@ -210,6 +211,9 @@ export function App() {
 
       {/* Global 24/7 WhatsApp Business Booking Desk */}
       <FloatingWhatsApp />
+
+      {/* 16 December Victory Day Special Popup Ad (auto-expires after 16 Dec 2026) */}
+      <VictoryDayPopup />
     </div>
   );
 }

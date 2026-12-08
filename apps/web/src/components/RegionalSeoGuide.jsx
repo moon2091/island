@@ -43,7 +43,7 @@ const REGIONAL_DESTINATIONS = [
     altNames: 'Char Montaj • চরমোন্তাজ',
     region: 'রাঙ্গাবালী, পটুয়াখালী',
     route: 'ঢাকা সদরঘাট থেকে প্রতিদিন বিকেল ৫:৩০ টায় সরাসরি লঞ্চ (সকাল ৭:৩০ টায় পৌঁছায়)',
-    image: '/images/char-montaz-village.jpg',
+    image: '/images/real/char-montaz-real.jpg',
     mood: 'apricot',
     highlights:
       'চর হেয়ার ও সোনারচর যাওয়ার প্রধান গেটওয়ে। এখানকার শান্ত গ্রাম, ভিলেজ হোমস্টে এবং জলের যাযাবর মান্তা সম্প্রদায়ের (Manta Community) জীবনধারা বিশ্বখ্যাত।',
@@ -55,7 +55,7 @@ const REGIONAL_DESTINATIONS = [
     altNames: 'Char Kukri • চর কুকরি মুকরি',
     region: 'চরফ্যাশন, ভোলা (Char Fasson, Bhola)',
     route: 'ঢাকা সদরঘাট → বেতুয়া / ঘোষেরহাট লঞ্চ → কচ্ছপিয়া ঘাট → ট্রলারে চর কুকরি মুকরি',
-    image: '/images/shonar-char-mangrove.jpg',
+    image: '/images/real/char-kukri-real.jpg',
     mood: 'sage',
     highlights:
       'দক্ষিণাঞ্চলের বৃহত্তম বন্যপ্রাণী অভয়ারণ্য, নারিকেল বাগান, বালুর চর, ম্যানগ্রোভ খাল এবং চর মোন্তাজ-চর হেয়ার রুটের কাছাকাছি অন্যতম জনপ্রিয় ইকো-ট্যুরিজম কেন্দ্র।',
@@ -67,7 +67,7 @@ const REGIONAL_DESTINATIONS = [
     altNames: 'Jahaj Mara • জাহাজ মারা সি-বিচ',
     region: 'রাঙ্গাবালী, পটুয়াখালী',
     route: 'গলাচিপা বা চর মোন্তাজ থেকে ট্রলার/বোট অথবা কুয়াকাটা গঙ্গামতি হয়ে মোহনা পথ',
-    image: '/images/jahaj-mara-estuary.jpg',
+    image: '/images/real/jahaj-mara-real.jpg',
     mood: 'apricot',
     highlights:
       'নিভৃত ঝাউবন, শান্ত নদীর মোহনা, লাল কাঁকড়া ও জনকোলাহলমুক্ত নিরিবিলি সূর্যাস্ত উপভোগের জন্য আদর্শ দ্বীপ সৈকত।',

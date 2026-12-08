@@ -178,16 +178,11 @@ export function Navbar({
                 {currency === 'BDT' ? '🇧🇩 BDT' : '🌐 USD'}
               </button>
 
-              {/* Direct 3D Book Now CTA with 3D Campfire Emblem */}
+              {/* Direct 3D Book Now CTA (Clean, no icon) */}
               <button
                 onClick={onBookNow}
-                className="flex items-center gap-2 pl-2 pr-4 py-1.5 rounded-full btn-3d-terracotta text-white font-extrabold text-xs whitespace-nowrap shrink-0"
+                className="flex items-center justify-center px-4 py-2 rounded-full btn-3d-terracotta text-white font-extrabold text-xs whitespace-nowrap shrink-0"
               >
-                <img
-                  src="/images/campfire-3d-icon.png"
-                  alt=""
-                  className="w-6 h-6 rounded-full object-cover shrink-0 ring-1 ring-white/40 shadow-sm"
-                />
                 <span>Book Now</span>
               </button>
 

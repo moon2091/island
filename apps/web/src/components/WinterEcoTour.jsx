@@ -14,7 +14,7 @@ import {
   ShieldAlert,
   UserCheck,
 } from 'lucide-react';
-import { WINTER_ECO_TOUR } from '../data/seedCampsites';
+import { WINTER_ECO_TOUR, DHAKA_WEEKEND_PACKAGE } from '../data/seedCampsites';
 import { trackEvent } from '../utils/analytics';
 
 export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
@@ -23,8 +23,17 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
       ? `$${Math.round(WINTER_ECO_TOUR.price / 118)}`
       : `৳${WINTER_ECO_TOUR.price.toLocaleString()}`;
 
+  const formattedDhakaPrice =
+    currency === 'USD'
+      ? `$${Math.round(DHAKA_WEEKEND_PACKAGE.price / 118)}`
+      : `৳${DHAKA_WEEKEND_PACKAGE.price.toLocaleString()}`;
+
   const whatsappUrl = `https://wa.me/8801713880032?text=${encodeURIComponent(
     `Hello Island Camping BD, I want to book the Winter Special Eco-Tour (Char Montaz - Shonar Char - Char Hare, ৳2,500/person All-Inclusive). Please share available dates!`
+  )}`;
+
+  const whatsappDhakaUrl = `https://wa.me/8801713880032?text=${encodeURIComponent(
+    `আসসালামু আলাইকুম Island Camping BD! আমি ঢাকা – চরমোন্তাজ – চর হেয়ার – ঢাকা (৩ রাত ২ দিন, লঞ্চ কেবিন ও সব খাবার সহ — ৬,২০০ টাকা) উইকএন্ড প্যাকেজটি বুক করতে চাই। বৃহস্পতিবার সন্ধ্যা ৬:০০ টার পরবর্তী ট্যুরের তারিখ ও বিস্তারিত জানাবেন প্লিজ।`
   )}`;
 
   return (
@@ -77,6 +86,111 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
                   )}
                 </React.Fragment>
               ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Two Official Packages Side-by-Side (৳2,500 Char Montaz Start vs ৳6,200 Dhaka Launch Cabin) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+          {/* Package 1: ৳2,500 Char Montaz to Char Montaz */}
+          <div className="bg-white rounded-3xl p-6 border-2 border-sand-300 hover:border-nature-800 shadow-card transition-all flex flex-col justify-between">
+            <div>
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span className="px-3 py-1 rounded-full bg-nature-100 text-nature-900 text-[11px] font-extrabold uppercase tracking-wider">
+                  Package 1 &bull; চরমোন্তাজ থেকে শুরু
+                </span>
+                <span className="text-xs font-bold text-stone-500">২ দিন ১ রাত</span>
+              </div>
+              <h3 className="text-lg sm:text-xl font-extrabold text-nature-950 leading-snug">
+                চরমোন্তাজ – সোনারচর – চর হেয়ার ইকো-ট্যুর
+              </h3>
+              <div className="mt-2 flex items-baseline gap-1.5">
+                <span className="text-3xl font-black text-nature-950">{formattedPrice}</span>
+                <span className="text-xs font-semibold text-stone-500">/ প্রতি জন (অল-ইনক্লুসিভ)</span>
+              </div>
+              <ul className="mt-4 space-y-2">
+                {WINTER_ECO_TOUR.inclusions.map((inc) => (
+                  <li key={inc} className="flex items-start gap-2 text-xs sm:text-sm text-stone-700 font-medium">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                    <span>{inc}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="mt-6 pt-4 border-t border-sand-200 flex flex-col sm:flex-row gap-2.5">
+              <button
+                type="button"
+                onClick={() => {
+                  trackEvent('book_tour_click', { source: 'package_2500_card', value: 2500, currency: 'BDT' });
+                  onBookTour();
+                }}
+                className="flex-1 py-3 px-4 bg-campfire hover:bg-campfire-hover text-white rounded-xl font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-md transition-transform active:scale-95"
+              >
+                <Flame className="w-4 h-4 fill-white" />
+                <span>Book Online ({formattedPrice})</span>
+              </button>
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="py-3 px-4 bg-[#25D366]/15 hover:bg-[#25D366]/25 text-emerald-950 border border-emerald-300 rounded-xl font-extrabold text-xs flex items-center justify-center gap-1.5 transition-colors"
+              >
+                <MessageCircle className="w-4 h-4 fill-[#25D366] text-[#25D366]" />
+                <span>WhatsApp</span>
+              </a>
+            </div>
+          </div>
+
+          {/* Package 2: ৳6,200 Dhaka – Char Montaz – Char Hare – Dhaka (3 Nights 2 Days, Launch Cabin) */}
+          <div className="bg-gradient-to-br from-nature-950 via-emerald-950 to-nature-900 text-white rounded-3xl p-6 border-2 border-campfire shadow-float flex flex-col justify-between relative overflow-hidden">
+            <div>
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span className="px-3 py-1 rounded-full bg-campfire text-white text-[11px] font-extrabold uppercase tracking-wider shadow-sm">
+                  Package 2 &bull; ঢাকা থেকে লঞ্চ কেবিন সহ
+                </span>
+                <span className="px-2.5 py-0.5 rounded-full bg-white/15 text-sand-100 text-xs font-bold">
+                  ৩ রাত ২ দিন (3N / 2D)
+                </span>
+              </div>
+              <h3 className="text-lg sm:text-xl font-extrabold text-white leading-snug">
+                {DHAKA_WEEKEND_PACKAGE.title}
+              </h3>
+              <p className="text-[11px] sm:text-xs text-emerald-200 mt-1 font-semibold">
+                🚤 {DHAKA_WEEKEND_PACKAGE.departure} &rarr; {DHAKA_WEEKEND_PACKAGE.arrival_back}
+              </p>
+              <div className="mt-2.5 flex items-baseline gap-1.5">
+                <span className="text-3xl font-black text-campfire-sunset">{formattedDhakaPrice}</span>
+                <span className="text-xs font-semibold text-sand-300">/ প্রতি জন (লঞ্চ কেবিন ও সব খাবার সহ)</span>
+              </div>
+              <ul className="mt-4 space-y-2">
+                {DHAKA_WEEKEND_PACKAGE.inclusions.map((inc) => (
+                  <li key={inc} className="flex items-start gap-2 text-xs sm:text-sm text-sand-100 font-medium">
+                    <CheckCircle2 className="w-4 h-4 text-[#25D366] shrink-0 mt-0.5" />
+                    <span>{inc}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="mt-6 pt-4 border-t border-white/15 space-y-2">
+              <a
+                href={whatsappDhakaUrl}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() =>
+                  trackEvent('book_dhaka_6200_whatsapp_click', {
+                    package: 'dhaka_char_hare_3n2d_cabin',
+                    value: 6200,
+                    currency: 'BDT',
+                  })
+                }
+                className="w-full py-3.5 px-4 bg-[#25D366] hover:bg-[#20ba59] text-emerald-950 rounded-xl font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg transition-transform active:scale-95"
+              >
+                <MessageCircle className="w-4 h-4 fill-emerald-950" />
+                <span>Book / Query on WhatsApp ({formattedDhakaPrice})</span>
+              </a>
+              <p className="text-center text-[11px] text-emerald-200/80">
+                WhatsApp: +8801713880032 &bull; ১৬ ডিসেম্বর বিজয় দিবস ট্যুর প্ল্যান অনুযায়ী
+              </p>
             </div>
           </div>
         </div>

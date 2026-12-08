@@ -184,6 +184,33 @@ export const WINTER_ECO_TOUR = {
   ]
 };
 
+export const DHAKA_WEEKEND_PACKAGE = {
+  id: "dhaka-char-hare-weekend-6200",
+  badge: "ঢাকা থেকে লঞ্চ কেবিন সহ • 3 Nights 2 Days",
+  title: "ঢাকা – চরমোন্তাজ – চর হেয়ার – ঢাকা উইকএন্ড প্যাকেজ",
+  en_title: "Dhaka – Char Montaz – Char Hare – Dhaka (Launch Cabin Package)",
+  price: 6200,
+  price_label: "৬,২০০ টাকা (প্রতি জন)",
+  duration: "৩ রাত ২ দিন (3 Nights, 2 Days)",
+  departure: "বৃহস্পতিবার সন্ধ্যা ৬:০০ টা — ঢাকা সদরঘাট লঞ্চঘাট (Thursday 6:00 PM)",
+  arrival_back: "রবিবার সকাল — ঢাকা সদরঘাট প্রত্যাবর্তন (Sunday Morning)",
+  route_stops: [
+    "ঢাকা সদরঘাট (বৃহঃ ৬:০০ PM)",
+    "চরমোন্তাজ",
+    "সোনারচর",
+    "চর হেয়ার",
+    "চরমোন্তাজ",
+    "ঢাকা (রবিবার সকাল)"
+  ],
+  inclusions: [
+    "ঢাকা ↔ চরমোন্তাজ যাওয়া-আসার লঞ্চ কেবিন ভাড়া (Launch Cabin Included)",
+    "চরমোন্তাজ – সোনারচর – চর হেয়ার যাতায়াতের ট্রলার ভাড়া",
+    "ট্যুরের সব বেলার মানসম্মত রাজকীয় খাবার (All Meals Included)",
+    "প্রিমিয়াম তাঁবুতে রাত্রিযাপন, চিকেন BBQ ও ফায়ারক্যাম্প (১৬ ডিসেম্বর বিজয় দিবস ট্যুর প্ল্যান অনুযায়ী)",
+    "অভিজ্ঞ লোকাল গাইড আইয়ুব খান ও সার্বক্ষণিক ক্যাম্পিং সহায়তা"
+  ]
+};
+
 export const SEED_CAMPSITES = [
   {
     id: 1,

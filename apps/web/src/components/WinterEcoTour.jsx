@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import {
   MapPin,
   Utensils,
@@ -17,6 +17,8 @@ import {
   UserCheck,
   ChevronDown,
   ChevronUp,
+  ChevronLeft,
+  ChevronRight,
   Calendar,
   Tent,
   Map as MapIcon,
@@ -35,6 +37,13 @@ import { Tilt3DCard } from './Tilt3DCard';
 export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
   const [showVictoryDetails, setShowVictoryDetails] = useState(false);
   const [mapModalOpen, setMapModalOpen] = useState(false);
+  const menuCarouselRef = useRef(null);
+
+  const scrollMenuCarousel = (direction) => {
+    const el = menuCarouselRef.current;
+    if (!el) return;
+    el.scrollBy({ left: direction * 255, behavior: 'smooth' });
+  };
 
   const mealVisuals = [
     {
@@ -809,7 +818,7 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
 
         {/* 3. Compact 5-Column Vertical Illustrated Royal Menu Cards (Saves Space!) */}
         <div className="mb-2">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
             <div>
               <span className="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.2em] text-campfire">
                 <Utensils className="w-3.5 h-3.5" />
@@ -819,13 +828,56 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
                 🍽️ রাজকীয় খাবারের মেনু (All 5 Meals Included)
               </h2>
             </div>
-            <span className="text-xs text-stone-600 font-semibold">
-              ১টি স্ন্যাকস • ১টি চিকেন BBQ • ২টি প্রধান খাবার • ১টি রাজকীয় নাস্তা
-            </span>
+
+            <div className="flex items-center justify-between sm:justify-end gap-3">
+              <span className="text-xs text-stone-600 font-semibold">
+                ১টি স্ন্যাকস • ১টি চিকেন BBQ • ২টি প্রধান খাবার • ১টি রাজকীয় নাস্তা
+              </span>
+              {/* Mobile / Tablet Swipe Arrows */}
+              <div className="flex lg:hidden items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => scrollMenuCarousel(-1)}
+                  aria-label="Previous meal"
+                  className="w-9 h-9 rounded-full btn-3d-ivory text-nature-950 flex items-center justify-center"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollMenuCarousel(1)}
+                  aria-label="Next meal"
+                  className="w-9 h-9 rounded-full btn-3d-terracotta text-white flex items-center justify-center"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
           </div>
 
-          {/* Mobile: Horizontal Snap Strip | Desktop: Compact Single-Row 5 Vertical Illustrated Cards */}
-          <div className="flex lg:grid lg:grid-cols-5 gap-4 overflow-x-auto lg:overflow-visible pb-3 lg:pb-0 snap-x snap-mandatory no-scrollbar">
+          {/* Mobile: Horizontal Snap Strip with Floating Left/Right Arrows | Desktop: 5 Vertical Cards */}
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => scrollMenuCarousel(-1)}
+              aria-label="Scroll meals left"
+              className="lg:hidden absolute left-1 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full btn-3d-ivory text-nature-950 flex items-center justify-center shadow-lg"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollMenuCarousel(1)}
+              aria-label="Scroll meals right"
+              className="lg:hidden absolute right-1 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full btn-3d-terracotta text-white flex items-center justify-center shadow-lg"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+
+            <div
+              ref={menuCarouselRef}
+              className="flex lg:grid lg:grid-cols-5 gap-4 overflow-x-auto lg:overflow-visible px-2 lg:px-0 pb-3 lg:pb-0 snap-x snap-mandatory no-scrollbar scroll-smooth"
+            >
             {WINTER_ECO_TOUR.royal_menu.map((course, idx) => {
               const vis = mealVisuals[idx] || mealVisuals[0];
               return (
@@ -877,6 +929,14 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
                 </Tilt3DCard>
               );
             })}
+            </div>
+          </div>
+
+          {/* Mobile Swipe Hint Bar */}
+          <div className="flex lg:hidden items-center justify-center gap-2 mt-2 text-[11px] font-extrabold text-campfire">
+            <ChevronLeft className="w-3.5 h-3.5" />
+            <span>Swipe left or right to see all 5 meals (৫টি খাবার দেখতে সোয়াইপ করুন)</span>
+            <ChevronRight className="w-3.5 h-3.5" />
           </div>
         </div>
       </div>

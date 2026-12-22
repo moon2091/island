@@ -16,7 +16,7 @@ const EXPERIENCE_REELS = [
     title: 'দ্বীপের পথে ট্রলার ভ্রমণ',
     subtitle: 'Char Montaz ➔ Char Hare',
     tag: '৳2,500+',
-    url: 'https://www.facebook.com/share/r/1BB6brWWrG/',
+    url: 'https://www.facebook.com/reel/1135775392784868/',
     poster: '/images/real/char-hare-1.jpg',
   },
   {
@@ -25,7 +25,7 @@ const EXPERIENCE_REELS = [
     title: 'সবুজ ম্যানগ্রোভ ও ঝুলন্ত ব্রিজ',
     subtitle: 'Forest Trail & Canal',
     tag: 'Char Hare',
-    url: 'https://www.facebook.com/share/r/1A2KdRe5Bu/',
+    url: 'https://www.facebook.com/reel/30026409750383107/',
     poster: '/images/real/char-hare-5.jpg',
   },
   {
@@ -34,7 +34,7 @@ const EXPERIENCE_REELS = [
     title: 'সৈকতে তাঁবু ও সূর্যাস্ত',
     subtitle: 'Beach Camping Vibes',
     tag: '৳4,000',
-    url: 'https://www.facebook.com/share/r/1ENsVWr7Cz/',
+    url: 'https://www.facebook.com/reel/1840210920196334/',
     poster: '/images/real/char-hare-7.jpg',
   },
   {
@@ -43,7 +43,7 @@ const EXPERIENCE_REELS = [
     title: 'অতিথিদের বাস্তব ভ্রমণ অভিজ্ঞতা',
     subtitle: 'Featured Traveler Story',
     tag: '৳4,900',
-    url: 'https://www.facebook.com/share/v/1A8Jnf4dax/',
+    url: 'https://www.facebook.com/reel/1708983427500369/',
     poster: '/images/real/char-hare-beach-clean.jpg',
   },
   {
@@ -52,7 +52,7 @@ const EXPERIENCE_REELS = [
     title: 'কাঠের কটেজ ও ক্যাম্প লাইফ',
     subtitle: 'Cottage & Tent Stay',
     tag: '+৳1,000',
-    url: 'https://www.facebook.com/share/r/19qEEMxYGv/',
+    url: 'https://www.facebook.com/reel/1492065212880423/',
     poster: '/images/real/cottage-exterior.jpg',
   },
   {
@@ -61,7 +61,7 @@ const EXPERIENCE_REELS = [
     title: 'ম্যানগ্রোভ খালে নৌকা ভ্রমণ',
     subtitle: 'Mini Sundarbans Cruise',
     tag: 'Shonar Char',
-    url: 'https://www.facebook.com/share/r/1A18zMXhQZ/',
+    url: 'https://www.facebook.com/reel/1156446137129090/',
     poster: '/images/real/char-hare-3.jpg',
   },
   {
@@ -70,15 +70,15 @@ const EXPERIENCE_REELS = [
     title: 'ঝাউবনের ছায়ায় ক্যাম্পসাইট',
     subtitle: 'Real Island Moments',
     tag: 'Char Hare',
-    url: 'https://www.facebook.com/share/r/194aFuUvBp/',
+    url: 'https://www.facebook.com/reel/2572799819900810/',
     poster: '/images/real/char-hare-6.jpg',
   },
 ];
 
-function getFbEmbedUrl(shareUrl) {
-  return `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(
-    shareUrl
-  )}&show_text=false&width=360&t=0`;
+function getFbEmbedUrl(canonicalUrl) {
+  return `https://www.facebook.com/plugins/video.php?height=510&href=${encodeURIComponent(
+    canonicalUrl
+  )}&show_text=false&width=290&t=0&autoplay=true`;
 }
 
 export function TravelExperienceReels({ onBookTour }) {

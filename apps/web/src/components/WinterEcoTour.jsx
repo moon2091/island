@@ -45,10 +45,10 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
   const [cottageSlide, setCottageSlide] = useState(0);
   const menuCarouselRef = useRef(null);
 
-  const COTTAGE_VIDEO_URL = 'https://www.facebook.com/share/v/19xi1FKqth/';
-  const COTTAGE_VIDEO_EMBED = `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(
+  const COTTAGE_VIDEO_URL = 'https://www.facebook.com/reel/1495811315986619/';
+  const COTTAGE_VIDEO_EMBED = `https://www.facebook.com/plugins/video.php?height=560&href=${encodeURIComponent(
     COTTAGE_VIDEO_URL
-  )}&show_text=false&t=0`;
+  )}&show_text=false&width=315&t=0&autoplay=true`;
 
   const cottageSlides = [
     {
@@ -1152,7 +1152,7 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
               </div>
             </div>
 
-            <div className="rounded-2xl overflow-hidden bg-black border border-sand-300 aspect-video w-full">
+            <div className="rounded-2xl overflow-hidden bg-black border border-sand-300 aspect-[9/16] max-w-[340px] mx-auto w-full">
               <iframe
                 title="Char Hare Wooden Cottage Video Tour"
                 src={COTTAGE_VIDEO_EMBED}

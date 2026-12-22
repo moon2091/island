@@ -30,9 +30,9 @@ export function Footer({ onOpenLogistics, onSelectDestination }) {
             <div className="flex items-center gap-3">
               <div className="w-11 h-11 rounded-full overflow-hidden ring-2 ring-olive-700 shadow-md shrink-0 bg-sand-50">
                 <img
-                  src="/images/brand-logo-3d.png"
-                  alt="Island Camping Bangladesh 3D Logo"
-                  className="w-full h-full object-cover scale-110"
+                  src="/images/brand-logo-3d.png?v=4"
+                  alt="Island Camping Bangladesh Logo"
+                  className="w-full h-full object-cover"
                 />
               </div>
               <span className="font-serif font-extrabold text-xl text-white tracking-tight">

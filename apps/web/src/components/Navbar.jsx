@@ -67,9 +67,9 @@ export function Navbar({
             >
               <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-full overflow-hidden shadow-md ring-2 ring-sand-300/90 group-hover:scale-105 transition-transform duration-200 shrink-0 bg-sand-50">
                 <img
-                  src="/images/brand-logo-3d.png"
-                  alt="Island Camping Bangladesh 3D Logo"
-                  className="w-full h-full object-cover scale-110"
+                  src="/images/brand-logo-3d.png?v=4"
+                  alt="Island Camping Bangladesh Logo"
+                  className="w-full h-full object-cover"
                 />
               </div>
               <div className="flex flex-col shrink-0 justify-center">

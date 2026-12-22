@@ -4,14 +4,20 @@ import {
   CheckCircle2,
   Calendar,
   Users,
-  Flame,
   ArrowRight,
   MessageCircle,
   PhoneCall,
-  Utensils,
+  Home,
+  FileText,
+  Copy,
+  Check,
+  ChevronDown,
+  ChevronUp,
 } from 'lucide-react';
+import { OFFICIAL_PACKAGES, WOODEN_COTTAGE_ADDON } from '../data/seedCampsites';
 import { trackEvent } from '../utils/analytics';
 import { CustomDatePicker } from './CustomDatePicker';
+import { downloadBookingInvoicePdf, generateInvoiceId } from '../utils/invoicePdf';
 
 const GOOGLE_FORM_ACTION_URL =
   'https://docs.google.com/forms/d/e/1FAIpQLSdjw17xkfaTaEbOj8R1lFnAXB0Z_K1oVMfdcvjP7vJxHeKfbw/formResponse';
@@ -21,14 +27,13 @@ const GOOGLE_FORM_PUBLIC_URL =
 
 const GUEST_OPTIONS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10+'];
 
-const MEAL_OPTIONS = [
-  'দুপুরে: দেশি মুরগি (Deshi Chicken)',
-  'দুপুরে: হাঁসের মাংস (Duck Curry)',
-  'সকালে: ইলিশ খিচুড়ি (Hilsa Khichuri)',
-  'সকালে: ডিম খিচুড়ি / পরোটা-ডিম',
-];
-
-const PACKAGE_PRICE_BDT = 2500;
+function normalizeBdPhone(raw) {
+  const digits = String(raw || '').replace(/[^0-9]/g, '');
+  if (!digits) return '';
+  if (digits.startsWith('880')) return digits;
+  if (digits.startsWith('0')) return `88${digits}`;
+  return `880${digits}`;
+}
 
 export function BookingModal({
   bookingPayload,
@@ -37,39 +42,41 @@ export function BookingModal({
 }) {
   const [step, setStep] = useState('form'); // 'form' | 'confirmed'
   const [loading, setLoading] = useState(false);
+  const [pdfLoading, setPdfLoading] = useState(false);
   const [error, setError] = useState('');
+  const [invoiceId, setInvoiceId] = useState('');
+  const [showTeamTemplate, setShowTeamTemplate] = useState(false);
+  const [copiedTemplate, setCopiedTemplate] = useState(false);
 
-  const { campsite, checkIn, guests } = bookingPayload || {};
+  const { checkIn, guests, initialPackageId, initialCottageCount } = bookingPayload || {};
 
-  // Simple booking form state (1:1 mapped to the live Google Form)
+  // Clean, simple booking form state (no meal preferences)
   const [guestName, setGuestName] = useState('');
   const [guestPhone, setGuestPhone] = useState('');
   const [tourDate, setTourDate] = useState(
     checkIn || new Date(Date.now() + 86400000).toISOString().split('T')[0]
   );
+  const [selectedPkgId, setSelectedPkgId] = useState(initialPackageId || 'dhaka_cabin');
   const [guestSelection, setGuestSelection] = useState(() => {
     const n = Number(guests) || 2;
     return n >= 10 ? '10+' : String(Math.max(1, n));
   });
-  const [mealPrefs, setMealPrefs] = useState([]);
+  const [cottageCount, setCottageCount] = useState(Number(initialCottageCount) || 0);
   const [notes, setNotes] = useState('');
 
+  const activePackage =
+    OFFICIAL_PACKAGES.find((p) => p.id === selectedPkgId) || OFFICIAL_PACKAGES[0];
+
   const guestCountNum = parseInt(guestSelection.replace(/[^0-9]/g, ''), 10) || 1;
-  const estimatedTotalBdt = guestCountNum * PACKAGE_PRICE_BDT;
+  const packageSubtotalBdt = guestCountNum * activePackage.price;
+  const cottageSubtotalBdt = cottageCount * WOODEN_COTTAGE_ADDON.pricePerNight;
+  const grandTotalBdt = packageSubtotalBdt + cottageSubtotalBdt;
 
   const formatPrice = (amount) => {
     if (currency === 'USD') {
       return `$${Math.round(amount / 118)}`;
     }
     return `৳${amount.toLocaleString()}`;
-  };
-
-  const toggleMealPref = (option) => {
-    setMealPrefs((prev) =>
-      prev.includes(option)
-        ? prev.filter((item) => item !== option)
-        : [...prev, option]
-    );
   };
 
   const handleSubmit = async (e) => {
@@ -81,6 +88,7 @@ export function BookingModal({
 
     setLoading(true);
     setError('');
+    const newInvoiceId = generateInvoiceId();
 
     try {
       const params = new URLSearchParams();
@@ -97,13 +105,19 @@ export function BookingModal({
 
       params.append('entry.1165344799', guestSelection);
 
-      mealPrefs.forEach((pref) => {
-        params.append('entry.807163262', pref);
-      });
+      const structuredSummary = [
+        `Invoice: ${newInvoiceId}`,
+        `Package: ${activePackage.shortLabel} (৳${activePackage.price}/person)`,
+        cottageCount > 0
+          ? `Wooden Cottage: ${cottageCount} x ৳${WOODEN_COTTAGE_ADDON.pricePerNight} = ৳${cottageSubtotalBdt}`
+          : 'Stay: Standard Beach Tent',
+        `Est. Grand Total: ৳${grandTotalBdt.toLocaleString()}`,
+        notes.trim() ? `Guest Note: ${notes.trim()}` : '',
+      ]
+        .filter(Boolean)
+        .join(' | ');
 
-      if (notes.trim()) {
-        params.append('entry.204232563', notes.trim());
-      }
+      params.append('entry.204232563', structuredSummary);
 
       await fetch(GOOGLE_FORM_ACTION_URL, {
         method: 'POST',
@@ -115,13 +129,16 @@ export function BookingModal({
       });
 
       trackEvent('booking_form_submit', {
-        tour_name: 'Char Hare Winter Special Eco-Tour',
+        invoice_id: newInvoiceId,
+        tour_name: activePackage.shortLabel,
         tour_date: tourDate,
         guests: guestSelection,
-        value: estimatedTotalBdt,
+        cottage_count: cottageCount,
+        value: grandTotalBdt,
         currency: 'BDT',
       });
 
+      setInvoiceId(newInvoiceId);
       setStep('confirmed');
     } catch (err) {
       console.error('Google Form submission error:', err);
@@ -131,9 +148,79 @@ export function BookingModal({
     }
   };
 
-  const whatsappSummaryText = `Hello Island Camping BD, I just submitted my booking for the Winter Special Eco-Tour (Char Montaz - Shonar Char - Char Hare).\nName: ${guestName}\nPhone: ${guestPhone}\nTour Date: ${tourDate}\nGuests: ${guestSelection} (Est. Total: ${formatPrice(estimatedTotalBdt)})\nMeal: ${mealPrefs.length ? mealPrefs.join(', ') : 'Standard Royal Menu'}\nNotes: ${notes || 'None'}`;
+  const handleDownloadPdf = async () => {
+    setPdfLoading(true);
+    try {
+      await downloadBookingInvoicePdf({
+        invoiceId: invoiceId || generateInvoiceId(),
+        guestName: guestName.trim(),
+        guestPhone: guestPhone.trim(),
+        tourDate,
+        packageTitle: activePackage.title,
+        packageDuration: activePackage.duration,
+        packagePrice: activePackage.price,
+        guests: guestCountNum,
+        cottageCount,
+        cottagePricePerNight: WOODEN_COTTAGE_ADDON.pricePerNight,
+        notes: notes.trim(),
+      });
+      trackEvent('invoice_pdf_download', { invoice_id: invoiceId, value: grandTotalBdt });
+    } catch (err) {
+      console.error('PDF generation failed:', err);
+    } finally {
+      setPdfLoading(false);
+    }
+  };
 
-  const aiubSummaryText = `Assalamu Alaikum Aiub Bhai, I just booked the Char Hare Winter Eco-Tour!\nName: ${guestName}\nPhone: ${guestPhone}\nDate: ${tourDate}\nGuests: ${guestSelection}\nMeal: ${mealPrefs.length ? mealPrefs.join(', ') : 'Standard Royal Menu'}`;
+  const cottageLineBn =
+    cottageCount > 0
+      ? `🏡 কাঠের কটেজ: ${cottageCount}টি (+৳${cottageSubtotalBdt.toLocaleString()} / ১ রাত)`
+      : `⛺ থাকা: প্রিমিয়াম বিচ তাঁবু (প্যাকেজের অন্তর্ভুক্ত)`;
+
+  // Message sent by Client -> Island Camping BD / Aiub Bhai
+  const whatsappSummaryText = `আসসালামু আলাইকুম Island Camping BD! আমি নতুন বুকিং সাবমিট করেছি।
+🧾 Invoice ID: ${invoiceId}
+👤 নাম: ${guestName}
+📱 মোবাইল: ${guestPhone}
+📅 ভ্রমণের তারিখ: ${tourDate}
+📦 প্যাকেজ: ${activePackage.title} (৳${activePackage.price.toLocaleString()}/জন)
+👥 অতিথি সংখ্যা: ${guestSelection} জন
+${cottageLineBn}
+💰 মোট আনুমানিক বিল: ৳${grandTotalBdt.toLocaleString()}${notes.trim() ? `\n📝 নোট: ${notes.trim()}` : ''}`;
+
+  // Order Confirmation Message Template for Aiub Bhai -> Client WhatsApp
+  const clientConfirmationTemplate = `আসসালামু আলাইকুম ${guestName || '[অতিথির নাম]'}! 🌊🏕️
+Island Camping Bangladesh-এ আপনার বুকিং কনফার্ম হয়েছে।
+
+🧾 Invoice ID: ${invoiceId || 'ICB-XXXXXX'}
+📅 ভ্রমণের তারিখ: ${tourDate}
+📦 প্যাকেজ: ${activePackage.title}
+👥 অতিথি সংখ্যা: ${guestSelection} জন (৳${activePackage.price.toLocaleString()} × ${guestCountNum} = ৳${packageSubtotalBdt.toLocaleString()})
+${cottageLineBn}
+💰 মোট বিল: ৳${grandTotalBdt.toLocaleString()}
+
+📌 জরুরি তথ্য:
+• লঞ্চে কোনো খাবার অন্তর্ভুক্ত নয়; চরমোন্তাজ নামার পর দ্বীপের সব খাবার প্যাকেজের অন্তর্ভুক্ত।
+• দ্বীপে গ্রিড বিদ্যুৎ নেই (সৌর বিদ্যুৎ রয়েছে)—পাওয়ার ব্যাংক, টর্চ, ব্যক্তিগত ওষুধ ও শীতের কাপড় সাথে রাখবেন।
+
+যেকোনো প্রয়োজনে যোগাযোগ করুন:
+📱 লোকাল গাইড আইয়ুব খান: 01719368178
+💬 অফিসিয়াল WhatsApp: +8801713880032
+🌐 https://islandcampingbangladesh.com
+
+চর হেয়ারে আপনাকে স্বাগতম! ✨`;
+
+  const clientWaPhone = normalizeBdPhone(guestPhone);
+
+  const handleCopyTemplate = async () => {
+    try {
+      await navigator.clipboard.writeText(clientConfirmationTemplate);
+      setCopiedTemplate(true);
+      setTimeout(() => setCopiedTemplate(false), 2500);
+    } catch {
+      // ignore clipboard fallback
+    }
+  };
 
   return (
     <div
@@ -164,22 +251,14 @@ export function BookingModal({
                 />
               </div>
               <div>
-                <div className="flex items-center gap-1.5 text-campfire text-[11px] font-extrabold uppercase tracking-[0.14em]">
-                  <img
-                    src="/images/campfire-3d-icon.png"
-                    alt=""
-                    className="w-4 h-4 rounded-full object-cover"
-                  />
-                  <span>সহজ ও দ্রুত বুকিং • Simple Tour Booking</span>
+                <div className="text-campfire text-[11px] font-extrabold uppercase tracking-[0.14em]">
+                  সহজ ও দ্রুত বুকিং • Simple Tour Booking
                 </div>
                 <h2 className="font-serif text-xl sm:text-2xl font-extrabold text-nature-950 leading-tight mt-0.5">
-                  Book Winter Special Eco-Tour
+                  Book Char Hare Island Tour
                 </h2>
               </div>
             </div>
-            <p className="text-xs text-stone-500 mb-5">
-              {campsite?.bn_title || 'চরমোন্তাজ – সোনারচর – চর হেয়ার এডভেঞ্চার'} &bull; ২,৫০০ টাকা / প্রতি জন (All-Inclusive)
-            </p>
 
             {error && (
               <div className="p-3 bg-red-50 border border-red-200 text-red-700 rounded-xl text-xs font-semibold mb-4">
@@ -188,38 +267,102 @@ export function BookingModal({
             )}
 
             <form onSubmit={handleSubmit} className="space-y-4">
-              {/* 1. Full Name */}
+              {/* 1. Package Selection (3 Clear Official Options) */}
               <div>
-                <label className="block text-xs font-bold text-stone-700 mb-1">
-                  Full Name (আপনার নাম) *
+                <label className="block text-xs font-extrabold text-nature-950 mb-2">
+                  Select Your Package (প্যাকেজ বেছে নিন) *
                 </label>
-                <input
-                  type="text"
-                  required
-                  placeholder="আপনার পুরো নাম লিখুন"
-                  value={guestName}
-                  onChange={(e) => setGuestName(e.target.value)}
-                  className="w-full px-4 py-2.5 bg-white border border-sand-300 rounded-xl text-base sm:text-sm font-semibold focus:ring-2 focus:ring-nature-800 focus:outline-none"
-                />
+                <div className="space-y-2">
+                  {OFFICIAL_PACKAGES.map((pkg) => {
+                    const isSelected = selectedPkgId === pkg.id;
+                    return (
+                      <button
+                        key={pkg.id}
+                        type="button"
+                        onClick={() => setSelectedPkgId(pkg.id)}
+                        className={`w-full text-left p-3.5 rounded-2xl border-2 transition-all flex items-start justify-between gap-3 ${
+                          isSelected
+                            ? 'bg-olive-900 text-white border-campfire shadow-md'
+                            : 'bg-white text-nature-950 border-sand-300 hover:border-olive-700'
+                        }`}
+                      >
+                        <div className="min-w-0">
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            <span className="font-extrabold text-xs sm:text-sm leading-snug">
+                              {pkg.shortLabel}
+                            </span>
+                            <span
+                              className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                                isSelected
+                                  ? 'bg-white/15 text-sand-100'
+                                  : 'bg-sand-100 text-stone-600'
+                              }`}
+                            >
+                              {pkg.duration}
+                            </span>
+                          </div>
+                          <p
+                            className={`text-[11px] mt-1 leading-snug ${
+                              isSelected ? 'text-sand-200' : 'text-stone-500'
+                            }`}
+                          >
+                            {pkg.note}
+                          </p>
+                        </div>
+                        <div className="text-right shrink-0">
+                          <div
+                            className={`text-base sm:text-lg font-black leading-none ${
+                              isSelected ? 'text-campfire-sunset' : 'text-nature-950'
+                            }`}
+                          >
+                            {formatPrice(pkg.price)}
+                          </div>
+                          <span
+                            className={`text-[10px] font-semibold ${
+                              isSelected ? 'text-sand-300' : 'text-stone-400'
+                            }`}
+                          >
+                            / জন
+                          </span>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
 
-              {/* 2. Phone / WhatsApp */}
-              <div>
-                <label className="block text-xs font-bold text-stone-700 mb-1">
-                  WhatsApp / Mobile Number (হোয়াটসঅ্যাপ / মোবাইল নম্বর) *
-                </label>
-                <input
-                  type="tel"
-                  required
-                  placeholder="017XXXXXXXX"
-                  value={guestPhone}
-                  onChange={(e) => setGuestPhone(e.target.value)}
-                  className="w-full px-4 py-2.5 bg-white border border-sand-300 rounded-xl text-base sm:text-sm font-semibold focus:ring-2 focus:ring-nature-800 focus:outline-none"
-                />
+              {/* 2. Full Name & Phone */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label className="block text-xs font-bold text-stone-700 mb-1">
+                    Full Name (আপনার নাম) *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="আপনার পুরো নাম লিখুন"
+                    value={guestName}
+                    onChange={(e) => setGuestName(e.target.value)}
+                    className="w-full px-3.5 py-2.5 bg-white border border-sand-300 rounded-xl text-base sm:text-sm font-semibold focus:ring-2 focus:ring-olive-800 focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-stone-700 mb-1">
+                    WhatsApp / Mobile (মোবাইল নম্বর) *
+                  </label>
+                  <input
+                    type="tel"
+                    required
+                    placeholder="017XXXXXXXX"
+                    value={guestPhone}
+                    onChange={(e) => setGuestPhone(e.target.value)}
+                    className="w-full px-3.5 py-2.5 bg-white border border-sand-300 rounded-xl text-base sm:text-sm font-semibold focus:ring-2 focus:ring-olive-800 focus:outline-none"
+                  />
+                </div>
               </div>
 
-              {/* 3 & 4. Tour Start Date + Guests */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {/* 3. Tour Start Date + Number of Guests */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
                   <label className="block text-xs font-bold text-stone-700 mb-1 flex items-center gap-1">
                     <Calendar className="w-3.5 h-3.5 text-campfire" />
@@ -234,13 +377,13 @@ export function BookingModal({
 
                 <div>
                   <label className="block text-xs font-bold text-stone-700 mb-1 flex items-center gap-1">
-                    <Users className="w-3.5 h-3.5 text-nature-800" />
+                    <Users className="w-3.5 h-3.5 text-campfire" />
                     <span>Number of Guests (কতজন?) *</span>
                   </label>
                   <select
                     value={guestSelection}
                     onChange={(e) => setGuestSelection(e.target.value)}
-                    className="w-full px-3.5 py-2.5 bg-white border border-sand-300 rounded-xl text-base sm:text-sm font-semibold focus:ring-2 focus:ring-nature-800 focus:outline-none"
+                    className="w-full px-3.5 py-2.5 bg-white border-2 border-sand-300 rounded-2xl text-base sm:text-sm font-extrabold text-nature-950 focus:ring-2 focus:ring-olive-800 focus:outline-none"
                   >
                     {GUEST_OPTIONS.map((opt) => (
                       <option key={opt} value={opt}>
@@ -251,75 +394,90 @@ export function BookingModal({
                 </div>
               </div>
 
-              {/* 5. Optional Meal Preference */}
-              <div>
-                <label className="block text-xs font-bold text-stone-700 mb-1.5 flex items-center gap-1">
-                  <Utensils className="w-3.5 h-3.5 text-campfire" />
-                  <span>Meal Preference (খাবারের পছন্দ — ঐচ্ছিক)</span>
-                </label>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  {MEAL_OPTIONS.map((opt) => {
-                    const selected = mealPrefs.includes(opt);
-                    return (
+              {/* 4. Optional Wooden Cottage Add-On (+৳1,000 / Night, Max 3 Guests) */}
+              <div className="p-3.5 rounded-2xl bg-gradient-to-r from-[#FFF8EE] to-[#F9EBD6] border border-terracotta-200 space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <div className="w-8 h-8 rounded-xl bg-campfire/15 text-campfire flex items-center justify-center shrink-0">
+                      <Home className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <div className="text-xs font-extrabold text-nature-950">
+                        🏡 কাঠের কটেজ যোগ করবেন? (Wooden Cottage)
+                      </div>
+                      <div className="text-[11px] text-stone-600 font-medium">
+                        সর্বোচ্চ ৩ জন / কটেজ &bull; অতিরিক্ত +{formatPrice(WOODEN_COTTAGE_ADDON.pricePerNight)} / প্রতি রাত
+                      </div>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    {[0, 1, 2, 3].map((num) => (
                       <button
-                        key={opt}
+                        key={num}
                         type="button"
-                        onClick={() => toggleMealPref(opt)}
-                        className={`text-left px-3 py-2 rounded-xl border text-xs font-semibold transition-all flex items-center gap-2 ${
-                          selected
-                            ? 'bg-nature-100 border-nature-800 text-nature-950'
-                            : 'bg-white border-sand-300 text-stone-700 hover:border-stone-400'
+                        onClick={() => setCottageCount(num)}
+                        className={`px-2.5 py-1 rounded-full text-xs font-extrabold transition-all ${
+                          cottageCount === num
+                            ? 'bg-campfire text-white shadow-sm'
+                            : 'bg-white text-stone-700 border border-sand-300 hover:bg-sand-100'
                         }`}
                       >
-                        <span
-                          className={`w-4 h-4 rounded flex items-center justify-center text-[10px] font-bold shrink-0 border ${
-                            selected
-                              ? 'bg-nature-900 border-nature-900 text-white'
-                              : 'border-stone-300 bg-sand-50'
-                          }`}
-                        >
-                          {selected ? '✓' : ''}
-                        </span>
-                        <span className="leading-snug">{opt}</span>
+                        {num === 0 ? 'না (Tent)' : `${num}টি`}
                       </button>
-                    );
-                  })}
+                    ))}
+                  </div>
                 </div>
               </div>
 
-              {/* 6. Special Notes / Personal Medicine */}
+              {/* 5. Optional Special Notes */}
               <div>
                 <label className="block text-xs font-bold text-stone-700 mb-1">
-                  Special Notes / Personal Medicine (বিশেষ কোনো অনুরোধ — ঐচ্ছিক)
+                  Special Notes (বিশেষ কোনো অনুরোধ — ঐচ্ছিক)
                 </label>
                 <textarea
                   rows={2}
-                  placeholder="যেমন: কোনো বিশেষ খাবারের অনুরোধ বা ব্যক্তিগত নোট (না থাকলে খালি রাখুন)"
+                  placeholder="যেমন: লঞ্চ কেবিন সিঙ্গেল/ডাবল বা অন্য কোনো প্রশ্ন (না থাকলে খালি রাখুন)"
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  className="w-full px-4 py-2 bg-white border border-sand-300 rounded-xl text-base sm:text-sm font-medium focus:ring-2 focus:ring-nature-800 focus:outline-none resize-none"
+                  className="w-full px-3.5 py-2 bg-white border border-sand-300 rounded-xl text-base sm:text-sm font-medium focus:ring-2 focus:ring-olive-800 focus:outline-none resize-none"
                 />
               </div>
 
-              {/* Transparent Price Summary (No Online Payment Required) */}
-              <div className="p-4 bg-sand-200/80 rounded-2xl flex flex-wrap items-center justify-between gap-2 border border-sand-300">
-                <div>
-                  <span className="text-[11px] text-stone-600 font-bold uppercase tracking-wider block">
-                    Estimated Package Total ({guestSelection} × ৳2,500)
+              {/* Transparent Price Summary */}
+              <div className="p-4 bg-sand-200/80 rounded-2xl border border-sand-300 space-y-1.5">
+                <div className="flex items-center justify-between text-xs text-stone-700 font-semibold">
+                  <span>
+                    {activePackage.shortLabel} ({guestSelection} × {formatPrice(activePackage.price)})
                   </span>
-                  <div className="text-xl font-black text-nature-950">
-                    {formatPrice(estimatedTotalBdt)}
-                    {guestSelection === '10+' && (
-                      <span className="text-xs font-semibold text-stone-500 ml-1">+</span>
-                    )}
-                  </div>
+                  <span>{formatPrice(packageSubtotalBdt)}</span>
                 </div>
-                <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-[11px] font-extrabold border border-emerald-200">
-                  No Online Payment Needed Now
-                </span>
+                {cottageCount > 0 && (
+                  <div className="flex items-center justify-between text-xs text-terracotta-900 font-bold">
+                    <span>
+                      কাঠের কটেজ ({cottageCount}টি × {formatPrice(WOODEN_COTTAGE_ADDON.pricePerNight)})
+                    </span>
+                    <span>+{formatPrice(cottageSubtotalBdt)}</span>
+                  </div>
+                )}
+                <div className="pt-2 border-t border-sand-300 flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <span className="text-[10px] text-stone-500 font-bold uppercase tracking-wider block">
+                      Estimated Total (মোট আনুমানিক বিল)
+                    </span>
+                    <div className="text-xl font-black text-nature-950">
+                      {formatPrice(grandTotalBdt)}
+                      {guestSelection === '10+' && (
+                        <span className="text-xs font-semibold text-stone-500 ml-1">+</span>
+                      )}
+                    </div>
+                  </div>
+                  <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-[11px] font-extrabold border border-emerald-200">
+                    No Online Payment Needed Now
+                  </span>
+                </div>
               </div>
 
-              {/* Primary 3D Submit Button with 3D Campfire Icon */}
+              {/* Primary 3D Submit Button */}
               <button
                 type="submit"
                 disabled={loading}
@@ -329,12 +487,7 @@ export function BookingModal({
                   <span>Submitting Booking Request...</span>
                 ) : (
                   <>
-                    <img
-                      src="/images/campfire-3d-icon.png"
-                      alt=""
-                      className="w-6 h-6 rounded-full object-cover ring-1 ring-white/40 shrink-0"
-                    />
-                    <span>Submit Booking Request (বুকিং জমা দিন)</span>
+                    <span>Submit Booking &amp; Generate Invoice (বুকিং জমা দিন)</span>
                     <ArrowRight className="w-4 h-4" />
                   </>
                 )}
@@ -363,74 +516,148 @@ export function BookingModal({
             </form>
           </div>
         ) : (
-          /* Step 2: Simple Instant Confirmation */
-          <div className="text-center py-2">
-            <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 mx-auto flex items-center justify-center mb-4">
-              <CheckCircle2 className="w-10 h-10" />
+          /* Step 2: Instant Confirmation + PDF Invoice Download + Client Confirmation Template */
+          <div className="text-center py-1">
+            <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 mx-auto flex items-center justify-center mb-3">
+              <CheckCircle2 className="w-9 h-9" />
             </div>
 
-            <span className="text-xs font-extrabold text-emerald-800 uppercase tracking-wider bg-emerald-100 px-3 py-1 rounded-full">
-              Booking Request Received
+            <span className="text-[11px] font-extrabold text-emerald-800 uppercase tracking-wider bg-emerald-100 px-3 py-1 rounded-full">
+              Booking Received • #{invoiceId}
             </span>
 
-            <h2 className="text-2xl font-extrabold text-nature-950 mt-3 mb-1">
+            <h2 className="font-serif text-2xl font-extrabold text-nature-950 mt-2.5 mb-1">
               ধন্যবাদ, {guestName}! 🏕️✨
             </h2>
-            <p className="text-xs sm:text-sm text-stone-600 max-w-md mx-auto mb-5 leading-relaxed">
-              আপনার বুকিং তথ্য সফলভাবে আমাদের সিস্টেমে জমা হয়েছে এবং লোকাল গাইড <strong>আইয়ুব খান</strong>-কে পাঠানো হয়েছে। সিট কনফার্ম করতে নিচের WhatsApp বাটনে মেসেজ দিন।
+            <p className="text-xs sm:text-sm text-stone-600 max-w-md mx-auto mb-4 leading-relaxed">
+              আপনার বুকিং তথ্য আমাদের ইমেইল ও লোকাল গাইড <strong>আইয়ুব খান</strong>-এর কাছে পৌঁছেছে। নিচে থেকে আপনার <strong>PDF Invoice</strong> ডাউনলোড করুন এবং WhatsApp-এ সিট কনফার্ম করুন।
             </p>
 
             {/* Summary Card */}
-            <div className="bg-white rounded-2xl border border-sand-300 p-4 text-left mb-5 space-y-2 text-xs">
+            <div className="bg-white rounded-2xl border border-sand-300 p-4 text-left mb-4 space-y-2 text-xs">
               <div className="flex justify-between pb-2 border-b border-sand-200">
-                <span className="text-stone-500 font-semibold">Guest Name</span>
-                <span className="font-bold text-stone-900">{guestName}</span>
+                <span className="text-stone-500 font-semibold">Invoice ID</span>
+                <span className="font-black text-campfire">{invoiceId}</span>
               </div>
               <div className="flex justify-between pb-2 border-b border-sand-200">
-                <span className="text-stone-500 font-semibold">Phone / WhatsApp</span>
-                <span className="font-bold text-stone-900">{guestPhone}</span>
-              </div>
-              <div className="flex justify-between pb-2 border-b border-sand-200">
-                <span className="text-stone-500 font-semibold">Tour Start Date</span>
-                <span className="font-bold text-stone-900">{tourDate}</span>
-              </div>
-              <div className="flex justify-between pb-2 border-b border-sand-200">
-                <span className="text-stone-500 font-semibold">Guests &amp; Est. Total</span>
-                <span className="font-extrabold text-nature-950">
-                  {guestSelection} জন &bull; {formatPrice(estimatedTotalBdt)}
+                <span className="text-stone-500 font-semibold">Guest &amp; Phone</span>
+                <span className="font-bold text-stone-900">
+                  {guestName} ({guestPhone})
                 </span>
               </div>
-              {mealPrefs.length > 0 && (
-                <div className="flex justify-between gap-4">
-                  <span className="text-stone-500 font-semibold shrink-0">Meal Pref</span>
-                  <span className="font-semibold text-stone-800 text-right">
-                    {mealPrefs.join(', ')}
+              <div className="flex justify-between pb-2 border-b border-sand-200">
+                <span className="text-stone-500 font-semibold">Tour Date</span>
+                <span className="font-bold text-stone-900">{tourDate}</span>
+              </div>
+              <div className="flex justify-between pb-2 border-b border-sand-200 gap-3">
+                <span className="text-stone-500 font-semibold shrink-0">Package</span>
+                <span className="font-bold text-nature-950 text-right">
+                  {activePackage.shortLabel} ({guestSelection} × {formatPrice(activePackage.price)})
+                </span>
+              </div>
+              {cottageCount > 0 && (
+                <div className="flex justify-between pb-2 border-b border-sand-200">
+                  <span className="text-stone-500 font-semibold">Wooden Cottage</span>
+                  <span className="font-bold text-terracotta-900">
+                    {cottageCount}টি (+{formatPrice(cottageSubtotalBdt)})
                   </span>
                 </div>
               )}
+              <div className="flex justify-between pt-0.5">
+                <span className="text-stone-600 font-extrabold">Estimated Total</span>
+                <span className="font-black text-sm text-nature-950">
+                  {formatPrice(grandTotalBdt)}
+                </span>
+              </div>
             </div>
 
-            {/* Direct WhatsApp Confirmation Buttons */}
+            {/* Primary Actions: Download PDF Invoice + WhatsApp Confirm */}
             <div className="space-y-2.5">
+              <button
+                type="button"
+                onClick={handleDownloadPdf}
+                disabled={pdfLoading}
+                className="w-full py-3.5 px-4 btn-3d-terracotta text-white rounded-full font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 disabled:opacity-60"
+              >
+                <FileText className="w-4 h-4" />
+                <span>
+                  {pdfLoading ? 'Generating PDF Invoice...' : 'Download PDF Invoice (ইনভয়েস ডাউনলোড করুন)'}
+                </span>
+              </button>
+
               <a
                 href={`https://wa.me/8801713880032?text=${encodeURIComponent(whatsappSummaryText)}`}
                 target="_blank"
                 rel="noreferrer"
-                className="w-full py-3.5 px-4 bg-[#25D366] hover:bg-[#20ba59] text-emerald-950 rounded-xl font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-md transition-colors"
+                className="w-full py-3.5 px-4 btn-3d-whatsapp text-emerald-950 rounded-full font-black text-xs sm:text-sm flex items-center justify-center gap-2"
               >
                 <MessageCircle className="w-4 h-4 fill-emerald-950" />
-                <span>Confirm Seat on WhatsApp (+8801713880032)</span>
+                <span>Send Booking on WhatsApp (+8801713880032)</span>
               </a>
 
               <a
-                href={`https://wa.me/8801719368178?text=${encodeURIComponent(aiubSummaryText)}`}
+                href={`https://wa.me/8801719368178?text=${encodeURIComponent(whatsappSummaryText)}`}
                 target="_blank"
                 rel="noreferrer"
-                className="w-full py-3 px-4 bg-nature-900 hover:bg-nature-800 text-white rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition-colors"
+                className="w-full py-2.5 px-4 btn-3d-ivory text-nature-950 rounded-full font-bold text-xs flex items-center justify-center gap-2"
               >
-                <PhoneCall className="w-4 h-4 text-[#25D366]" />
+                <PhoneCall className="w-4 h-4 text-campfire" />
                 <span>WhatsApp Local Guide Aiub Bhai (01719368178)</span>
               </a>
+            </div>
+
+            {/* Team / Aiub Bhai Client Confirmation Message Template Drawer */}
+            <div className="mt-4 pt-4 border-t border-sand-300 text-left">
+              <button
+                type="button"
+                onClick={() => setShowTeamTemplate((v) => !v)}
+                className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-sand-200/70 hover:bg-sand-200 text-xs font-extrabold text-nature-950 transition-colors"
+              >
+                <span>📋 Order Confirmation WhatsApp Template (For Team / Aiub Bhai)</span>
+                {showTeamTemplate ? (
+                  <ChevronUp className="w-4 h-4 text-campfire" />
+                ) : (
+                  <ChevronDown className="w-4 h-4 text-campfire" />
+                )}
+              </button>
+
+              {showTeamTemplate && (
+                <div className="mt-2.5 p-3.5 rounded-2xl bg-white border border-sand-300 space-y-2.5">
+                  <pre className="whitespace-pre-wrap font-sans text-[11px] text-stone-700 leading-relaxed bg-sand-50 p-3 rounded-xl border border-sand-200 max-h-44 overflow-y-auto">
+                    {clientConfirmationTemplate}
+                  </pre>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={handleCopyTemplate}
+                      className="flex-1 py-2 px-3 rounded-full btn-3d-ivory text-nature-950 text-xs font-extrabold flex items-center justify-center gap-1.5"
+                    >
+                      {copiedTemplate ? (
+                        <>
+                          <Check className="w-3.5 h-3.5 text-emerald-600" />
+                          <span>Copied!</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-3.5 h-3.5 text-campfire" />
+                          <span>Copy Confirmation Message</span>
+                        </>
+                      )}
+                    </button>
+                    {clientWaPhone && (
+                      <a
+                        href={`https://wa.me/${clientWaPhone}?text=${encodeURIComponent(clientConfirmationTemplate)}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="flex-1 py-2 px-3 rounded-full btn-3d-whatsapp text-emerald-950 text-xs font-black flex items-center justify-center gap-1.5"
+                      >
+                        <MessageCircle className="w-3.5 h-3.5 fill-emerald-950" />
+                        <span>Send to Client WhatsApp</span>
+                      </a>
+                    )}
+                  </div>
+                </div>
+              )}
             </div>
 
             <button

@@ -52,7 +52,7 @@ export function Navbar({
               </a>
             </div>
             <span className="hidden lg:inline text-sand-200/90 font-medium tracking-wide whitespace-nowrap">
-              শীতের বিশেষ ইকো-ট্যুর • Nov–Mar • Char Montaz → Shonar Char → Char Hare
+              ঢাকা থেকে ৳৪,০০০ / ৳৪,৯০০ • চরমোন্তাজ থেকে ৳২,৫০০ • কাঠের কটেজ +৳১,০০০/রাত
             </span>
           </div>
         </div>

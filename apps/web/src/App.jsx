@@ -9,7 +9,6 @@ import { WinterEcoTour } from './components/WinterEcoTour';
 import { CommunitySocials } from './components/CommunitySocials';
 import { RegionalSeoGuide } from './components/RegionalSeoGuide';
 import { DestinationLandingPage } from './components/DestinationLandingPage';
-import { VictoryDayPopup } from './components/VictoryDayPopup';
 import { Footer } from './components/Footer';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { fetchCampsites, fetchDestinations } from './api/client';
@@ -123,21 +122,18 @@ export function App() {
     setSelectedCategory('All Camps');
   };
 
-  const handleOpenWinterBooking = () => {
+  const handleOpenWinterBooking = (initialPackageId = 'dhaka_cabin', initialWithCottage = false) => {
     const charHareCamp =
       campsites.find((c) => c.slug === 'char-hare-mysterious-island') ||
       SEED_CAMPSITES[0];
+    const pkgId = typeof initialPackageId === 'string' ? initialPackageId : 'dhaka_cabin';
+    const withCottage = typeof initialWithCottage === 'boolean' ? initialWithCottage : false;
     setBookingPayload({
       campsite: charHareCamp,
-      packageType: 'all_inclusive',
+      initialPackageId: pkgId,
+      initialCottageCount: withCottage ? 1 : 0,
       checkIn: checkInDate || new Date(Date.now() + 86400000).toISOString().split('T')[0],
-      checkOut:
-        checkOutDate ||
-        new Date(Date.now() + 172800000).toISOString().split('T')[0],
       guests: guestsCount || 2,
-      nights: 1,
-      selectedAddons: [],
-      totalBdt: 2500 * (guestsCount || 2),
     });
   };
 
@@ -255,9 +251,6 @@ export function App() {
 
       {/* Global 24/7 WhatsApp Business Booking Desk */}
       <FloatingWhatsApp />
-
-      {/* 16 December Victory Day Special Popup Ad (auto-expires after 16 Dec 2026) */}
-      <VictoryDayPopup />
     </div>
   );
 }

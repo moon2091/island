@@ -97,7 +97,6 @@ export function CustomDatePicker({ value, onChange, minDate }) {
     : 'Select Date';
 
   const nextThuIso = getNextThursdayIso();
-  const showVictoryChip = effectiveMin <= '2026-12-16';
 
   return (
     <div ref={containerRef} className="relative">
@@ -125,33 +124,20 @@ export function CustomDatePicker({ value, onChange, minDate }) {
       {/* 3D Floating Calendar Popover */}
       {open && (
         <div className="absolute left-0 right-0 sm:right-auto sm:w-[310px] mt-2 z-50 card-3d-widget rounded-[24px] p-4 animate-in fade-in zoom-in-95 duration-150">
-          {/* Quick Pick Batch Chips */}
+          {/* Quick Pick Chip */}
           <div className="flex flex-wrap items-center gap-1.5 mb-3 pb-3 border-b border-sand-200">
             <button
               type="button"
               onClick={() => selectDate(nextThuIso)}
-              className={`px-2.5 py-1 rounded-full text-[10px] font-extrabold transition-all flex items-center gap-1 ${
+              className={`px-3 py-1 rounded-full text-[10px] font-extrabold transition-all flex items-center gap-1 ${
                 value === nextThuIso
                   ? 'bg-olive-800 text-white shadow-sm'
                   : 'bg-sand-200/80 hover:bg-sand-300 text-nature-950'
               }`}
             >
               <Sparkles className="w-3 h-3 text-campfire" />
-              <span>Next Weekend</span>
+              <span>Upcoming Thursday (আগামী বৃহস্পতিবার)</span>
             </button>
-            {showVictoryChip && (
-              <button
-                type="button"
-                onClick={() => selectDate('2026-12-16')}
-                className={`px-2.5 py-1 rounded-full text-[10px] font-extrabold transition-all ${
-                  value === '2026-12-16'
-                    ? 'bg-campfire text-white shadow-sm'
-                    : 'bg-terracotta-100 hover:bg-terracotta-200 text-terracotta-900'
-                }`}
-              >
-                🇧🇩 16 Dec Batch
-              </button>
-            )}
           </div>
 
           {/* Month & Year Navigation */}

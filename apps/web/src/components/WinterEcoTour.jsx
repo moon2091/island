@@ -70,9 +70,9 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
       borderClass: 'border-b-[#D49F82]',
     },
     {
-      image: '/images/menu/meal-4.jpg',
+      image: '/images/menu/meal-4.jpg?v=2',
       badge: 'MEAL 04 • DINNER',
-      pill: 'Starry Dinner',
+      pill: 'Fish Curry & Rice',
       pillClass: 'bg-sand-50 text-nature-950',
       borderClass: 'border-b-[#A5BEB9]',
     },
@@ -473,40 +473,53 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
             {/* Package 1 (Featured): ৳4,900 Dhaka – Char Montaz – Char Hare – Dhaka (Launch Cabin) */}
             <Tilt3DCard
               maxTilt={5}
-              className="card-3d-olive text-white rounded-[28px] p-5 sm:p-6 flex flex-col justify-between ring-2 ring-campfire/80"
+              className="card-3d-olive text-white rounded-[28px] overflow-hidden flex flex-col justify-between ring-2 ring-campfire/80"
             >
               <div>
-                <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                  <span className="px-3 py-1 rounded-full bg-campfire text-white text-[10px] font-extrabold uppercase tracking-[0.14em] shadow-sm">
-                    Package 1 &bull; ঢাকা লঞ্চ কেবিন সহ
-                  </span>
-                  <span className="px-2.5 py-0.5 rounded-full bg-white/15 text-sand-100 text-[11px] font-bold">
-                    ৩ রাত ২ দিন
-                  </span>
+                {/* 2D Illustrated Header */}
+                <div className="relative h-44 w-full overflow-hidden bg-olive-900">
+                  <img
+                    src="/images/packages/pkg-dhaka-cabin.jpg"
+                    alt="কেবিনসহ লঞ্চ — ঢাকা থেকে চর হেয়ার প্যাকেজ"
+                    className="w-full h-full object-cover"
+                    loading="lazy"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#232B19] via-[#232B19]/25 to-transparent" />
+                  <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                    <span className="px-3 py-1 rounded-full bg-campfire text-white text-[10px] font-extrabold uppercase tracking-[0.14em] shadow-md">
+                      Package 1 &bull; কেবিনসহ লঞ্চ
+                    </span>
+                    <span className="px-2.5 py-0.5 rounded-full bg-black/50 backdrop-blur-sm text-sand-100 text-[11px] font-bold">
+                      ৩ রাত ২ দিন
+                    </span>
+                  </div>
                 </div>
-                <h3 className="font-serif text-lg sm:text-xl font-extrabold text-white leading-snug">
-                  {DHAKA_CABIN_PACKAGE.title}
-                </h3>
-                <p className="text-[11px] text-campfire-sunset mt-1.5 font-semibold leading-snug">
-                  🚤 {DHAKA_CABIN_PACKAGE.schedule_note}
-                </p>
-                <div className="mt-3 flex items-baseline gap-1.5">
-                  <span className="text-3xl font-black text-campfire-sunset">{formattedCabinPrice}</span>
-                  <span className="text-xs font-semibold text-sand-200">/ প্রতি জন</span>
-                </div>
-                <ul className="mt-4 space-y-2.5">
-                  {DHAKA_CABIN_PACKAGE.inclusions.map((inc) => (
-                    <li key={inc} className="flex items-start gap-2 text-xs text-sand-100 font-medium leading-snug">
-                      <CheckCircle2 className="w-4 h-4 text-[#5CE68B] shrink-0 mt-0.5" />
-                      <span>{inc}</span>
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-3.5 px-3 py-2 rounded-xl bg-white/10 border border-white/15 text-[11px] text-sand-200 leading-snug">
-                  {DHAKA_CABIN_PACKAGE.launch_meal_note}
+
+                <div className="p-5 sm:p-6 pb-0">
+                  <h3 className="font-serif text-lg sm:text-xl font-extrabold text-white leading-snug">
+                    {DHAKA_CABIN_PACKAGE.title}
+                  </h3>
+                  <p className="text-[11px] text-campfire-sunset mt-1.5 font-semibold leading-snug">
+                    🚤 {DHAKA_CABIN_PACKAGE.schedule_note}
+                  </p>
+                  <div className="mt-3 flex items-baseline gap-1.5">
+                    <span className="text-3xl font-black text-campfire-sunset">{formattedCabinPrice}</span>
+                    <span className="text-xs font-semibold text-sand-200">/ প্রতি জন</span>
+                  </div>
+                  <ul className="mt-4 space-y-2.5">
+                    {DHAKA_CABIN_PACKAGE.inclusions.map((inc) => (
+                      <li key={inc} className="flex items-start gap-2 text-xs text-sand-100 font-medium leading-snug">
+                        <CheckCircle2 className="w-4 h-4 text-[#5CE68B] shrink-0 mt-0.5" />
+                        <span>{inc}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-3.5 px-3 py-2 rounded-xl bg-white/10 border border-white/15 text-[11px] text-sand-200 leading-snug">
+                    {DHAKA_CABIN_PACKAGE.launch_meal_note}
+                  </div>
                 </div>
               </div>
-              <div className="mt-6 pt-4 border-t border-white/15 flex flex-col gap-2.5">
+              <div className="p-5 sm:p-6 pt-5 mt-4 border-t border-white/15 flex flex-col gap-2.5">
                 <button
                   type="button"
                   onClick={() => {
@@ -532,38 +545,53 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
             {/* Package 2: ৳4,000 Dhaka – Char Montaz – Char Hare – Dhaka (Launch Deck) */}
             <Tilt3DCard
               maxTilt={5}
-              className="card-3d rounded-[28px] p-5 sm:p-6 flex flex-col justify-between"
+              className="card-3d rounded-[28px] overflow-hidden flex flex-col justify-between"
             >
               <div>
-                <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                  <span className="px-3 py-1 rounded-full bg-terracotta-100 text-terracotta-900 text-[10px] font-extrabold uppercase tracking-[0.14em] border border-terracotta-200">
-                    Package 2 &bull; ঢাকা লঞ্চ ডেক
-                  </span>
-                  <span className="text-xs font-bold text-stone-500">৩ রাত ২ দিন</span>
+                {/* 2D Illustrated Header */}
+                <div className="relative h-44 w-full overflow-hidden bg-sand-200">
+                  <img
+                    src="/images/packages/pkg-dhaka-deck.jpg"
+                    alt="কেবিন ছাড়া লঞ্চ ডেক — ঢাকা থেকে চর হেয়ার প্যাকেজ"
+                    className="w-full h-full object-cover"
+                    loading="lazy"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#FCF8F1] via-transparent to-transparent" />
+                  <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                    <span className="px-3 py-1 rounded-full bg-sand-50/95 text-terracotta-900 text-[10px] font-extrabold uppercase tracking-[0.14em] border border-terracotta-200 shadow-sm">
+                      Package 2 &bull; কেবিন ছাড়া লঞ্চ
+                    </span>
+                    <span className="px-2.5 py-0.5 rounded-full bg-sand-50/90 text-nature-950 text-[11px] font-bold shadow-sm">
+                      ৩ রাত ২ দিন
+                    </span>
+                  </div>
                 </div>
-                <h3 className="font-serif text-lg sm:text-xl font-extrabold text-nature-950 leading-snug">
-                  {DHAKA_DECK_PACKAGE.title}
-                </h3>
-                <p className="text-[11px] text-olive-700 mt-1.5 font-semibold leading-snug">
-                  🚤 {DHAKA_DECK_PACKAGE.schedule_note}
-                </p>
-                <div className="mt-3 flex items-baseline gap-1.5">
-                  <span className="text-3xl font-black text-nature-950">{formattedDeckPrice}</span>
-                  <span className="text-xs font-semibold text-stone-500">/ প্রতি জন</span>
-                </div>
-                <ul className="mt-4 space-y-2.5">
-                  {DHAKA_DECK_PACKAGE.inclusions.map((inc) => (
-                    <li key={inc} className="flex items-start gap-2 text-xs text-stone-700 font-medium leading-snug">
-                      <CheckCircle2 className="w-4 h-4 text-olive-700 shrink-0 mt-0.5" />
-                      <span>{inc}</span>
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-3.5 px-3 py-2 rounded-xl bg-sand-200/70 border border-sand-300 text-[11px] text-stone-700 leading-snug">
-                  {DHAKA_DECK_PACKAGE.launch_meal_note}
+
+                <div className="p-5 sm:p-6 pb-0">
+                  <h3 className="font-serif text-lg sm:text-xl font-extrabold text-nature-950 leading-snug">
+                    {DHAKA_DECK_PACKAGE.title}
+                  </h3>
+                  <p className="text-[11px] text-olive-700 mt-1.5 font-semibold leading-snug">
+                    🚤 {DHAKA_DECK_PACKAGE.schedule_note}
+                  </p>
+                  <div className="mt-3 flex items-baseline gap-1.5">
+                    <span className="text-3xl font-black text-nature-950">{formattedDeckPrice}</span>
+                    <span className="text-xs font-semibold text-stone-500">/ প্রতি জন</span>
+                  </div>
+                  <ul className="mt-4 space-y-2.5">
+                    {DHAKA_DECK_PACKAGE.inclusions.map((inc) => (
+                      <li key={inc} className="flex items-start gap-2 text-xs text-stone-700 font-medium leading-snug">
+                        <CheckCircle2 className="w-4 h-4 text-olive-700 shrink-0 mt-0.5" />
+                        <span>{inc}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-3.5 px-3 py-2 rounded-xl bg-sand-200/70 border border-sand-300 text-[11px] text-stone-700 leading-snug">
+                    {DHAKA_DECK_PACKAGE.launch_meal_note}
+                  </div>
                 </div>
               </div>
-              <div className="mt-6 pt-4 border-t border-sand-200 flex flex-col gap-2.5">
+              <div className="p-5 sm:p-6 pt-5 mt-4 border-t border-sand-200 flex flex-col gap-2.5">
                 <button
                   type="button"
                   onClick={() => {
@@ -589,35 +617,50 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
             {/* Package 3: ৳2,500 Char Montaz to Char Montaz (2D/1N — Own Transport to Char Montaz) */}
             <Tilt3DCard
               maxTilt={5}
-              className="card-3d rounded-[28px] p-5 sm:p-6 flex flex-col justify-between"
+              className="card-3d rounded-[28px] overflow-hidden flex flex-col justify-between"
             >
               <div>
-                <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                  <span className="px-3 py-1 rounded-full bg-nature-100 text-nature-900 text-[10px] font-extrabold uppercase tracking-[0.14em] border border-nature-200">
-                    Package 3 &bull; চরমোন্তাজ থেকে
-                  </span>
-                  <span className="text-xs font-bold text-stone-500">২ দিন ১ রাত</span>
+                {/* 2D Illustrated Header */}
+                <div className="relative h-44 w-full overflow-hidden bg-sand-200">
+                  <img
+                    src="/images/packages/pkg-char-montaz.jpg"
+                    alt="শুধু ঘোরাঘুরি — চরমোন্তাজ থেকে সোনারচর ও চর হেয়ার"
+                    className="w-full h-full object-cover"
+                    loading="lazy"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#FCF8F1] via-transparent to-transparent" />
+                  <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                    <span className="px-3 py-1 rounded-full bg-sand-50/95 text-nature-900 text-[10px] font-extrabold uppercase tracking-[0.14em] border border-nature-200 shadow-sm">
+                      Package 3 &bull; শুধু ঘোরাঘুরি
+                    </span>
+                    <span className="px-2.5 py-0.5 rounded-full bg-sand-50/90 text-nature-950 text-[11px] font-bold shadow-sm">
+                      ২ দিন ১ রাত
+                    </span>
+                  </div>
                 </div>
-                <h3 className="font-serif text-lg sm:text-xl font-extrabold text-nature-950 leading-snug">
-                  চরমোন্তাজ – সোনারচর – চর হেয়ার ইকো-ট্যুর
-                </h3>
-                <p className="text-[11px] text-stone-600 mt-1.5 font-semibold leading-snug">
-                  নিজের উদ্যোগে চরমোন্তাজ লঞ্চঘাটে চলে আসলে ১ রাত ২ দিনের সম্পূর্ণ দ্বীপ প্যাকেজ
-                </p>
-                <div className="mt-3 flex items-baseline gap-1.5">
-                  <span className="text-3xl font-black text-nature-950">{formattedPrice}</span>
-                  <span className="text-xs font-semibold text-stone-500">/ প্রতি জন</span>
+
+                <div className="p-5 sm:p-6 pb-0">
+                  <h3 className="font-serif text-lg sm:text-xl font-extrabold text-nature-950 leading-snug">
+                    চরমোন্তাজ – সোনারচর – চর হেয়ার ইকো-ট্যুর
+                  </h3>
+                  <p className="text-[11px] text-stone-600 mt-1.5 font-semibold leading-snug">
+                    নিজের উদ্যোগে চরমোন্তাজ লঞ্চঘাটে চলে আসলে ১ রাত ২ দিনের সম্পূর্ণ দ্বীপ প্যাকেজ
+                  </p>
+                  <div className="mt-3 flex items-baseline gap-1.5">
+                    <span className="text-3xl font-black text-nature-950">{formattedPrice}</span>
+                    <span className="text-xs font-semibold text-stone-500">/ প্রতি জন</span>
+                  </div>
+                  <ul className="mt-4 space-y-2.5">
+                    {WINTER_ECO_TOUR.inclusions.map((inc) => (
+                      <li key={inc} className="flex items-start gap-2 text-xs text-stone-700 font-medium leading-snug">
+                        <CheckCircle2 className="w-4 h-4 text-olive-700 shrink-0 mt-0.5" />
+                        <span>{inc}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <ul className="mt-4 space-y-2.5">
-                  {WINTER_ECO_TOUR.inclusions.map((inc) => (
-                    <li key={inc} className="flex items-start gap-2 text-xs text-stone-700 font-medium leading-snug">
-                      <CheckCircle2 className="w-4 h-4 text-olive-700 shrink-0 mt-0.5" />
-                      <span>{inc}</span>
-                    </li>
-                  ))}
-                </ul>
               </div>
-              <div className="mt-6 pt-4 border-t border-sand-200 flex flex-col gap-2.5">
+              <div className="p-5 sm:p-6 pt-5 mt-4 border-t border-sand-200 flex flex-col gap-2.5">
                 <button
                   type="button"
                   onClick={() => {
@@ -649,11 +692,11 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
             className="rounded-[32px] overflow-hidden bg-gradient-to-br from-[#FFF9F0] via-[#F9EFE0] to-[#F3E2CA] border border-white/90 border-b-[6px] border-b-[#D5B594] shadow-[inset_0_2px_0_rgba(255,255,255,0.95),0_26px_52px_-16px_rgba(74,45,20,0.24)]"
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-              {/* Left Visual Column */}
+              {/* Left 2D Illustrated Column */}
               <div className="lg:col-span-5 relative min-h-[250px] sm:min-h-[300px] overflow-hidden bg-olive-900">
                 <img
-                  src="/images/char-montaz-homestay.jpg"
-                  alt="Eco Wooden Cottage Stay at Char Hare — Island Camping Bangladesh"
+                  src="/images/packages/pkg-wooden-cottage.jpg"
+                  alt="কাঠের কটেজ — Eco Wooden Cottage Stay at Char Hare"
                   className="absolute inset-0 w-full h-full object-cover"
                   loading="lazy"
                 />

@@ -39,7 +39,19 @@ import { Tilt3DCard } from './Tilt3DCard';
 
 export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
   const [mapModalOpen, setMapModalOpen] = useState(false);
+  const [cottageSlide, setCottageSlide] = useState(0);
   const menuCarouselRef = useRef(null);
+
+  const cottageSlides = [
+    {
+      src: '/images/real/cottage-exterior.jpg',
+      label: 'বাইরের দৃশ্য • Exterior View',
+    },
+    {
+      src: '/images/real/cottage-interior.jpg',
+      label: 'ভেতরের রুম • Interior Room',
+    },
+  ];
 
   const scrollMenuCarousel = (direction) => {
     const el = menuCarouselRef.current;
@@ -692,34 +704,77 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
             className="rounded-[32px] overflow-hidden bg-gradient-to-br from-[#FFF9F0] via-[#F9EFE0] to-[#F3E2CA] border border-white/90 border-b-[6px] border-b-[#D5B594] shadow-[inset_0_2px_0_rgba(255,255,255,0.95),0_26px_52px_-16px_rgba(74,45,20,0.24)]"
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-              {/* Left 2D Illustrated Column */}
-              <div className="lg:col-span-5 relative min-h-[250px] sm:min-h-[300px] overflow-hidden bg-olive-900">
+              {/* Left Real Photo Slider Column (Exterior + Interior) */}
+              <div className="lg:col-span-5 relative min-h-[290px] sm:min-h-[340px] overflow-hidden bg-olive-900 select-none">
                 <img
-                  src="/images/packages/pkg-wooden-cottage.jpg"
-                  alt="কাঠের কটেজ — Eco Wooden Cottage Stay at Char Hare"
-                  className="absolute inset-0 w-full h-full object-cover"
-                  loading="lazy"
+                  src={cottageSlides[cottageSlide].src}
+                  alt={`কাঠের কটেজ — ${cottageSlides[cottageSlide].label}`}
+                  className="absolute inset-0 w-full h-full object-cover transition-all duration-500"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#1D2419]/85 via-[#1D2419]/25 to-transparent" />
-                <div className="absolute top-4 left-4 flex flex-wrap items-center gap-2">
+                <div className="absolute inset-0 bg-gradient-to-t from-[#1D2419]/85 via-[#1D2419]/15 to-transparent" />
+
+                {/* Top Badges */}
+                <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2 z-10">
                   <span className="px-3.5 py-1 rounded-full bg-campfire text-white text-[10px] font-black uppercase tracking-[0.16em] shadow-md">
                     {WOODEN_COTTAGE_ADDON.badge}
                   </span>
-                </div>
-                <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
-                  <div>
-                    <span className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-campfire-sunset block">
-                      PRIVATE WOODEN COTTAGE
-                    </span>
-                    <div className="font-serif text-2xl sm:text-3xl font-black text-white leading-none mt-0.5">
-                      +{formattedCottagePrice}
-                      <span className="text-xs font-sans font-semibold text-sand-200 ml-1">/ প্রতি রাত</span>
-                    </div>
-                  </div>
-                  <span className="px-3 py-1.5 rounded-full bg-sand-50/95 text-nature-950 text-[11px] font-extrabold flex items-center gap-1 shadow-md">
-                    <Users className="w-3.5 h-3.5 text-campfire" />
-                    <span>Max {WOODEN_COTTAGE_ADDON.maxGuests} Guests</span>
+                  <span className="px-3 py-1 rounded-full bg-black/55 backdrop-blur-sm text-white text-[10px] font-bold">
+                    {cottageSlides[cottageSlide].label} ({cottageSlide + 1}/{cottageSlides.length})
                   </span>
+                </div>
+
+                {/* Left / Right Slider Arrows */}
+                <button
+                  type="button"
+                  onClick={() =>
+                    setCottageSlide((prev) => (prev - 1 + cottageSlides.length) % cottageSlides.length)
+                  }
+                  aria-label="Previous cottage photo"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full btn-3d-ivory text-nature-950 flex items-center justify-center shadow-lg"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setCottageSlide((prev) => (prev + 1) % cottageSlides.length)}
+                  aria-label="Next cottage photo"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full btn-3d-terracotta text-white flex items-center justify-center shadow-lg"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+
+                {/* Bottom Price, Max Guests & Dot Indicators */}
+                <div className="absolute bottom-4 left-4 right-4 z-10 space-y-2.5">
+                  <div className="flex items-center justify-center gap-1.5">
+                    {cottageSlides.map((slide, idx) => (
+                      <button
+                        key={slide.src}
+                        type="button"
+                        onClick={() => setCottageSlide(idx)}
+                        aria-label={`View ${slide.label}`}
+                        className={`h-2 rounded-full transition-all ${
+                          cottageSlide === idx
+                            ? 'w-7 bg-campfire-sunset shadow-sm'
+                            : 'w-2 bg-white/60 hover:bg-white'
+                        }`}
+                      />
+                    ))}
+                  </div>
+                  <div className="flex items-end justify-between gap-3">
+                    <div>
+                      <span className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-campfire-sunset block">
+                        PRIVATE WOODEN COTTAGE
+                      </span>
+                      <div className="font-serif text-2xl sm:text-3xl font-black text-white leading-none mt-0.5">
+                        +{formattedCottagePrice}
+                        <span className="text-xs font-sans font-semibold text-sand-200 ml-1">/ প্রতি রাত</span>
+                      </div>
+                    </div>
+                    <span className="px-3 py-1.5 rounded-full bg-sand-50/95 text-nature-950 text-[11px] font-extrabold flex items-center gap-1 shadow-md">
+                      <Users className="w-3.5 h-3.5 text-campfire" />
+                      <span>Max {WOODEN_COTTAGE_ADDON.maxGuests} Guests</span>
+                    </span>
+                  </div>
                 </div>
               </div>
 

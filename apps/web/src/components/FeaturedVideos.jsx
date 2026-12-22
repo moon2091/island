@@ -8,9 +8,12 @@ export function FeaturedVideos() {
 
   const categories = ['All', 'Char Hare', 'Shonar Char', 'Manta & Boat'];
 
+  const documentaryVideo = TRAVEL_VIDEOS.find((v) => v.badge === 'Documentary') || TRAVEL_VIDEOS[0];
+  const otherVideos = TRAVEL_VIDEOS.filter((v) => v.id !== documentaryVideo.id);
+
   const filteredVideos = filterCategory === 'All'
-    ? TRAVEL_VIDEOS
-    : TRAVEL_VIDEOS.filter(v => v.category === filterCategory || v.location.includes(filterCategory));
+    ? otherVideos
+    : otherVideos.filter(v => v.category === filterCategory || v.location.includes(filterCategory));
 
   return (
     <section className="bg-sand-200/60 py-16 sm:py-20 border-t border-b border-sand-300">
@@ -49,8 +52,74 @@ export function FeaturedVideos() {
           </div>
         </div>
 
-        {/* Video Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        {/* Featured Documentary Hero Spotlight */}
+        {documentaryVideo && (
+          <div
+            onClick={() => setActiveVideo(documentaryVideo)}
+            className="group card-3d-olive text-white rounded-[30px] overflow-hidden mb-8 sm:mb-10 cursor-pointer transition-transform duration-300 hover:-translate-y-1"
+          >
+            <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+              {/* Left 7 Cols: Cinematic Documentary Thumbnail */}
+              <div className="lg:col-span-7 relative aspect-video lg:aspect-auto lg:min-h-[340px] w-full overflow-hidden bg-stone-900">
+                <img
+                  src={documentaryVideo.thumbnail}
+                  alt={documentaryVideo.title}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 opacity-95"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full btn-3d-terracotta text-white flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform duration-200 ring-4 ring-white/35">
+                    <Play className="w-7 h-7 sm:w-8 sm:h-8 fill-white translate-x-0.5" />
+                  </div>
+                </div>
+
+                <span className="absolute top-4 left-4 px-3.5 py-1 rounded-full bg-campfire text-white text-[11px] font-black uppercase tracking-[0.14em] shadow-md flex items-center gap-1.5">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>Featured {documentaryVideo.badge}</span>
+                </span>
+
+                <span className="absolute bottom-4 right-4 px-2.5 py-1 rounded-lg bg-black/80 text-white text-xs font-mono font-bold flex items-center gap-1 backdrop-blur-sm">
+                  <Clock className="w-3.5 h-3.5 text-campfire-sunset" />
+                  <span>{documentaryVideo.duration}</span>
+                </span>
+              </div>
+
+              {/* Right 5 Cols: Editorial Documentary Info */}
+              <div className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between">
+                <div>
+                  <div className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-[0.16em] text-campfire-sunset mb-2.5">
+                    <MapPin className="w-3.5 h-3.5" />
+                    <span>{documentaryVideo.location}</span>
+                  </div>
+
+                  <h3 className="font-serif text-2xl sm:text-3xl font-extrabold text-white leading-snug mb-2">
+                    {documentaryVideo.title}
+                  </h3>
+                  <p className="text-xs font-semibold text-sand-300 mb-3">
+                    {documentaryVideo.en_title}
+                  </p>
+                  <p className="text-xs sm:text-sm text-sand-100/90 leading-relaxed">
+                    {documentaryVideo.description}
+                  </p>
+                </div>
+
+                <div className="mt-6 pt-5 border-t border-white/15 flex flex-wrap items-center justify-between gap-3">
+                  <span className="px-5 py-2.5 rounded-full btn-3d-terracotta text-white font-extrabold text-xs sm:text-sm inline-flex items-center gap-2">
+                    <Play className="w-4 h-4 fill-white" />
+                    <span>Watch Featured Documentary</span>
+                  </span>
+                  <span className="text-xs font-bold text-sand-300">
+                    {documentaryVideo.duration} &bull; HD
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Other Videos Grid (Balanced 4-Column Row Under Documentary) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
           {filteredVideos.map((video) => (
             <div
               key={video.id}

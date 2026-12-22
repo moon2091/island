@@ -27,6 +27,8 @@ import {
   Camera,
   Home,
   Users,
+  Play,
+  ExternalLink,
 } from 'lucide-react';
 import {
   WINTER_ECO_TOUR,
@@ -39,17 +41,30 @@ import { Tilt3DCard } from './Tilt3DCard';
 
 export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
   const [mapModalOpen, setMapModalOpen] = useState(false);
+  const [cottageVideoOpen, setCottageVideoOpen] = useState(false);
   const [cottageSlide, setCottageSlide] = useState(0);
   const menuCarouselRef = useRef(null);
+
+  const COTTAGE_VIDEO_URL = 'https://www.facebook.com/share/v/19xi1FKqth/';
+  const COTTAGE_VIDEO_EMBED = `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(
+    COTTAGE_VIDEO_URL
+  )}&show_text=false&t=0`;
 
   const cottageSlides = [
     {
       src: '/images/real/cottage-exterior.jpg',
       label: 'বাইরের দৃশ্য • Exterior View',
+      type: 'image',
     },
     {
       src: '/images/real/cottage-interior.jpg',
       label: 'ভেতরের রুম • Interior Room',
+      type: 'image',
+    },
+    {
+      src: '/images/real/cottage-exterior.jpg',
+      label: 'ভিডিও ট্যুর • Video Tour',
+      type: 'video',
     },
   ];
 
@@ -704,17 +719,38 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
             className="rounded-[32px] overflow-hidden bg-gradient-to-br from-[#FFF9F0] via-[#F9EFE0] to-[#F3E2CA] border border-white/90 border-b-[6px] border-b-[#D5B594] shadow-[inset_0_2px_0_rgba(255,255,255,0.95),0_26px_52px_-16px_rgba(74,45,20,0.24)]"
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
-              {/* Left Real Photo Slider Column (Exterior + Interior) */}
+              {/* Left Real Photo + Video Tour Slider Column (Exterior + Interior + Video) */}
               <div className="lg:col-span-5 relative min-h-[290px] sm:min-h-[340px] overflow-hidden bg-olive-900 select-none">
                 <img
                   src={cottageSlides[cottageSlide].src}
                   alt={`কাঠের কটেজ — ${cottageSlides[cottageSlide].label}`}
-                  className="absolute inset-0 w-full h-full object-cover transition-all duration-500"
+                  className={`absolute inset-0 w-full h-full object-cover transition-all duration-500 ${
+                    cottageSlides[cottageSlide].type === 'video' ? 'brightness-75 scale-105' : ''
+                  }`}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#1D2419]/85 via-[#1D2419]/15 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#1D2419]/85 via-[#1D2419]/20 to-transparent" />
+
+                {/* Play Overlay when on Video Tour Slide */}
+                {cottageSlides[cottageSlide].type === 'video' && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      trackEvent('cottage_video_play_click', { source: 'cottage_slider' });
+                      setCottageVideoOpen(true);
+                    }}
+                    className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2.5 group"
+                  >
+                    <div className="w-16 h-16 rounded-full btn-3d-terracotta text-white flex items-center justify-center shadow-2xl ring-4 ring-white/35 group-hover:scale-110 transition-transform">
+                      <Play className="w-7 h-7 fill-white translate-x-0.5" />
+                    </div>
+                    <span className="px-4 py-1.5 rounded-full bg-black/65 backdrop-blur-md text-white text-xs font-extrabold shadow-lg">
+                      ▶ কাঠের কটেজের বাস্তব ভিডিও দেখুন
+                    </span>
+                  </button>
+                )}
 
                 {/* Top Badges */}
-                <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2 z-10">
+                <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2 z-20 pointer-events-none">
                   <span className="px-3.5 py-1 rounded-full bg-campfire text-white text-[10px] font-black uppercase tracking-[0.16em] shadow-md">
                     {WOODEN_COTTAGE_ADDON.badge}
                   </span>
@@ -730,7 +766,7 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
                     setCottageSlide((prev) => (prev - 1 + cottageSlides.length) % cottageSlides.length)
                   }
                   aria-label="Previous cottage photo"
-                  className="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full btn-3d-ivory text-nature-950 flex items-center justify-center shadow-lg"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full btn-3d-ivory text-nature-950 flex items-center justify-center shadow-lg"
                 >
                   <ChevronLeft className="w-4 h-4" />
                 </button>
@@ -738,17 +774,17 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
                   type="button"
                   onClick={() => setCottageSlide((prev) => (prev + 1) % cottageSlides.length)}
                   aria-label="Next cottage photo"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full btn-3d-terracotta text-white flex items-center justify-center shadow-lg"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full btn-3d-terracotta text-white flex items-center justify-center shadow-lg"
                 >
                   <ChevronRight className="w-4 h-4" />
                 </button>
 
                 {/* Bottom Price, Max Guests & Dot Indicators */}
-                <div className="absolute bottom-4 left-4 right-4 z-10 space-y-2.5">
+                <div className="absolute bottom-4 left-4 right-4 z-20 space-y-2.5">
                   <div className="flex items-center justify-center gap-1.5">
                     {cottageSlides.map((slide, idx) => (
                       <button
-                        key={slide.src}
+                        key={slide.label}
                         type="button"
                         onClick={() => setCottageSlide(idx)}
                         aria-label={`View ${slide.label}`}
@@ -805,26 +841,37 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
                   </div>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-sand-300/80 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <div className="mt-6 pt-4 border-t border-sand-300/80 flex flex-wrap items-center gap-2.5">
                   <button
                     type="button"
                     onClick={() => {
                       trackEvent('book_cottage_addon_click', { value: 1000, currency: 'BDT' });
                       onBookTour('dhaka_cabin', true);
                     }}
-                    className="px-6 py-3 btn-3d-terracotta text-white rounded-full font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2"
+                    className="px-5 py-3 btn-3d-terracotta text-white rounded-full font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2"
                   >
                     <Home className="w-4 h-4" />
                     <span>Add Wooden Cottage (+{formattedCottagePrice}/night)</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      trackEvent('cottage_video_play_click', { source: 'cottage_cta_button' });
+                      setCottageVideoOpen(true);
+                    }}
+                    className="px-4 py-3 btn-3d-ivory text-nature-950 rounded-full font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5"
+                  >
+                    <Play className="w-4 h-4 fill-campfire text-campfire" />
+                    <span>Watch Video Tour</span>
                   </button>
                   <a
                     href={whatsappCottageUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="px-5 py-3 btn-3d-ivory text-emerald-950 rounded-full font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5"
+                    className="px-4 py-3 btn-3d-whatsapp text-emerald-950 rounded-full font-black text-xs sm:text-sm flex items-center justify-center gap-1.5"
                   >
-                    <MessageCircle className="w-4 h-4 fill-[#25D366] text-[#25D366]" />
-                    <span>Ask on WhatsApp</span>
+                    <MessageCircle className="w-4 h-4 fill-emerald-950" />
+                    <span>WhatsApp</span>
                   </a>
                 </div>
               </div>
@@ -1064,6 +1111,72 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
           </div>
         </div>
       </div>
+
+      {/* Wooden Cottage Video Tour Lightbox Modal */}
+      {cottageVideoOpen && (
+        <div
+          onClick={() => setCottageVideoOpen(false)}
+          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="bg-sand-50 rounded-[28px] max-w-3xl w-full max-h-[92vh] overflow-y-auto p-4 sm:p-6 shadow-2xl border border-sand-300 relative animate-in fade-in zoom-in-95 duration-200"
+          >
+            <div className="flex items-center justify-between gap-3 pb-3 mb-3 border-b border-sand-200">
+              <div>
+                <span className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-campfire block">
+                  REAL COTTAGE VIDEO TOUR
+                </span>
+                <h3 className="font-serif text-lg sm:text-xl font-extrabold text-nature-950">
+                  🏡 কাঠের কটেজ (Wooden Cottage) — Video Tour
+                </h3>
+              </div>
+              <div className="flex items-center gap-2">
+                <a
+                  href={COTTAGE_VIDEO_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#1877F2] hover:bg-[#1565c0] text-white text-xs font-bold transition-colors"
+                >
+                  <span>Open on Facebook</span>
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setCottageVideoOpen(false)}
+                  className="p-2 rounded-full bg-sand-200 hover:bg-sand-300 text-nature-950 transition-colors"
+                  aria-label="Close video"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+            </div>
+
+            <div className="rounded-2xl overflow-hidden bg-black border border-sand-300 aspect-video w-full">
+              <iframe
+                title="Char Hare Wooden Cottage Video Tour"
+                src={COTTAGE_VIDEO_EMBED}
+                className="w-full h-full border-0"
+                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                allowFullScreen
+              />
+            </div>
+
+            <div className="mt-3 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-600">
+              <span>ভিডিও লোড না হলে সরাসরি Facebook-এ দেখুন:</span>
+              <a
+                href={COTTAGE_VIDEO_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#1877F2] hover:bg-[#1565c0] text-white font-bold text-xs transition-colors"
+              >
+                <span>Watch on Facebook</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Full-Resolution Char Hare Map Lightbox Modal */}
       {mapModalOpen && (

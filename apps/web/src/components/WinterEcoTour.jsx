@@ -43,7 +43,16 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
   const [mapModalOpen, setMapModalOpen] = useState(false);
   const [cottageVideoOpen, setCottageVideoOpen] = useState(false);
   const [cottageSlide, setCottageSlide] = useState(0);
+  const [porjotonAutoplay, setPorjotonAutoplay] = useState(false);
   const menuCarouselRef = useRef(null);
+
+  // Auto-play Porjoton Booth YouTube video after user has been on the site for 5 seconds
+  React.useEffect(() => {
+    const timer = setTimeout(() => {
+      setPorjotonAutoplay(true);
+    }, 5000);
+    return () => clearTimeout(timer);
+  }, []);
 
   const COTTAGE_VIDEO_URL = 'https://www.facebook.com/reel/1495811315986619/';
   const COTTAGE_VIDEO_EMBED = `https://www.facebook.com/plugins/video.php?height=560&href=${encodeURIComponent(
@@ -190,13 +199,13 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
               <div>
                 <div className="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.22em] text-campfire">
                   <Sparkles className="w-3.5 h-3.5" />
-                  <span>HELLO, EXPLORER 👋 • READY FOR YOUR NEXT ISLAND ADVENTURE?</span>
+                  <span>HELLO, EXPLORER 👋 • CHAR HARE • SHONAR CHAR • CHAR MONTAZ</span>
                 </div>
                 <h1 className="font-serif text-2xl sm:text-4xl lg:text-[42px] font-extrabold text-nature-950 leading-tight mt-1">
-                  {WINTER_ECO_TOUR.title} 🏕️✨
+                  ঢাকা ও চরমোন্তাজ থেকে সোনারচর ও চর হেয়ার আইল্যান্ড ক্যাম্পিং! 🏕️✨
                 </h1>
-                <p className="text-xs sm:text-sm text-stone-600 font-medium mt-1">
-                  {WINTER_ECO_TOUR.en_title} &bull; {WINTER_ECO_TOUR.duration}
+                <p className="text-xs sm:text-sm text-stone-600 font-semibold mt-1.5 leading-relaxed">
+                  ঢাকা লঞ্চ কেবিন ({formattedCabinPrice}) &bull; লঞ্চ ডেক ({formattedDeckPrice}) &bull; চরমোন্তাজ থেকে ({formattedPrice}) &bull; কাঠের কটেজ (+{formattedCottagePrice}/রাত)
                 </p>
               </div>
 
@@ -207,22 +216,22 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
               >
                 <div className="p-4 sm:p-5 flex-1">
                   <div className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-campfire">
-                    ISLAND PASS
+                    ISLAND PASS • ALL OFFICIAL PACKAGES
                   </div>
                   <div className="font-serif font-extrabold text-xl sm:text-2xl text-nature-950 leading-tight mt-0.5">
                     Char Hare &amp; Shonar Char
                   </div>
                   <div className="text-xs text-stone-500 font-semibold">
-                    Rangabali, Patuakhali • Bangladesh
+                    Dhaka ⇄ Char Montaz ⇄ Char Hare • Patuakhali
                   </div>
-                  <div className="mt-3 pt-2.5 border-t border-sand-300/70 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] font-bold text-stone-700">
+                  <div className="mt-3 pt-2.5 border-t border-sand-300/70 flex flex-wrap items-center gap-x-3.5 gap-y-1 text-[11px] font-bold text-stone-700">
                     <span className="inline-flex items-center gap-1">
                       <Calendar className="w-3.5 h-3.5 text-campfire" />
-                      2D/1N • 3N/2D
+                      3N/2D • 2D/1N
                     </span>
                     <span className="inline-flex items-center gap-1">
                       <Tent className="w-3.5 h-3.5 text-olive-700" />
-                      Beach Camp
+                      Tent / Cottage
                     </span>
                     <span className="inline-flex items-center gap-1">
                       <UserCheck className="w-3.5 h-3.5 text-olive-700" />
@@ -232,14 +241,16 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
                 </div>
                 {/* Golden Terracotta Ticket Stub with Barcode */}
                 <div className="w-28 sm:w-32 bg-gradient-to-b from-[#E5A94C] via-[#C97837] to-[#8C451C] text-white p-3.5 flex flex-col items-center justify-between text-center border-l-2 border-dashed border-[#FAF5EC] shrink-0">
-                  <span className="text-[9px] font-black uppercase tracking-[0.18em] text-white/90">
-                    ALL-INCLUSIVE
+                  <span className="text-[9px] font-black uppercase tracking-[0.16em] text-white/90">
+                    STARTS FROM
                   </span>
                   <div>
                     <div className="text-xl sm:text-2xl font-black leading-none drop-shadow-sm">
                       {formattedPrice}
                     </div>
-                    <div className="text-[10px] font-semibold text-white/90 mt-0.5">/ person</div>
+                    <div className="text-[9px] font-bold text-white/90 mt-1">
+                      Dhaka: {formattedDeckPrice}–{formattedCabinPrice}
+                    </div>
                   </div>
                   <div className="w-full h-4 flex items-center justify-center gap-[2px] opacity-85" aria-hidden="true">
                     <span className="w-[2px] h-full bg-[#2A170B]" />
@@ -872,6 +883,86 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
                   >
                     <MessageCircle className="w-4 h-4 fill-emerald-950" />
                     <span>WhatsApp</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </Tilt3DCard>
+        </div>
+
+        {/* 2.3 Porjoton Booth — Tourism Information Center Showcase (Auto-plays YouTube after 5s) */}
+        <div className="mb-12" id="porjoton-booth">
+          <Tilt3DCard
+            maxTilt={2.5}
+            className="card-3d-olive text-white rounded-[32px] overflow-hidden"
+          >
+            <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
+              {/* Left 7 Cols: Embedded YouTube Video (Auto-plays muted after 5 seconds on site) */}
+              <div className="lg:col-span-7 relative bg-black aspect-video w-full">
+                <iframe
+                  title="Tourism Information Center (Porjoton Booth) — Char Montaz, Shonar Char & Char Hare"
+                  src={
+                    porjotonAutoplay
+                      ? 'https://www.youtube.com/embed/80w2c3bsrF8?autoplay=1&mute=1&playsinline=1&rel=0&enablejsapi=1'
+                      : 'https://www.youtube.com/embed/80w2c3bsrF8?rel=0&playsinline=1'
+                  }
+                  className="w-full h-full border-0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                />
+                {porjotonAutoplay && (
+                  <span className="pointer-events-none absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-sm text-campfire-sunset text-[10px] font-extrabold uppercase tracking-wider">
+                    ▶ Playing • Tap speaker icon for sound
+                  </span>
+                )}
+              </div>
+
+              {/* Right 5 Cols: Porjoton Booth Info & Direct Support */}
+              <div className="lg:col-span-5 p-6 sm:p-8 space-y-4">
+                <div>
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-campfire text-white text-[10px] font-black uppercase tracking-[0.16em] shadow-sm">
+                    <MapPin className="w-3 h-3" />
+                    <span>PORJOTON BOOTH • পর্যটন তথ্য কেন্দ্র</span>
+                  </span>
+                  <h3 className="font-serif text-2xl sm:text-3xl font-extrabold text-white mt-3 leading-snug">
+                    চরমোন্তাজ পর্যটন বুথ ও ট্যুরিজম ইনফরমেশন সেন্টার
+                  </h3>
+                  <p className="text-xs sm:text-sm text-sand-200 mt-2 leading-relaxed">
+                    চরমোন্তাজ লঞ্চঘাটে নামার পর থেকেই আমাদের নিজস্ব <strong>পর্যটন বুথ (Tourism Information Center)</strong> থেকে পাবেন নিরাপদ রিজার্ভ ট্রলার, লোকাল গাইড আইয়ুব খানের সার্বক্ষণিক সহায়তা এবং সোনারচর ও চর হেয়ারের সঠিক ভ্রমণ তথ্য।
+                  </p>
+                </div>
+
+                <ul className="space-y-2 text-xs text-sand-100 font-medium">
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-[#5CE68B] shrink-0 mt-0.5" />
+                    <span>চরমোন্তাজ লঞ্চঘাটে সরাসরি রিসিভ ও লাগেজ সহায়তা</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-[#5CE68B] shrink-0 mt-0.5" />
+                    <span>জোয়ার-ভাটা ও আবহাওয়ার নির্ভরযোগ্য লাইভ তথ্য</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-[#5CE68B] shrink-0 mt-0.5" />
+                    <span>লোকাল গাইড আইয়ুব খান (01719368178)-এর সরাসরি তত্ত্বাবধান</span>
+                  </li>
+                </ul>
+
+                <div className="pt-3 border-t border-white/15 flex flex-wrap items-center gap-2.5">
+                  <a
+                    href="tel:+8801719368178"
+                    className="px-4 py-2.5 btn-3d-ivory text-nature-950 rounded-full font-extrabold text-xs flex items-center gap-1.5"
+                  >
+                    <PhoneCall className="w-3.5 h-3.5 text-campfire" />
+                    <span>Call Aiub Khan: 01719368178</span>
+                  </a>
+                  <a
+                    href="https://youtu.be/80w2c3bsrF8"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="px-4 py-2.5 rounded-full bg-white/15 hover:bg-white/25 text-white font-bold text-xs flex items-center gap-1.5 border border-white/20 transition-colors"
+                  >
+                    <span>Watch on YouTube</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
                   </a>
                 </div>
               </div>

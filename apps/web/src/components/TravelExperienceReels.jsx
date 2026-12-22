@@ -6,13 +6,15 @@ import {
   ExternalLink,
   Film,
   ArrowRight,
+  Youtube,
+  Facebook,
 } from 'lucide-react';
 import { trackEvent } from '../utils/analytics';
 
-const EXPERIENCE_REELS = [
+const FACEBOOK_REELS = [
   {
-    id: 'reel-3rd-left',
-    position: '3rd Left',
+    id: 'fb-3rd-left',
+    platform: 'facebook',
     title: 'দ্বীপের পথে ট্রলার ভ্রমণ',
     subtitle: 'Char Montaz ➔ Char Hare',
     tag: '৳2,500+',
@@ -20,8 +22,8 @@ const EXPERIENCE_REELS = [
     poster: '/images/real/char-hare-1.jpg',
   },
   {
-    id: 'reel-2nd-left',
-    position: '2nd Left',
+    id: 'fb-2nd-left',
+    platform: 'facebook',
     title: 'সবুজ ম্যানগ্রোভ ও ঝুলন্ত ব্রিজ',
     subtitle: 'Forest Trail & Canal',
     tag: 'Char Hare',
@@ -29,8 +31,8 @@ const EXPERIENCE_REELS = [
     poster: '/images/real/char-hare-5.jpg',
   },
   {
-    id: 'reel-1st-left',
-    position: 'Left',
+    id: 'fb-1st-left',
+    platform: 'facebook',
     title: 'সৈকতে তাঁবু ও সূর্যাস্ত',
     subtitle: 'Beach Camping Vibes',
     tag: '৳4,000',
@@ -38,8 +40,8 @@ const EXPERIENCE_REELS = [
     poster: '/images/real/char-hare-7.jpg',
   },
   {
-    id: 'reel-center',
-    position: 'Center',
+    id: 'fb-center',
+    platform: 'facebook',
     title: 'অতিথিদের বাস্তব ভ্রমণ অভিজ্ঞতা',
     subtitle: 'Featured Traveler Story',
     tag: '৳4,900',
@@ -47,8 +49,8 @@ const EXPERIENCE_REELS = [
     poster: '/images/real/char-hare-beach-clean.jpg',
   },
   {
-    id: 'reel-1st-right',
-    position: 'Right',
+    id: 'fb-1st-right',
+    platform: 'facebook',
     title: 'কাঠের কটেজ ও ক্যাম্প লাইফ',
     subtitle: 'Cottage & Tent Stay',
     tag: '+৳1,000',
@@ -56,8 +58,8 @@ const EXPERIENCE_REELS = [
     poster: '/images/real/cottage-exterior.jpg',
   },
   {
-    id: 'reel-2nd-right',
-    position: '2nd Right',
+    id: 'fb-2nd-right',
+    platform: 'facebook',
     title: 'ম্যানগ্রোভ খালে নৌকা ভ্রমণ',
     subtitle: 'Mini Sundarbans Cruise',
     tag: 'Shonar Char',
@@ -65,8 +67,8 @@ const EXPERIENCE_REELS = [
     poster: '/images/real/char-hare-3.jpg',
   },
   {
-    id: 'reel-3rd-right',
-    position: '3rd Right',
+    id: 'fb-3rd-right',
+    platform: 'facebook',
     title: 'ঝাউবনের ছায়ায় ক্যাম্পসাইট',
     subtitle: 'Real Island Moments',
     tag: 'Char Hare',
@@ -75,18 +77,132 @@ const EXPERIENCE_REELS = [
   },
 ];
 
-function getFbEmbedUrl(canonicalUrl) {
+const YOUTUBE_SHORTS = [
+  {
+    id: 'yt-campfire-bbq',
+    platform: 'youtube',
+    ytId: 'voi7w7Ce-WA',
+    title: 'চর হেয়ারে ক্যাম্পফায়ার ও বারবিকিউ রাত',
+    subtitle: 'Campfire BBQ Island Nights',
+    tag: 'YouTube Short',
+    url: 'https://youtube.com/shorts/voi7w7Ce-WA',
+    poster: 'https://i.ytimg.com/vi/voi7w7Ce-WA/hqdefault.jpg',
+  },
+  {
+    id: 'yt-golden-hour',
+    platform: 'youtube',
+    ytId: 'zWD8QSYCD0g',
+    title: 'চর হেয়ারের গোল্ডেন আওয়ার ও সৈকত',
+    subtitle: 'Golden Hour on Char Hare',
+    tag: 'YouTube Short',
+    url: 'https://youtube.com/shorts/zWD8QSYCD0g',
+    poster: 'https://i.ytimg.com/vi/zWD8QSYCD0g/hqdefault.jpg',
+  },
+  {
+    id: 'yt-green-tunnel',
+    platform: 'youtube',
+    ytId: 'Ro3ptdk3Xi0',
+    title: 'সবুজ ম্যানগ্রোভের ভেতর দিয়ে চর হেয়ার',
+    subtitle: 'Through the Green Tunnel',
+    tag: 'YouTube Short',
+    url: 'https://youtube.com/shorts/Ro3ptdk3Xi0',
+    poster: 'https://i.ytimg.com/vi/Ro3ptdk3Xi0/hqdefault.jpg',
+  },
+  {
+    id: 'yt-leave-city',
+    platform: 'youtube',
+    ytId: 'zfNsWdvJboA',
+    title: 'শহরের কোলাহল ছেড়ে চর হেয়ারে ক্যাম্পিং',
+    subtitle: 'Leave the City Behind',
+    tag: 'YouTube Short',
+    url: 'https://youtube.com/shorts/zfNsWdvJboA',
+    poster: 'https://i.ytimg.com/vi/zfNsWdvJboA/hqdefault.jpg',
+  },
+  {
+    id: 'yt-night-camp',
+    platform: 'youtube',
+    ytId: '3yc9r-cY-FY',
+    title: 'চর হেয়ারে ক্যাম্পের রাত ও গরম ডিনার',
+    subtitle: 'Night at Char Hare Camp',
+    tag: 'YouTube Short',
+    url: 'https://youtube.com/shorts/3yc9r-cY-FY',
+    poster: 'https://i.ytimg.com/vi/3yc9r-cY-FY/hqdefault.jpg',
+  },
+  {
+    id: 'yt-evening-beach',
+    platform: 'youtube',
+    ytId: 'N1Wzff4tHqA',
+    title: 'চর হেয়ারে সন্ধ্যার শান্ত সমুদ্র সৈকত',
+    subtitle: 'Evening Beach Atmosphere',
+    tag: 'YouTube Short',
+    url: 'https://youtube.com/shorts/N1Wzff4tHqA',
+    poster: 'https://i.ytimg.com/vi/N1Wzff4tHqA/hqdefault.jpg',
+  },
+  {
+    id: 'yt-aiub-khan',
+    platform: 'youtube',
+    ytId: 'J35yz5gFEkQ',
+    title: 'লোকাল গাইড আইয়ুব খানের পরিচয়',
+    subtitle: 'Meet Local Guide Aiub Khan',
+    tag: 'YouTube Short',
+    url: 'https://youtube.com/shorts/J35yz5gFEkQ',
+    poster: 'https://i.ytimg.com/vi/J35yz5gFEkQ/hqdefault.jpg',
+  },
+  {
+    id: 'yt-cottage-service',
+    platform: 'youtube',
+    ytId: '89AxyEpILyk',
+    title: 'চর হেয়ারে কাঠের কটেজ ও সার্ভিস',
+    subtitle: 'Wooden Cottage Service',
+    tag: '+৳1,000',
+    url: 'https://youtube.com/shorts/89AxyEpILyk',
+    poster: 'https://i.ytimg.com/vi/89AxyEpILyk/hqdefault.jpg',
+  },
+  {
+    id: 'yt-atmosphere',
+    platform: 'youtube',
+    ytId: 'vd7CUDhN6qQ',
+    title: 'চর হেয়ারের অপরূপ প্রকৃতি ও সৈকত',
+    subtitle: 'Char Hare Island Atmosphere',
+    tag: 'YouTube Short',
+    url: 'https://youtube.com/shorts/vd7CUDhN6qQ',
+    poster: 'https://i.ytimg.com/vi/vd7CUDhN6qQ/hqdefault.jpg',
+  },
+];
+
+// Combined default order keeps the user's requested Center Facebook reel at index 3
+const ALL_REELS = [...FACEBOOK_REELS, ...YOUTUBE_SHORTS];
+
+function getEmbedUrl(reel) {
+  if (reel.platform === 'youtube' && reel.ytId) {
+    return `https://www.youtube.com/embed/${reel.ytId}?autoplay=1&playsinline=1&rel=0`;
+  }
   return `https://www.facebook.com/plugins/video.php?height=510&href=${encodeURIComponent(
-    canonicalUrl
+    reel.url
   )}&show_text=false&width=290&t=0&autoplay=true`;
 }
 
 export function TravelExperienceReels({ onBookTour }) {
-  // Default to index 3 (Center featured video: 1A8Jnf4dax)
+  const [filter, setFilter] = useState('all'); // 'all' | 'facebook' | 'youtube'
   const [activeIndex, setActiveIndex] = useState(3);
   const [playingId, setPlayingId] = useState(null);
 
-  const total = EXPERIENCE_REELS.length;
+  const items =
+    filter === 'facebook'
+      ? FACEBOOK_REELS
+      : filter === 'youtube'
+      ? YOUTUBE_SHORTS
+      : ALL_REELS;
+
+  const total = items.length;
+  const safeActive = activeIndex % total;
+
+  const handleChangeFilter = (nextFilter) => {
+    setFilter(nextFilter);
+    setPlayingId(null);
+    // Keep featured center index on 'all' and 'facebook', or 0 on 'youtube'
+    setActiveIndex(nextFilter === 'youtube' ? 0 : 3);
+  };
 
   const goPrev = () => {
     setPlayingId(null);
@@ -98,7 +214,6 @@ export function TravelExperienceReels({ onBookTour }) {
     setActiveIndex((prev) => (prev + 1) % total);
   };
 
-  // Show 5 visible slots centered around activeIndex: [-2, -1, 0, +1, +2]
   const visibleOffsets = [-2, -1, 0, 1, 2];
 
   return (
@@ -107,18 +222,57 @@ export function TravelExperienceReels({ onBookTour }) {
       className="py-14 sm:py-20 bg-gradient-to-b from-sand-50 via-sand-100 to-sand-100 border-b border-sand-300 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Centered Header (Matching Reference Style) */}
-        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+        {/* Centered Header + Platform Filter Pills */}
+        <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sand-50 text-campfire border border-sand-300 text-[11px] font-extrabold uppercase tracking-[0.18em] mb-3 shadow-sm">
             <Film className="w-3.5 h-3.5" />
-            <span>SHARED BY OUR TRAVELERS • ফেসবুক রিলস</span>
+            <span>SHARED BY OUR TRAVELERS • FACEBOOK REELS &amp; YOUTUBE SHORTS</span>
           </div>
           <h2 className="font-serif text-3xl sm:text-5xl font-extrabold text-nature-950 tracking-tight">
             ভ্রমন অভিজ্ঞতা
           </h2>
           <p className="mt-2.5 text-xs sm:text-sm text-stone-600 leading-relaxed">
-            আমাদের সাথে চর হেয়ার ও সোনারচর ঘুরে আসা ভ্রমণকারীদের বাস্তব অভিজ্ঞতা ও শর্ট ভিডিও রিলস। যেকোনো ভিডিওতে ট্যাপ করে দেখুন!
+            আমাদের সাথে চর হেয়ার ও সোনারচর ঘুরে আসা ভ্রমণকারীদের বাস্তব অভিজ্ঞতা — Facebook Reels ও YouTube Shorts একসাথে দেখুন!
           </p>
+
+          {/* Filter Tabs */}
+          <div className="mt-5 inline-flex flex-wrap items-center justify-center gap-2">
+            <button
+              type="button"
+              onClick={() => handleChangeFilter('all')}
+              className={`px-4 py-2 rounded-full text-xs font-extrabold transition-all ${
+                filter === 'all'
+                  ? 'btn-3d-terracotta text-white'
+                  : 'btn-3d-ivory text-nature-950'
+              }`}
+            >
+              All Reels ({ALL_REELS.length})
+            </button>
+            <button
+              type="button"
+              onClick={() => handleChangeFilter('youtube')}
+              className={`px-4 py-2 rounded-full text-xs font-extrabold transition-all inline-flex items-center gap-1.5 ${
+                filter === 'youtube'
+                  ? 'bg-[#FF0000] text-white shadow-md'
+                  : 'btn-3d-ivory text-nature-950'
+              }`}
+            >
+              <Youtube className="w-3.5 h-3.5" />
+              <span>YouTube Shorts ({YOUTUBE_SHORTS.length})</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => handleChangeFilter('facebook')}
+              className={`px-4 py-2 rounded-full text-xs font-extrabold transition-all inline-flex items-center gap-1.5 ${
+                filter === 'facebook'
+                  ? 'bg-[#1877F2] text-white shadow-md'
+                  : 'btn-3d-ivory text-nature-950'
+              }`}
+            >
+              <Facebook className="w-3.5 h-3.5" />
+              <span>Facebook Reels ({FACEBOOK_REELS.length})</span>
+            </button>
+          </div>
         </div>
 
         {/* Center-Focused 9:16 Reels Stage */}
@@ -146,11 +300,12 @@ export function TravelExperienceReels({ onBookTour }) {
           {/* 5-Slot Responsive Reels Row */}
           <div className="flex items-center justify-center gap-3 sm:gap-5 w-full px-8 sm:px-14">
             {visibleOffsets.map((offset) => {
-              const idx = (activeIndex + offset + total) % total;
-              const reel = EXPERIENCE_REELS[idx];
+              const idx = (safeActive + offset + total) % total;
+              const reel = items[idx];
               const isCenter = offset === 0;
               const isOuter = Math.abs(offset) === 2;
               const isPlaying = isCenter && playingId === reel.id;
+              const isYt = reel.platform === 'youtube';
 
               return (
                 <div
@@ -170,13 +325,13 @@ export function TravelExperienceReels({ onBookTour }) {
                   }`}
                 >
                   {isPlaying ? (
-                    /* Active Embedded Facebook Reel Player */
+                    /* Active Embedded Reel / Short Player */
                     <div className="w-full h-full bg-black relative">
                       <iframe
                         title={reel.title}
-                        src={getFbEmbedUrl(reel.url)}
+                        src={getEmbedUrl(reel)}
                         className="w-full h-full border-0"
-                        allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                         allowFullScreen
                       />
                       <a
@@ -184,9 +339,11 @@ export function TravelExperienceReels({ onBookTour }) {
                         target="_blank"
                         rel="noreferrer"
                         onClick={(e) => e.stopPropagation()}
-                        className="absolute top-3 right-3 z-20 px-2.5 py-1 rounded-full bg-black/70 hover:bg-[#1877F2] text-white text-[10px] font-bold flex items-center gap-1 backdrop-blur-sm transition-colors"
+                        className={`absolute top-3 right-3 z-20 px-2.5 py-1 rounded-full bg-black/70 text-white text-[10px] font-bold flex items-center gap-1 backdrop-blur-sm transition-colors ${
+                          isYt ? 'hover:bg-[#FF0000]' : 'hover:bg-[#1877F2]'
+                        }`}
                       >
-                        <span>Facebook</span>
+                        <span>{isYt ? 'YouTube' : 'Facebook'}</span>
                         <ExternalLink className="w-3 h-3" />
                       </a>
                     </div>
@@ -201,24 +358,31 @@ export function TravelExperienceReels({ onBookTour }) {
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-black/20" />
 
-                      {/* Top Facebook Badge on Center Card */}
-                      {isCenter && (
-                        <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
-                          <span className="px-3 py-1 rounded-full bg-black/55 backdrop-blur-md text-white text-[10px] font-extrabold uppercase tracking-wider">
-                            Facebook Reel
-                          </span>
+                      {/* Top Platform Badge */}
+                      <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
+                        <span
+                          className={`px-2.5 py-1 rounded-full backdrop-blur-md text-white text-[10px] font-extrabold uppercase tracking-wider inline-flex items-center gap-1 ${
+                            isYt ? 'bg-[#FF0000]/85' : 'bg-[#1877F2]/85'
+                          }`}
+                        >
+                          {isYt ? <Youtube className="w-3 h-3" /> : <Facebook className="w-3 h-3" />}
+                          <span>{isYt ? 'YT Short' : 'FB Reel'}</span>
+                        </span>
+                        {isCenter && (
                           <a
                             href={reel.url}
                             target="_blank"
                             rel="noreferrer"
                             onClick={(e) => e.stopPropagation()}
-                            className="w-8 h-8 rounded-full bg-black/55 hover:bg-[#1877F2] backdrop-blur-md text-white flex items-center justify-center transition-colors"
-                            title="Open on Facebook"
+                            className={`w-8 h-8 rounded-full bg-black/55 backdrop-blur-md text-white flex items-center justify-center transition-colors ${
+                              isYt ? 'hover:bg-[#FF0000]' : 'hover:bg-[#1877F2]'
+                            }`}
+                            title={isYt ? 'Watch on YouTube' : 'Watch on Facebook'}
                           >
                             <ExternalLink className="w-3.5 h-3.5" />
                           </a>
-                        </div>
-                      )}
+                        )}
+                      </div>
 
                       {/* Center Play Button */}
                       <button
@@ -228,6 +392,7 @@ export function TravelExperienceReels({ onBookTour }) {
                           if (isCenter) {
                             trackEvent('experience_reel_play', {
                               reel_id: reel.id,
+                              platform: reel.platform,
                               reel_url: reel.url,
                             });
                             setPlayingId(reel.id);
@@ -250,7 +415,7 @@ export function TravelExperienceReels({ onBookTour }) {
                         </div>
                       </button>
 
-                      {/* Bottom Floating White Pill Card (Matching Reference Screenshot) */}
+                      {/* Bottom Floating White Pill Card */}
                       <div className="absolute bottom-3 left-3 right-3 z-20">
                         <div className="bg-sand-50/95 backdrop-blur-md rounded-2xl p-2 flex items-center justify-between gap-2 shadow-lg border border-white/80">
                           <div className="flex items-center gap-2 min-w-0">
@@ -289,10 +454,10 @@ export function TravelExperienceReels({ onBookTour }) {
           </div>
         </div>
 
-        {/* Dot Indicators & Direct Watch Link for Active Reel */}
+        {/* Dot Indicators & Direct Watch Link */}
         <div className="mt-6 flex flex-col items-center gap-3">
-          <div className="flex items-center gap-2">
-            {EXPERIENCE_REELS.map((reel, idx) => (
+          <div className="flex flex-wrap items-center justify-center gap-1.5 max-w-md">
+            {items.map((reel, idx) => (
               <button
                 key={reel.id}
                 type="button"
@@ -302,8 +467,8 @@ export function TravelExperienceReels({ onBookTour }) {
                 }}
                 aria-label={`Select reel ${idx + 1}: ${reel.title}`}
                 className={`h-2.5 rounded-full transition-all ${
-                  activeIndex === idx
-                    ? 'w-8 bg-campfire shadow-sm'
+                  safeActive === idx
+                    ? 'w-7 bg-campfire shadow-sm'
                     : 'w-2.5 bg-sand-400 hover:bg-olive-700'
                 }`}
               />
@@ -311,12 +476,14 @@ export function TravelExperienceReels({ onBookTour }) {
           </div>
 
           <a
-            href={EXPERIENCE_REELS[activeIndex].url}
+            href={items[safeActive].url}
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-1.5 text-xs font-extrabold text-olive-800 hover:text-campfire transition-colors"
           >
-            <span>Open current reel on Facebook ({activeIndex + 1}/{total})</span>
+            <span>
+              Watch on {items[safeActive].platform === 'youtube' ? 'YouTube' : 'Facebook'} ({safeActive + 1}/{total})
+            </span>
             <ExternalLink className="w-3.5 h-3.5" />
           </a>
         </div>

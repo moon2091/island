@@ -173,11 +173,11 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
   )}`;
 
   const whatsappCabinUrl = `https://wa.me/8801713880032?text=${encodeURIComponent(
-    `আসসালামু আলাইকুম Island Camping BD! আমি ঢাকা – চরমোন্তাজ – চর হেয়ার – ঢাকা (৩ রাত ২ দিন, আপ-ডাউন লঞ্চ কেবিন + দ্বীপের সব খাবার ও তাঁবু — ৪,৯০০ টাকা) প্যাকেজটি বুক করতে চাই।`
+    `আসসালামু আলাইকুম Island Camping BD! আমি ঢাকা – চরমোন্তাজ – চর হেয়ার – ঢাকা (২ দিন ১ রাত, আপ-ডাউন লঞ্চ কেবিন + দ্বীপের সব খাবার ও তাঁবু — ৪,৯০০ টাকা) প্যাকেজটি বুক করতে চাই।`
   )}`;
 
   const whatsappDeckUrl = `https://wa.me/8801713880032?text=${encodeURIComponent(
-    `আসসালামু আলাইকুম Island Camping BD! আমি ঢাকা – চরমোন্তাজ – চর হেয়ার – ঢাকা (৩ রাত ২ দিন, লঞ্চ ডেক + দ্বীপের সব খাবার ও তাঁবু — ৪,০০০ টাকা) প্যাকেজটি বুক করতে চাই।`
+    `আসসালামু আলাইকুম Island Camping BD! আমি ঢাকা – চরমোন্তাজ – চর হেয়ার – ঢাকা (২ দিন ১ রাত, লঞ্চ ডেক + দ্বীপের সব খাবার ও তাঁবু — ৪,০০০ টাকা) প্যাকেজটি বুক করতে চাই।`
   )}`;
 
   const whatsappCottageUrl = `https://wa.me/8801713880032?text=${encodeURIComponent(
@@ -227,7 +227,7 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
                   <div className="mt-3 pt-2.5 border-t border-sand-300/70 flex flex-wrap items-center gap-x-3.5 gap-y-1 text-[11px] font-bold text-stone-700">
                     <span className="inline-flex items-center gap-1">
                       <Calendar className="w-3.5 h-3.5 text-campfire" />
-                      3N/2D • 2D/1N
+                      ২ দিন ১ রাত (2D/1N)
                     </span>
                     <span className="inline-flex items-center gap-1">
                       <Tent className="w-3.5 h-3.5 text-olive-700" />
@@ -528,7 +528,7 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
                       Package 1 &bull; কেবিনসহ লঞ্চ
                     </span>
                     <span className="px-2.5 py-0.5 rounded-full bg-black/50 backdrop-blur-sm text-sand-100 text-[11px] font-bold">
-                      ৩ রাত ২ দিন
+                      ২ দিন ১ রাত
                     </span>
                   </div>
                 </div>
@@ -600,7 +600,7 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
                       Package 2 &bull; কেবিন ছাড়া লঞ্চ
                     </span>
                     <span className="px-2.5 py-0.5 rounded-full bg-sand-50/90 text-nature-950 text-[11px] font-bold shadow-sm">
-                      ৩ রাত ২ দিন
+                      ২ দিন ১ রাত
                     </span>
                   </div>
                 </div>

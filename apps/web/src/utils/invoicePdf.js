@@ -184,7 +184,7 @@ export async function downloadBookingInvoicePdf({
 
   ctx.fillStyle = '#4A433D';
   ctx.font = '600 21px "Hind Siliguri", "Plus Jakarta Sans", sans-serif';
-  ctx.fillText(`Duration: ${packageDuration || '3 Nights 2 Days'}`, 670, y + 135);
+  ctx.fillText(`Duration: ${packageDuration || '২ দিন ১ রাত'}`, 670, y + 135);
 
   ctx.fillStyle = '#2D423A';
   ctx.font = '700 20px "Plus Jakarta Sans", sans-serif';

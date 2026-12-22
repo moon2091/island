@@ -6,6 +6,7 @@ import { LogisticsGuide } from './components/LogisticsGuide';
 import { FeaturedVideos } from './components/FeaturedVideos';
 import { TravelArticles } from './components/TravelArticles';
 import { WinterEcoTour } from './components/WinterEcoTour';
+import { TravelExperienceReels } from './components/TravelExperienceReels';
 import { CommunitySocials } from './components/CommunitySocials';
 import { RegionalSeoGuide } from './components/RegionalSeoGuide';
 import { DestinationLandingPage } from './components/DestinationLandingPage';
@@ -209,6 +210,9 @@ export function App() {
               currency={currency}
               onBookTour={handleOpenWinterBooking}
             />
+
+            {/* ভ্রমন অভিজ্ঞতা — Center-Focused Facebook Reels Carousel */}
+            <TravelExperienceReels onBookTour={handleOpenWinterBooking} />
 
             {/* Char Hare WhatsApp Community (QR + Link) & Official Facebook Page */}
             <CommunitySocials />

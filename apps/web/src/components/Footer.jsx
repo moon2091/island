@@ -65,12 +65,12 @@ export function Footer({ onOpenLogistics, onSelectDestination }) {
                 </a>
 
                 <a
-                  href="https://www.youtube.com/islandcampingbangladesh"
+                  href="https://www.youtube.com/channel/UCBBQ5XJoCJKOdiwcF6QCCdQ"
                   target="_blank"
                   rel="noreferrer"
                   aria-label="YouTube Channel"
                   className="w-9 h-9 rounded-xl bg-nature-900 hover:bg-[#FF0000] text-sand-300 hover:text-white flex items-center justify-center transition-all duration-200 hover:scale-110 shadow-sm"
-                  title="Subscribe on YouTube (youtube.com/islandcampingbangladesh)"
+                  title="Subscribe on YouTube"
                 >
                   <Youtube className="w-4 h-4" />
                 </a>
@@ -85,28 +85,6 @@ export function Footer({ onOpenLogistics, onSelectDestination }) {
                 >
                   <MessageCircle className="w-4 h-4" />
                 </a>
-              </div>
-              <div className="mt-2.5 space-y-1 text-[11px] text-sand-300">
-                <div>
-                  <a
-                    href="https://www.facebook.com/islandcampingbangladesh"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-white hover:text-[#5CA4FF] font-bold transition-colors"
-                  >
-                    facebook.com/islandcampingbangladesh
-                  </a>
-                </div>
-                <div>
-                  <a
-                    href="https://www.youtube.com/islandcampingbangladesh"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-white hover:text-red-400 font-bold transition-colors"
-                  >
-                    youtube.com/islandcampingbangladesh
-                  </a>
-                </div>
               </div>
             </div>
           </div>
@@ -295,16 +273,16 @@ export function Footer({ onOpenLogistics, onSelectDestination }) {
               className="text-white hover:text-[#5CA4FF] font-bold transition-colors inline-flex items-center gap-1"
             >
               <Facebook className="w-3.5 h-3.5" />
-              <span>facebook.com/islandcampingbangladesh</span>
+              <span>Facebook</span>
             </a>
             <a
-              href="https://www.youtube.com/islandcampingbangladesh"
+              href="https://www.youtube.com/channel/UCBBQ5XJoCJKOdiwcF6QCCdQ"
               target="_blank"
               rel="noreferrer"
               className="text-red-400 hover:text-red-300 font-bold transition-colors inline-flex items-center gap-1"
             >
               <Youtube className="w-3.5 h-3.5" />
-              <span>youtube.com/islandcampingbangladesh</span>
+              <span>YouTube</span>
             </a>
             <a
               href="https://chat.whatsapp.com/KfL57wvJKvQBmF0V4LkP34?s=cl&p=i&iam=2"

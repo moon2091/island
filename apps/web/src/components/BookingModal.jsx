@@ -35,6 +35,11 @@ function normalizeBdPhone(raw) {
   return `880${digits}`;
 }
 
+function isValidBdPhone(raw) {
+  const digits = String(raw || '').replace(/[^0-9]/g, '');
+  return /^(8801[3-9]\d{8}|01[3-9]\d{8}|1[3-9]\d{8})$/.test(digits);
+}
+
 export function BookingModal({
   bookingPayload,
   onClose,
@@ -81,8 +86,25 @@ export function BookingModal({
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const todayIso = new Date().toISOString().split('T')[0];
+
     if (!guestName.trim() || !guestPhone.trim() || !tourDate) {
       setError('অনুগ্রহ করে আপনার নাম, হোয়াটসঅ্যাপ/মোবাইল নম্বর এবং ভ্রমণের তারিখ দিন।');
+      return;
+    }
+
+    if (!isValidBdPhone(guestPhone)) {
+      setError('অনুগ্রহ করে একটি সঠিক ১১ ডিজিটের বাংলাদেশি মোবাইল নম্বর দিন (যেমন: 017XXXXXXXX বা +88017XXXXXXXX)।');
+      return;
+    }
+
+    if (tourDate < todayIso) {
+      setError('অতীতের তারিখ নির্বাচন করা যাবে না। অনুগ্রহ করে আজ বা পরবর্তী কোনো তারিখ বেছে নিন।');
+      return;
+    }
+
+    if (guestCountNum < 1) {
+      setError('অতিথি সংখ্যা কমপক্ষে ১ জন হতে হবে।');
       return;
     }
 
@@ -406,7 +428,7 @@ ${cottageLineBn}
                         🏡 কাঠের কটেজ যোগ করবেন? (Wooden Cottage)
                       </div>
                       <div className="text-[11px] text-stone-600 font-medium">
-                        সর্বোচ্চ ৩ জন / কটেজ &bull; অতিরিক্ত +{formatPrice(WOODEN_COTTAGE_ADDON.pricePerNight)} / প্রতি রাত
+                        সর্বোচ্চ ৩ জন / কটেজ &bull; অতিরিক্ত +{formatPrice(WOODEN_COTTAGE_ADDON.pricePerNight)} / প্রতি কটেজ প্রতি রাত (প্রতি জন নয়)
                       </div>
                     </div>
                   </div>
@@ -530,7 +552,7 @@ ${cottageLineBn}
               ধন্যবাদ, {guestName}! 🏕️✨
             </h2>
             <p className="text-xs sm:text-sm text-stone-600 max-w-md mx-auto mb-4 leading-relaxed">
-              আপনার বুকিং তথ্য আমাদের ইমেইল ও লোকাল গাইড <strong>আইয়ুব খান</strong>-এর কাছে পৌঁছেছে। নিচে থেকে আপনার <strong>PDF Invoice</strong> ডাউনলোড করুন এবং WhatsApp-এ সিট কনফার্ম করুন।
+              আপনার বুকিং রিকোয়েস্ট (<strong>#{invoiceId}</strong>) সফলভাবে জমা হয়েছে। লোকাল গাইড <strong>আইয়ুব খান (01719368178)</strong> সাধারণত <strong>৩০ মিনিট – ২ ঘণ্টার মধ্যে</strong> WhatsApp-এ আপনার সাথে যোগাযোগ করে সিট কনফার্ম করবেন।
             </p>
 
             {/* Summary Card */}

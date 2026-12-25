@@ -9,6 +9,8 @@ import { WinterEcoTour } from './components/WinterEcoTour';
 import { TravelExperienceReels } from './components/TravelExperienceReels';
 import { CommunitySocials } from './components/CommunitySocials';
 import { RegionalSeoGuide } from './components/RegionalSeoGuide';
+import { AboutTrustSection } from './components/AboutTrustSection';
+import { LegalPage, getLegalDocByPath } from './components/LegalPage';
 import { DestinationLandingPage } from './components/DestinationLandingPage';
 import { Footer } from './components/Footer';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
@@ -74,6 +76,7 @@ export function App() {
   };
 
   const activeSeoPage = getSeoPageByPath(currentPath);
+  const activeLegalDoc = getLegalDocByPath(currentPath);
 
   // Load initial data once
   useEffect(() => {
@@ -180,7 +183,10 @@ export function App() {
 
       {/* Main Content Area */}
       <main className="flex-1">
-        {activeSeoPage ? (
+        {activeLegalDoc ? (
+          /* Legal & Policy Pages (/terms, /privacy, /refund-policy) */
+          <LegalPage path={currentPath} onBackHome={handleNavigateHome} />
+        ) : activeSeoPage ? (
           /* Dedicated Regional SEO Landing Page (/char-hare, /char-montaz, /shonar-char, /char-kukri-mukri, /jahajmara) */
           <DestinationLandingPage
             page={activeSeoPage}
@@ -227,6 +233,9 @@ export function App() {
               <TravelArticles />
             </div>
 
+            {/* About, Team & Verified Local Trust Block */}
+            <AboutTrustSection />
+
             {/* Authentic Regional Destination Hub & Traveler FAQ (SEO) */}
             <RegionalSeoGuide onNavigateSlug={navigateToPath} />
           </div>
@@ -251,6 +260,7 @@ export function App() {
       <Footer
         onOpenLogistics={() => setShowLogistics(true)}
         onSelectDestination={handleSelectFooterDestination}
+        onNavigatePath={navigateToPath}
       />
 
       {/* Global 24/7 WhatsApp Business Booking Desk */}

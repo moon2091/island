@@ -261,35 +261,71 @@ export function DestinationLandingPage({
           {/* Right Sticky Connect & Booking Card */}
           <aside className="lg:col-span-1 space-y-5 lg:sticky lg:top-32">
             <div className="card-3d rounded-[28px] p-6 space-y-4">
-              <div>
-                <span className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-campfire block">
-                  Connect Directly With Local People
-                </span>
-                <h2 className="font-serif text-xl font-extrabold text-nature-950 mt-0.5">
-                  শীতের বিশেষ ইকো-ট্যুর ({formattedPrice}/জন)
-                </h2>
-                <p className="text-xs text-stone-600 mt-1 leading-relaxed">
-                  চরমোন্তাজ – সোনারচর – চর হেয়ার অল-ইনক্লুসিভ প্যাকেজ (ট্রলার, ৫ বেলা খাবার, তাঁবু ও লোকাল গাইড) অথবা {page.name} কাস্টম ট্রিপ বুক করুন।
-                </p>
-              </div>
+              {page.isCustomTrip ? (
+                <>
+                  <div>
+                    <span className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-campfire block">
+                      Custom Group Trip Inquiry
+                    </span>
+                    <h2 className="font-serif text-xl font-extrabold text-nature-950 mt-0.5">
+                      Custom Trip — WhatsApp-এ জিজ্ঞেস করুন
+                    </h2>
+                    <p className="text-xs text-stone-600 mt-1 leading-relaxed">
+                      {page.name} একটি কাস্টম গ্রুপ ট্রিপ গন্তব্য (আমাদের নিয়মিত ২ দিন ১ রাত চর হেয়ার প্যাকেজের বাইরে)। গ্রুপের সংখ্যা ও তারিখ জানিয়ে WhatsApp-এ কাস্টম রেট জেনে নিন।
+                    </p>
+                  </div>
 
-              <button
-                type="button"
-                onClick={onBookTour}
-                className="w-full py-3.5 btn-3d-terracotta text-white rounded-full font-extrabold text-sm flex items-center justify-center"
-              >
-                <span>Book Tour Online ({formattedPrice})</span>
-              </button>
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="w-full py-3.5 btn-3d-whatsapp text-emerald-950 rounded-full font-black text-xs sm:text-sm flex items-center justify-center gap-2"
+                  >
+                    <MessageCircle className="w-4 h-4 fill-emerald-950" />
+                    <span>WhatsApp-এ কাস্টম রেট জানুন</span>
+                  </a>
 
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="w-full py-3 btn-3d-whatsapp text-emerald-950 rounded-full font-black text-xs sm:text-sm flex items-center justify-center gap-2"
-              >
-                <MessageCircle className="w-4 h-4 fill-emerald-950" />
-                <span>WhatsApp: +8801713880032</span>
-              </a>
+                  <button
+                    type="button"
+                    onClick={onBackHome}
+                    className="w-full py-3 btn-3d-ivory text-nature-950 rounded-full font-extrabold text-xs flex items-center justify-center"
+                  >
+                    <span>চর হেয়ার প্যাকেজ দেখুন (৳২,৫০০–৳৪,৯০০)</span>
+                  </button>
+                </>
+              ) : (
+                <>
+                  <div>
+                    <span className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-campfire block">
+                      Connect Directly With Local People
+                    </span>
+                    <h2 className="font-serif text-xl font-extrabold text-nature-950 mt-0.5">
+                      চর হেয়ার ক্যাম্পিং প্যাকেজ ({formattedPrice} থেকে শুরু)
+                    </h2>
+                    <p className="text-xs text-stone-600 mt-1 leading-relaxed">
+                      ২ দিন ১ রাতের ৩টি প্যাকেজ: ঢাকা লঞ্চ কেবিন ৳৪,৯০০, ডেক ৳৪,০০০, অথবা চর মোন্তাজ থেকে {formattedPrice}/জন (ট্রলার, ৫ বেলা খাবার, তাঁবু ও লোকাল গাইড)।
+                    </p>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => onBookTour('dhaka_cabin', false)}
+                    className="w-full py-3.5 btn-3d-terracotta text-white rounded-full font-extrabold text-sm flex items-center justify-center"
+                  >
+                    <span>Book Tour Online</span>
+                  </button>
+
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="w-full py-3 btn-3d-whatsapp text-emerald-950 rounded-full font-black text-xs sm:text-sm flex items-center justify-center gap-2"
+                  >
+                    <MessageCircle className="w-4 h-4 fill-emerald-950" />
+                    <span>WhatsApp: +8801713880032</span>
+                  </a>
+                </>
+              )}
 
               <a
                 href="tel:+8801719368178"

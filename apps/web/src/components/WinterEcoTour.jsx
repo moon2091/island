@@ -38,6 +38,8 @@ import {
 } from '../data/seedCampsites';
 import { trackEvent } from '../utils/analytics';
 import { Tilt3DCard } from './Tilt3DCard';
+import { SITE_CONFIG } from '../config/siteConfig';
+import { useCharHareWeather } from '../hooks/useCharHareWeather';
 
 export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
   const [mapModalOpen, setMapModalOpen] = useState(false);
@@ -45,6 +47,7 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
   const [cottageSlide, setCottageSlide] = useState(0);
   const [porjotonAutoplay, setPorjotonAutoplay] = useState(false);
   const menuCarouselRef = useRef(null);
+  const liveWeather = useCharHareWeather();
 
   // Auto-play Porjoton Booth YouTube video after user has been on the site for 5 seconds
   React.useEffect(() => {
@@ -268,50 +271,60 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
               </Tilt3DCard>
             </div>
 
-            {/* Right 4 cols: 3D Olive Weather Widget + Compact Emergency Packing Card */}
+            {/* Right 4 cols: Live Real Weather Widget (Open-Meteo, dated) + Compact Emergency Packing Card */}
             <div className="lg:col-span-4 space-y-4">
-              <Tilt3DCard
-                maxTilt={5}
-                className="card-3d-olive rounded-[26px] p-4 sm:p-5 text-sand-50"
-              >
-                <div className="flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <div className="w-11 h-11 rounded-2xl bg-campfire-sunset/20 border border-campfire-sunset/40 flex items-center justify-center text-campfire-sunset shadow-inner">
-                      <Sun className="w-6 h-6" />
+              {liveWeather && (
+                <Tilt3DCard
+                  maxTilt={5}
+                  className="card-3d-olive rounded-[26px] p-4 sm:p-5 text-sand-50"
+                >
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                      <div className="w-11 h-11 rounded-2xl bg-campfire-sunset/20 border border-campfire-sunset/40 flex items-center justify-center text-campfire-sunset shadow-inner">
+                        <Sun className="w-6 h-6" />
+                      </div>
+                      <div>
+                        <div className="text-2xl sm:text-3xl font-black leading-none text-white">
+                          {liveWeather.temp}°C
+                        </div>
+                        <div className="text-xs text-sand-200 font-semibold mt-0.5">
+                          {liveWeather.label} &bull; Char Hare Live
+                        </div>
+                      </div>
+                    </div>
+                    <span className="px-2.5 py-1 rounded-full bg-campfire-sunset/20 text-campfire-sunset text-[10px] font-extrabold uppercase tracking-wider border border-campfire-sunset/30">
+                      {liveWeather.dateLabel}
+                    </span>
+                  </div>
+                  <div className="mt-4 pt-3 border-t border-white/15 grid grid-cols-4 gap-2 text-center text-[11px]">
+                    <div>
+                      <div className="text-sand-300">Dawn</div>
+                      <div className="font-extrabold text-white mt-0.5">
+                        {liveWeather.dawn != null ? `${liveWeather.dawn}°` : '—'}
+                      </div>
                     </div>
                     <div>
-                      <div className="text-2xl sm:text-3xl font-black leading-none text-white">24°C</div>
-                      <div className="text-xs text-sand-200 font-semibold mt-0.5">
-                        Sunny • Calm Winter Sea
+                      <div className="text-sand-300">Noon</div>
+                      <div className="font-extrabold text-white mt-0.5">
+                        {liveWeather.noon != null ? `${liveWeather.noon}°` : '—'}
+                      </div>
+                    </div>
+                    <div>
+                      <div className="text-sand-300">Sunset</div>
+                      <div className="font-extrabold text-campfire-sunset mt-0.5">
+                        {liveWeather.sunset != null ? `${liveWeather.sunset}°` : '—'}
+                      </div>
+                    </div>
+                    <div>
+                      <div className="text-sand-300">Night</div>
+                      <div className="font-extrabold text-white mt-0.5 flex items-center justify-center gap-0.5">
+                        <Moon className="w-3 h-3 text-campfire-sunset" />
+                        {liveWeather.camp != null ? `${liveWeather.camp}°` : '—'}
                       </div>
                     </div>
                   </div>
-                  <span className="px-2.5 py-1 rounded-full bg-campfire-sunset/20 text-campfire-sunset text-[10px] font-extrabold uppercase tracking-wider border border-campfire-sunset/30">
-                    Nov–Mar
-                  </span>
-                </div>
-                <div className="mt-4 pt-3 border-t border-white/15 grid grid-cols-4 gap-2 text-center text-[11px]">
-                  <div>
-                    <div className="text-sand-300">Dawn</div>
-                    <div className="font-extrabold text-white mt-0.5">20°</div>
-                  </div>
-                  <div>
-                    <div className="text-sand-300">Noon</div>
-                    <div className="font-extrabold text-white mt-0.5">26°</div>
-                  </div>
-                  <div>
-                    <div className="text-sand-300">Sunset</div>
-                    <div className="font-extrabold text-campfire-sunset mt-0.5">23°</div>
-                  </div>
-                  <div>
-                    <div className="text-sand-300">Camp</div>
-                    <div className="font-extrabold text-white mt-0.5 flex items-center justify-center gap-0.5">
-                      <Moon className="w-3 h-3 text-campfire-sunset" />
-                      19°
-                    </div>
-                  </div>
-                </div>
-              </Tilt3DCard>
+                </Tilt3DCard>
+              )}
 
               {/* Emergency / Essential Packing Advisory Card (Top-Right Hero Slot) */}
               <Tilt3DCard
@@ -503,8 +516,26 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
               </h2>
             </div>
             <span className="text-xs text-stone-600 font-semibold">
-              কোনো নির্দিষ্ট তারিখ নয় — আপনার সুবিধামতো যেকোনো সপ্তাহে বুক করুন (+8801713880032)
+              যেকোনো সুবিধাজনক সপ্তাহে বুক করুন (+8801713880032)
             </span>
+          </div>
+
+          {/* Editable Next Trips / Availability Bar (Managed from src/config/siteConfig.js) */}
+          <div className="flex flex-wrap items-center gap-2.5 bg-sand-50 rounded-2xl p-3 sm:p-3.5 border border-sand-300 shadow-sm">
+            <span className="px-3 py-1 rounded-full bg-olive-800 text-white text-[10px] font-extrabold uppercase tracking-[0.14em] shrink-0">
+              Next Trips
+            </span>
+            {SITE_CONFIG.upcomingTrips.map((trip) => (
+              <div
+                key={trip.id}
+                className="flex flex-wrap items-center gap-1.5 text-xs bg-white px-3 py-1.5 rounded-xl border border-sand-200"
+              >
+                <span className="font-bold text-nature-950">{trip.label}</span>
+                <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-[10px] font-extrabold">
+                  {trip.status}
+                </span>
+              </div>
+            ))}
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-7 items-stretch">
@@ -814,7 +845,7 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
                       </span>
                       <div className="font-serif text-2xl sm:text-3xl font-black text-white leading-none mt-0.5">
                         +{formattedCottagePrice}
-                        <span className="text-xs font-sans font-semibold text-sand-200 ml-1">/ প্রতি রাত</span>
+                        <span className="text-xs font-sans font-semibold text-sand-200 ml-1">/ প্রতি কটেজ প্রতি রাত (প্রতি জন নয়)</span>
                       </div>
                     </div>
                     <span className="px-3 py-1.5 rounded-full bg-sand-50/95 text-nature-950 text-[11px] font-extrabold flex items-center gap-1 shadow-md">

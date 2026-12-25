@@ -14,7 +14,7 @@ import {
   MessageCircle,
 } from 'lucide-react';
 
-export function Footer({ onOpenLogistics, onSelectDestination }) {
+export function Footer({ onOpenLogistics, onSelectDestination, onNavigatePath }) {
   const whatsappUrl =
     'https://wa.me/8801713880032?text=Hello%20Island%20Camping%20BD%2C%20I%20want%20to%20inquire%20about%20Char%20Hare%20and%20southern%20island%20camps%20(Booking%20%26%20Queries)';
 
@@ -40,7 +40,7 @@ export function Footer({ onOpenLogistics, onSelectDestination }) {
               </span>
             </div>
             <p className="text-xs text-sand-300 leading-relaxed">
-              চর হেয়ার (Char Hare the Mysterious Island), সোনার চর, জাহাজ মারা, এবং চর মোন্তাজের মান্তা যাযাবর সম্প্রদায়ের নদী-উপকূলীয় প্রান্তরে বাংলাদেশের প্রথম খাঁটি আউটডোর অ্যাডভেঞ্চার ও ক্যাম্পিং প্ল্যাটফর্ম।
+              চর হেয়ার (Char Hare), সোনারচর, জাহাজমারা এবং চর মোন্তাজের নদী-উপকূলীয় প্রান্তরে বাংলাদেশের বিশ্বস্ত আউটডোর অ্যাডভেঞ্চার ও ক্যাম্পিং প্ল্যাটফর্ম।
             </p>
             <div className="flex items-center gap-2 text-xs font-semibold text-emerald-400">
               <ShieldCheck className="w-4 h-4" />
@@ -114,33 +114,33 @@ export function Footer({ onOpenLogistics, onSelectDestination }) {
               <li>
                 <button
                   onClick={() => onSelectDestination("Char Montaz")}
-                  className="hover:text-campfire transition-colors"
+                  className="hover:text-campfire transition-colors text-left"
                 >
-                  Manta Community Boat Life (মান্তা সম্প্রদায়)
+                  Manta Community Boat Life <span className="text-[10px] text-sand-400">(Custom Inquiry)</span>
                 </button>
               </li>
               <li>
                 <button
                   onClick={() => onSelectDestination("Char Montaz")}
-                  className="hover:text-campfire transition-colors"
+                  className="hover:text-campfire transition-colors text-left"
                 >
-                  Char Montaz Village Homestay (চর মোন্তাজ হোমস্টে)
+                  Char Montaz Village Homestay <span className="text-[10px] text-sand-400">(Custom Inquiry)</span>
                 </button>
               </li>
               <li>
                 <button
                   onClick={() => onSelectDestination("Jahaj Mara")}
-                  className="hover:text-campfire transition-colors"
+                  className="hover:text-campfire transition-colors text-left"
                 >
-                  Jahaj Mara Estuary Sunset (জাহাজ মারা)
+                  Jahajmara Estuary Sunset <span className="text-[10px] text-sand-400">(Custom Inquiry)</span>
                 </button>
               </li>
               <li>
                 <button
                   onClick={() => onSelectDestination("Kuakata")}
-                  className="hover:text-campfire transition-colors"
+                  className="hover:text-campfire transition-colors text-left"
                 >
-                  Kuakata Gangchil Glamping (কুয়াকাটা)
+                  Kuakata Gangchil Glamping <span className="text-[10px] text-sand-400">(Custom Inquiry)</span>
                 </button>
               </li>
             </ul>
@@ -197,6 +197,15 @@ export function Footer({ onOpenLogistics, onSelectDestination }) {
                 >
                   <Phone className="w-3.5 h-3.5" />
                   <span>Local Guide Aiub Khan: 01719368178</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="mailto:islandcampingbangladesh@gmail.com"
+                  className="text-sand-200 hover:text-white font-semibold flex items-center gap-1.5"
+                >
+                  <Mail className="w-3.5 h-3.5 text-campfire-sunset" />
+                  <span>islandcampingbangladesh@gmail.com</span>
                 </a>
               </li>
               <li>
@@ -259,6 +268,45 @@ export function Footer({ onOpenLogistics, onSelectDestination }) {
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-stone-400 gap-4">
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
             <span>&copy; {new Date().getFullYear()} Island Camping Bangladesh.</span>
+            <span className="text-stone-600">&bull;</span>
+            <a
+              href="/terms"
+              onClick={(e) => {
+                if (onNavigatePath) {
+                  e.preventDefault();
+                  onNavigatePath('/terms');
+                }
+              }}
+              className="hover:text-white transition-colors underline-offset-2 hover:underline"
+            >
+              Terms
+            </a>
+            <span className="text-stone-600">&bull;</span>
+            <a
+              href="/privacy"
+              onClick={(e) => {
+                if (onNavigatePath) {
+                  e.preventDefault();
+                  onNavigatePath('/privacy');
+                }
+              }}
+              className="hover:text-white transition-colors underline-offset-2 hover:underline"
+            >
+              Privacy
+            </a>
+            <span className="text-stone-600">&bull;</span>
+            <a
+              href="/refund-policy"
+              onClick={(e) => {
+                if (onNavigatePath) {
+                  e.preventDefault();
+                  onNavigatePath('/refund-policy');
+                }
+              }}
+              className="hover:text-white transition-colors underline-offset-2 hover:underline"
+            >
+              Refund Policy
+            </a>
             <span className="text-stone-600">&bull;</span>
             <span className="text-sand-200 font-semibold">
               Developed by <span className="text-campfire font-extrabold">Bideshikart</span>

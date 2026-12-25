@@ -16,7 +16,7 @@ export function TravelArticles() {
             <span>গণমাধ্যম ও ভ্রমণ প্রকাশনা (Media Press &amp; Travel Blog)</span>
           </div>
           <h2 className="font-serif text-2xl sm:text-4xl font-extrabold text-nature-950 tracking-tight">
-            National Media Features on Char Heyar &amp; Shonar Char
+            National Media Features on Char Hare &amp; Shonar Char
           </h2>
           <p className="mt-2 text-xs sm:text-sm text-stone-600 leading-relaxed">
             দৈনিক ইত্তেফাক, দৈনিক জনকণ্ঠ, আজকের পত্রিকা এবং ভ্রমণ গাইডের বিশেষ প্রতিবেদন ও ভ্রমণ গাইডলাইন। শিরোনামে ক্লিক করে মূল প্রতিবেদন পড়ুন।

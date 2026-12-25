@@ -76,6 +76,8 @@ export function BookingModal({
   const packageSubtotalBdt = guestCountNum * activePackage.price;
   const cottageSubtotalBdt = cottageCount * WOODEN_COTTAGE_ADDON.pricePerNight;
   const grandTotalBdt = packageSubtotalBdt + cottageSubtotalBdt;
+  const advanceAmountBdt = Math.round(grandTotalBdt / 2);
+  const balanceAmountBdt = grandTotalBdt - advanceAmountBdt;
 
   const formatPrice = (amount) => {
     if (currency === 'USD') {
@@ -212,7 +214,7 @@ ${cottageLineBn}
 
   // Order Confirmation Message Template for Aiub Bhai -> Client WhatsApp
   const clientConfirmationTemplate = `আসসালামু আলাইকুম ${guestName || '[অতিথির নাম]'}! 🌊🏕️
-Island Camping Bangladesh-এ আপনার বুকিং কনফার্ম হয়েছে।
+Island Camping Bangladesh-এ আপনার বুকিং রিকোয়েস্ট পেয়েছি।
 
 🧾 Invoice ID: ${invoiceId || 'ICB-XXXXXX'}
 📅 ভ্রমণের তারিখ: ${tourDate}
@@ -220,17 +222,21 @@ Island Camping Bangladesh-এ আপনার বুকিং কনফার্
 👥 অতিথি সংখ্যা: ${guestSelection} জন (৳${activePackage.price.toLocaleString()} × ${guestCountNum} = ৳${packageSubtotalBdt.toLocaleString()})
 ${cottageLineBn}
 💰 মোট বিল: ৳${grandTotalBdt.toLocaleString()}
+💳 ৫০% অ্যাডভান্স (সিট কনফার্মের জন্য): ৳${advanceAmountBdt.toLocaleString()}
+📱 bKash (Personal): 01719368178 — Aiub Khan (রেফারেন্স: ${invoiceId || 'ICB-XXXXXX'})
+💵 বাকি ৫০% (৳${balanceAmountBdt.toLocaleString()}): চর মোন্তাজে পৌঁছে সরাসরি আইয়ুব খানের হাতে
 
-📌 জরুরি তথ্য:
-• লঞ্চে কোনো খাবার অন্তর্ভুক্ত নয়; চরমোন্তাজ নামার পর দ্বীপের সব খাবার প্যাকেজের অন্তর্ভুক্ত।
-• দ্বীপে গ্রিড বিদ্যুৎ নেই (সৌর বিদ্যুৎ রয়েছে)—পাওয়ার ব্যাংক, টর্চ, ব্যক্তিগত ওষুধ ও শীতের কাপড় সাথে রাখবেন।
+📌 নিশ্চিন্ত নীতিমালা ও তথ্য:
+• ৭ দিন আগে বাতিল করলে ১০০% রিফান্ড; ৭ দিনের মধ্যে ১ বার ফ্রি ডেট পরিবর্তন; আবহাওয়ার কারণে বাতিল হলে সম্পূর্ণ রিফান্ড বা ফ্রি ডেট পরিবর্তন।
+• কেবিন: সিঙ্গেল কেবিন ১ জন, ডাবল কেবিন ২ জন (গ্রুপ অনুযায়ী নিশ্চিত করা হবে)।
+• লঞ্চে খাবার অন্তর্ভুক্ত নয়; চর মোন্তাজ নামার পর দ্বীপের সব খাবার প্যাকেজের অন্তর্ভুক্ত।
 
 যেকোনো প্রয়োজনে যোগাযোগ করুন:
-📱 লোকাল গাইড আইয়ুব খান: 01719368178
+📱 লোকাল গাইড আইয়ুব খান: 01719368178
 💬 অফিসিয়াল WhatsApp: +8801713880032
 🌐 https://islandcampingbangladesh.com
 
-চর হেয়ারে আপনাকে স্বাগতম! ✨`;
+চর হেয়ারে আপনাকে স্বাগতম! ✨`;
 
   const clientWaPhone = normalizeBdPhone(guestPhone);
 
@@ -493,9 +499,17 @@ ${cottageLineBn}
                       )}
                     </div>
                   </div>
-                  <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-[11px] font-extrabold border border-emerald-200">
-                    No Online Payment Needed Now
-                  </span>
+                  <div className="text-right">
+                    <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-[11px] font-extrabold border border-emerald-200 inline-block">
+                      ৫০% অ্যাডভান্স: {formatPrice(advanceAmountBdt)}
+                    </span>
+                    <div className="text-[10px] text-stone-600 font-semibold mt-1">
+                      বাকি ৫০% চর মোন্তাজে পৌঁছে দেবেন
+                    </div>
+                  </div>
+                </div>
+                <div className="pt-2 border-t border-sand-300/70 text-[11px] text-stone-600 leading-snug">
+                  ✅ <strong>নিশ্চিন্ত নীতিমালা:</strong> ৭ দিন আগে বাতিল করলে ১০০% রিফান্ড &bull; ৭ দিনের মধ্যে ১ বার ফ্রি ডেট পরিবর্তন &bull; আবহাওয়ার কারণে বাতিল হলে রিফান্ড বা ফ্রি ডেট পরিবর্তন।
                 </div>
               </div>
 
@@ -585,11 +599,21 @@ ${cottageLineBn}
                   </span>
                 </div>
               )}
-              <div className="flex justify-between pt-0.5">
+              <div className="flex justify-between pt-0.5 pb-2 border-b border-sand-200">
                 <span className="text-stone-600 font-extrabold">Estimated Total</span>
                 <span className="font-black text-sm text-nature-950">
                   {formatPrice(grandTotalBdt)}
                 </span>
+              </div>
+              <div className="pt-1 bg-pink-50/90 border border-pink-200 rounded-xl p-3 space-y-1">
+                <div className="flex justify-between font-extrabold text-pink-900">
+                  <span>৫০% অ্যাডভান্স (সিট কনফার্ম)</span>
+                  <span>{formatPrice(advanceAmountBdt)}</span>
+                </div>
+                <div className="text-[11px] text-stone-700 leading-snug">
+                  <strong>bKash (Personal): 01719368178 — Aiub Khan</strong><br />
+                  রেফারেন্সে লিখুন: <strong className="text-campfire">{invoiceId}</strong> &bull; বাকি ৫০% ({formatPrice(balanceAmountBdt)}) চর মোন্তাজে পৌঁছে দেবেন।
+                </div>
               </div>
             </div>
 

@@ -94,9 +94,18 @@ export function AboutTrustSection() {
           >
             <div>
               <div className="flex items-center gap-4 mb-4">
-                <div className="w-16 h-16 rounded-2xl bg-terracotta-100 text-campfire flex items-center justify-center shadow-md border border-terracotta-200 shrink-0">
-                  <UserCheck className="w-8 h-8" />
-                </div>
+                {guide.photo ? (
+                  <img
+                    src={guide.photo}
+                    alt={`${guide.name} — ${guide.bnRole}`}
+                    className="w-16 h-16 rounded-2xl object-cover object-top shadow-md border border-terracotta-200 shrink-0"
+                    loading="lazy"
+                  />
+                ) : (
+                  <div className="w-16 h-16 rounded-2xl bg-terracotta-100 text-campfire flex items-center justify-center shadow-md border border-terracotta-200 shrink-0">
+                    <UserCheck className="w-8 h-8" />
+                  </div>
+                )}
                 <div>
                   <span className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-olive-700 block">
                     LOCAL GUIDE

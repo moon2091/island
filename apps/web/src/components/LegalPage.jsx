@@ -9,12 +9,12 @@ const LEGAL_DOCS = {
     updated: '25 December 2026',
     sections: [
       {
-        h: '1. Booking & Confirmation',
-        p: 'All tour requests submitted on islandcampingbangladesh.com are booking requests. Your seat, launch ticket (cabin or deck), and wooden cottage (if requested) are confirmed only after our team or Local Guide Aiub Khan verifies availability with you on WhatsApp (+8801713880032 / 01719368178).',
+        h: '1. Booking & 50% Advance Confirmation (বুকিং ও ৫০% অ্যাডভান্স)',
+        p: 'আপনার সিট নিশ্চিত করতে ৫০% অ্যাডভান্স (ঢাকা কেবিন ৳২,৪৫০ / ঢাকা ডেক ৳২,০০০ / চর মোন্তাজ ৳১,২৫০ প্রতি জন) bKash (Personal): 01719368178 — Aiub Khan নম্বরে পাঠিয়ে রেফারেন্সে আপনার Invoice নম্বর লিখুন। বাকি ৫০% চর মোন্তাজে পৌঁছে সরাসরি আইয়ুব খানের হাতে পরিশোধ করবেন।',
       },
       {
-        h: '2. Package Scope & Launch Meals',
-        p: 'Dhaka packages (৳4,900 Launch Cabin / ৳4,000 Launch Deck) include up-down launch tickets and all meals after landing at Char Montaz / Char Hare. Meals on the Dhaka–Char Montaz launch are not included in any package. Wooden Cottage (+৳1,000 per cottage per night, max 3 guests) is charged per cottage, not per person.',
+        h: '2. Package Scope, Launch Cabin & Meals',
+        p: 'ঢাকা প্যাকেজে (৳৪,৯০০ লঞ্চ কেবিন / ৳৪,০০০ লঞ্চ ডেক) আপ-ডাউন লঞ্চ টিকিট এবং চর মোন্তাজে নামার পর দ্বীপের সকল খাবার, ট্রলার, তাঁবু ও লোকাল গাইড অন্তর্ভুক্ত। সিঙ্গেল কেবিন ১ জন এবং ডাবল কেবিন ২ জন হিসেবে গ্রুপ অনুযায়ী WhatsApp-এ নিশ্চিত করা হয়। লঞ্চের খাবার প্যাকেজের অন্তর্ভুক্ত নয়। কাঠের কটেজ (+৳১,০০০/রাত, সর্বোচ্চ ৩ জন) প্রতি কটেজ হিসেবে চার্জ হয়, প্রতি জন নয়।',
       },
       {
         h: '3. Eco-Tourism & Island Conduct',
@@ -55,20 +55,24 @@ const LEGAL_DOCS = {
     updated: '25 December 2026',
     sections: [
       {
-        h: '1. Payment & Advance Confirmation',
-        p: 'Online card/gateway payment is not taken automatically on the website. Payment method, advance deposit requirement, and remaining balance timing are confirmed directly with you via our official WhatsApp Business desk (+8801713880032) before you send any advance.',
+        h: '1. সহজ ৫০% অ্যাডভান্স ও বাকি পেমেন্ট (50% Advance & Arrival Balance)',
+        p: 'আপনার বুকিং নিশ্চিত করতে ৫০% অ্যাডভান্স (কেবিন প্যাকেজ ৳২,৪৫০/জন, ডেক ৳২,০০০/জন, চর মোন্তাজ ইকো-ট্যুর ৳১,২৫০/জন) bKash (Personal): 01719368178 — Aiub Khan নম্বরে পাঠান এবং রেফারেন্সে আপনার Invoice নম্বর দিন। বাকি ৫০% চর মোন্তাজে পৌঁছে সরাসরি আইয়ুব খানের হাতে দেবেন—কোনো লুকানো খরচ নেই।',
       },
       {
-        h: '2. Launch Cabin & Ticket Rules',
-        p: 'For Dhaka Launch Cabin (৳4,900) and Launch Deck (৳4,000) packages, launch tickets are booked in advance with the launch operator. Any cancellation or reschedule requests should be communicated as early as possible on WhatsApp so our team can advise on refundable or transferable amounts.',
+        h: '2. ৭ দিন আগে বাতিল করলে ১০০% সম্পূর্ণ রিফান্ড (Full Refund ≥7 Days)',
+        p: 'ভ্রমণের তারিখের অন্তত ৭ দিন আগে যেকোনো কারণে ট্যুর বাতিল করলে আপনার অ্যাডভান্সের ১০০% সম্পূর্ণ টাকা ফেরত পাবেন—কোনো কাটছাঁট ছাড়াই।',
       },
       {
-        h: '3. Weather & Tide Cancellations',
-        p: 'If a trip cannot safely operate due to severe Bay of Bengal weather warnings or Coast Guard / BIWTA launch suspension, our team will contact all booked guests immediately to coordinate rescheduling or refund options directly.',
+        h: '3. ৭ দিনের মধ্যে তারিখ পরিবর্তনের ফ্রি সুবিধা (Free Date Change <7 Days)',
+        p: 'ভ্রমণের ৭ দিনের মধ্যে পরিকল্পনা বদলে গেলে অ্যাডভান্স রিফান্ড না হলেও আপনার টাকা নষ্ট হবে না—আপনি আপনার সুবিধামতো পরবর্তী যেকোনো তারিখে ১ বার সম্পূর্ণ ফ্রিতে ডেট পরিবর্তন করতে পারবেন।',
       },
       {
-        h: '4. Direct Support',
-        p: `For any booking, reschedule, or refund inquiry, please contact WhatsApp Business (${SITE_CONFIG.contacts.whatsappDisplay}), Local Guide Aiub Khan (${SITE_CONFIG.guide.phone}), or email ${SITE_CONFIG.contacts.email}.`,
+        h: '4. আবহাওয়া বা জোয়ার-ভাটার কারণে ট্যুর বাতিল হলে (Weather & Tide Protection)',
+        p: 'আপনার নিরাপত্তাই আমাদের প্রথম অগ্রাধিকার। খারাপ আবহাওয়া, সতর্ক সংকেত বা জোয়ার-ভাটার কারণে Island Camping Bangladesh যদি ট্যুর বাতিল করে, তবে আপনি নিজের পছন্দমতো ১০০% সম্পূর্ণ রিফান্ড অথবা ফ্রি ডেট পরিবর্তন বেছে নিতে পারবেন।',
+      },
+      {
+        h: '5. সরাসরি সহায়তা (Direct Support)',
+        p: `যেকোনো রিফান্ড বা তারিখ পরিবর্তনের জন্য নিশ্চিন্তে যোগাযোগ করুন: WhatsApp Business (${SITE_CONFIG.contacts.whatsappDisplay}), লোকাল গাইড আইয়ুব খান (${SITE_CONFIG.guide.phone}), অথবা ইমেইল ${SITE_CONFIG.contacts.email}।`,
       },
     ],
   },

@@ -89,6 +89,8 @@ export async function downloadBookingInvoicePdf({
   const pkgTotal = guests * packagePrice;
   const cottageTotal = cottageCount * cottagePricePerNight;
   const grandTotal = pkgTotal + cottageTotal;
+  const advanceAmount = Math.round(grandTotal / 2);
+  const balanceAmount = grandTotal - advanceAmount;
   const issueDate = new Date().toLocaleDateString('en-GB', {
     day: '2-digit',
     month: 'short',
@@ -280,18 +282,18 @@ export async function downloadBookingInvoicePdf({
   ctx.stroke();
 
   ctx.fillStyle = '#1F2B22';
-  ctx.font = '800 19px "Plus Jakarta Sans", sans-serif';
-  ctx.fillText('PAYMENT & CONFIRMATION', 100, y + 42);
+  ctx.font = '800 18px "Plus Jakarta Sans", sans-serif';
+  ctx.fillText(`50% ADVANCE: ৳${advanceAmount.toLocaleString()}  |  BALANCE: ৳${balanceAmount.toLocaleString()}`, 100, y + 40);
 
   ctx.fillStyle = '#2D423A';
-  ctx.font = '500 17px "Hind Siliguri", "Plus Jakarta Sans", sans-serif';
+  ctx.font = '600 17px "Hind Siliguri", "Plus Jakarta Sans", sans-serif';
   wrapText(
     ctx,
-    'বুকিং কনফার্মেশনের জন্য আমাদের অফিসিয়াল WhatsApp (+8801713880032) অথবা লোকাল গাইড আইয়ুব খান (01719368178)-এর সাথে যোগাযোগ করুন।',
+    `bKash (Personal): 01719368178 — Aiub Khan (Ref: ${invoiceId})। বাকি ৫০% চর মোন্তাজে পৌঁছে আইয়ুব খানের হাতে পরিশোধ করবেন।`,
     100,
-    y + 74,
+    y + 72,
     480,
-    25
+    24
   );
 
   // 6. Special Notes (if provided)
@@ -325,10 +327,10 @@ export async function downloadBookingInvoicePdf({
   ctx.fillText('জরুরি নির্দেশনা (Important Travel Notes)', 105, y + 42);
 
   ctx.fillStyle = '#4A3628';
-  ctx.font = '500 18px "Hind Siliguri", "Plus Jakarta Sans", sans-serif';
-  ctx.fillText('• লঞ্চের কোনো খাবার প্যাকেজের অন্তর্ভুক্ত নয়; চরমোন্তাজ নামার পর দ্বীপের সব খাবার প্যাকেজের অন্তর্ভুক্ত।', 105, y + 80);
-  ctx.fillText('• চর হেয়ারে গ্রিড বিদ্যুৎ নেই (সৌর বিদ্যুতের ব্যবস্থা আছে)। পাওয়ার ব্যাংক, টর্চ, ব্যক্তিগত ওষুধ ও শীতের কাপড় সাথে রাখুন।', 105, y + 114);
-  ctx.fillText('• পরিবেশ রক্ষায় দ্বীপে কোনো প্লাস্টিক ফেলবেন না এবং ইকো-ট্যুরিজম নিয়মাবলি মেনে চলুন।', 105, y + 148);
+  ctx.font = '500 17px "Hind Siliguri", "Plus Jakarta Sans", sans-serif';
+  ctx.fillText('• লঞ্চ কেবিন: সিঙ্গেল কেবিন ১ জন, ডাবল কেবিন ২ জন (WhatsApp-এ কনফার্ম করা হবে)। লঞ্চে খাবার প্যাকেজের অন্তর্ভুক্ত নয়।', 105, y + 78);
+  ctx.fillText('• রিফান্ড ও ডেট পরিবর্তন: ৭ দিন আগে ১০০% রিফান্ড; ৭ দিনের মধ্যে ১ বার ফ্রি ডেট পরিবর্তন; আবহাওয়ায় রিফান্ড বা ফ্রি ডেট পরিবর্তন।', 105, y + 112);
+  ctx.fillText('• দ্বীপে গ্রিড বিদ্যুৎ নেই (সৌর বিদ্যুৎ আছে)। পাওয়ার ব্যাংক, টর্চ, ব্যক্তিগত ওষুধ ও শীতের কাপড় সাথে রাখুন।', 105, y + 146);
 
   // 8. Footer Strip
   ctx.fillStyle = '#2D3522';

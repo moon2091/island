@@ -15,9 +15,10 @@ export const SITE_CONFIG = {
   },
   guide: {
     name: 'Aiub Khan',
-    bnName: 'আইয়ুব খান',
+    bnName: 'আইয়ুব খান',
     role: 'Local Guide & Porjoton Booth Coordinator',
-    bnRole: 'লোকাল গাইড ও পর্যটন বুথ সমন্বয়ক',
+    bnRole: 'লোকাল গাইড ও পর্যটন বুথ সমন্বয়ক',
+    photo: '/images/aiub-khan-guide.jpg',
     phone: '01719368178',
     telHref: 'tel:+8801719368178',
     waHref: 'https://wa.me/8801719368178',
@@ -40,6 +41,19 @@ export const SITE_CONFIG = {
     woodenCottageMaxGuests: 3,
     standardDurationBn: '২ দিন ১ রাত',
     standardDurationEn: '2 Days / 1 Night',
+    advancePercent: 50,
+    dhakaCabinAdvanceBdt: 2450,
+    dhakaDeckAdvanceBdt: 2000,
+    charMontazAdvanceBdt: 1250,
+  },
+  bookingPolicy: {
+    advancePercent: 50,
+    bkashNumber: '01719368178',
+    bkashLabel: 'bKash (Personal): 01719368178 — Aiub Khan',
+    balanceNoteBn: 'বাকি ৫০% চর মোন্তাজে পৌঁছে সরাসরি আইয়ুব খানের হাতে পরিশোধ করবেন।',
+    cabinNoteBn:
+      'সিঙ্গেল কেবিন ১ জন এবং ডাবল কেবিন ২ জন — আপনার গ্রুপ অনুযায়ী WhatsApp-এ আরামদায়ক প্রাইভেট কেবিন নিশ্চিত করা হবে।',
+    cancelFullRefundDays: 7,
   },
   /**
    * Editable Upcoming Trips / Availability

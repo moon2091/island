@@ -583,8 +583,9 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
                       </li>
                     ))}
                   </ul>
-                  <div className="mt-3.5 px-3 py-2 rounded-xl bg-white/10 border border-white/15 text-[11px] text-sand-200 leading-snug">
-                    {DHAKA_CABIN_PACKAGE.launch_meal_note}
+                  <div className="mt-3.5 px-3 py-2 rounded-xl bg-white/10 border border-white/15 text-[11px] text-sand-100 leading-snug space-y-1">
+                    <div>🛏️ <strong>কেবিন সুবিধা:</strong> সিঙ্গেল কেবিন ১ জন, ডাবল কেবিন ২ জন — আপনার গ্রুপ অনুযায়ী WhatsApp-এ আরামদায়ক কেবিন নিশ্চিত করা হবে।</div>
+                    <div className="text-sand-300">{DHAKA_CABIN_PACKAGE.launch_meal_note}</div>
                   </div>
                 </div>
               </div>
@@ -751,6 +752,190 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
                 </a>
               </div>
             </Tilt3DCard>
+          </div>
+        </div>
+
+        {/* 2.05 Full Clock-Time Journey Timeline (Warm, Clear, Zero Surprises) */}
+        <div id="journey-timeline" className="mb-10">
+          <div className="card-3d rounded-[30px] p-5 sm:p-7">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+              <div>
+                <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.2em] text-campfire">
+                  FULL JOURNEY TIMELINE • ঘড়ির সময় ধরে পুরো যাত্রা
+                </span>
+                <h3 className="font-serif text-xl sm:text-2xl font-extrabold text-nature-950 mt-0.5">
+                  ঢাকা থেকে ঢাকা পুরো যাত্রা, দ্বীপে ১ রাত ক্যাম্পিং
+                </h3>
+              </div>
+              <span className="text-xs font-semibold text-olive-800 bg-olive-100/80 px-3 py-1 rounded-full self-start sm:self-auto">
+                কোনো বিভ্রান্তি নেই • স্বচ্ছ সময়সূচি
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+              {[
+                {
+                  day: 'Day 0 • বৃহস্পতিবার',
+                  time: 'বিকেল ৫:৩০টা',
+                  title: 'ঢাকা সদরঘাট থেকে যাত্রা',
+                  desc: 'সদরঘাট থেকে চর মোন্তাজগামী লঞ্চ ছাড়ে। কেবিন বা ডেকে আরামদায়ক রাতের নদীভ্রমণ।',
+                },
+                {
+                  day: 'Day 1 • শুক্রবার',
+                  time: 'সকাল ~৭:৩০টা',
+                  title: 'চর মোন্তাজ → সোনারচর → চর হেয়ার',
+                  desc: 'লঞ্চঘাটে নেমে রিজার্ভ ট্রলারে সোনারচর হয়ে চর হেয়ার। সৈকত, BBQ, ক্যাম্পফায়ার ও দ্বীপে ১ রাত ক্যাম্পিং।',
+                },
+                {
+                  day: 'Day 2 • শনিবার',
+                  time: 'সকাল ১১:০০টা → বিকেল',
+                  title: 'চর মোন্তাজ ও ফিরতি লঞ্চ',
+                  desc: 'সূর্যোদয় ও নাস্তা শেষে ট্রলারে চর মোন্তাজ ফেরা এবং বিকেলের লঞ্চে ঢাকার উদ্দেশ্যে যাত্রা।',
+                },
+                {
+                  day: 'Day 3 • রবিবার',
+                  time: 'পরদিন সকাল',
+                  title: 'নিরাপদে ঢাকা পৌঁছানো',
+                  desc: 'সকালে ঢাকা সদরঘাটে অবতরণ—সুন্দর স্মৃতি ও নতুন প্রশান্তি নিয়ে বাড়ি ফেরা।',
+                },
+              ].map((step, i) => (
+                <div
+                  key={step.day}
+                  className="bg-white/90 rounded-2xl p-4 border border-sand-300/80 flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-2">
+                      <span className="text-[10px] font-extrabold uppercase tracking-wider text-campfire">
+                        {step.day}
+                      </span>
+                      <span className="w-6 h-6 rounded-full bg-olive-900 text-campfire-sunset text-[11px] font-black flex items-center justify-center shrink-0">
+                        {i + 1}
+                      </span>
+                    </div>
+                    <div className="inline-block px-2.5 py-0.5 rounded-full bg-sand-200/80 text-nature-950 text-[11px] font-extrabold mb-2">
+                      ⏰ {step.time}
+                    </div>
+                    <h4 className="font-extrabold text-sm text-nature-950 leading-snug">
+                      {step.title}
+                    </h4>
+                    <p className="text-xs text-stone-600 mt-1.5 leading-relaxed">
+                      {step.desc}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* 2.1 Booking, 50% Advance & Flexible Cancellation Policy (Warm & Transparent) */}
+        <div id="booking-policy" className="mb-12">
+          <div className="rounded-[30px] bg-gradient-to-br from-[#FBF6EE] via-[#F7EFE2] to-[#EFE4D1] border border-white/90 border-b-[5px] border-b-[#D5BFA0] shadow-[inset_0_2px_0_rgba(255,255,255,0.95),0_20px_42px_-16px_rgba(45,33,20,0.2)] p-5 sm:p-8">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+              <div>
+                <span className="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.2em] text-campfire">
+                  SIMPLE &amp; WORRY-FREE BOOKING • সহজ বুকিং ও নিশ্চিন্ত নীতিমালা
+                </span>
+                <h3 className="font-serif text-xl sm:text-3xl font-extrabold text-nature-950 mt-1">
+                  কত অ্যাডভান্স, কীভাবে দেবেন ও তারিখ পরিবর্তনের সুবিধা
+                </h3>
+              </div>
+              <span className="text-xs font-bold text-emerald-900 bg-emerald-100 border border-emerald-200 px-3.5 py-1.5 rounded-full self-start sm:self-auto">
+                কোনো লুকানো খরচ নেই • ১০০% স্বচ্ছ বুকিং
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {/* Step 1: 50% Advance + Balance */}
+              <div className="bg-white/90 rounded-2xl p-5 border border-sand-300 shadow-sm space-y-2.5">
+                <div className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-campfire">
+                  <span className="w-6 h-6 rounded-full bg-campfire text-white flex items-center justify-center text-[11px]">
+                    ১
+                  </span>
+                  <span>৫০% অ্যাডভান্সে সিট নিশ্চিত</span>
+                </div>
+                <p className="text-xs sm:text-sm text-stone-700 leading-relaxed">
+                  বুকিং নিশ্চিত করতে মাত্র <strong>৫০% অ্যাডভান্স</strong> দিলেই আপনার লঞ্চ ও ক্যাম্পিং সিট রিজার্ভ হয়ে যাবে:
+                </p>
+                <ul className="space-y-1.5 text-xs font-bold text-nature-950 bg-sand-50 p-3 rounded-xl border border-sand-200">
+                  <li>• ঢাকা লঞ্চ কেবিন: <span className="text-campfire">৳২,৪৫০</span> / জন</li>
+                  <li>• ঢাকা লঞ্চ ডেক: <span className="text-campfire">৳২,০০০</span> / জন</li>
+                  <li>• চর মোন্তাজ ইকো-ট্যুর: <span className="text-campfire">৳১,২৫০</span> / জন</li>
+                </ul>
+                <p className="text-xs text-stone-600 leading-relaxed">
+                  বাকি <strong>৫০%</strong> চর মোন্তাজে পৌঁছে সরাসরি আইয়ুব খানের হাতে পরিশোধ করবেন।
+                </p>
+              </div>
+
+              {/* Step 2: bKash Payment */}
+              <div className="bg-white/90 rounded-2xl p-5 border border-sand-300 shadow-sm space-y-2.5">
+                <div className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-olive-800">
+                  <span className="w-6 h-6 rounded-full bg-olive-800 text-white flex items-center justify-center text-[11px]">
+                    ২
+                  </span>
+                  <span>সহজ bKash পেমেন্ট</span>
+                </div>
+                <div className="p-3.5 rounded-xl bg-pink-50 border border-pink-200 space-y-1">
+                  <div className="text-[11px] font-extrabold uppercase tracking-wider text-pink-800">
+                    bKash (Personal)
+                  </div>
+                  <div className="text-lg font-black text-nature-950 tracking-wide">
+                    01719368178
+                  </div>
+                  <div className="text-xs font-bold text-stone-700">
+                    Aiub Khan (লোকাল গাইড)
+                  </div>
+                </div>
+                <p className="text-xs sm:text-sm text-stone-700 leading-relaxed">
+                  পেমেন্ট করার সময় <strong>রেফারেন্সে আপনার Invoice নম্বর</strong> লিখে দিন এবং WhatsApp-এ জানিয়ে দিন—আইয়ুব খান দ্রুত আপনার সিট ও কেবিন কনফার্ম করবেন।
+                </p>
+              </div>
+
+              {/* Step 3: Warm Cancellation & Weather Policy */}
+              <div className="bg-white/90 rounded-2xl p-5 border border-sand-300 shadow-sm space-y-2.5">
+                <div className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-emerald-800">
+                  <span className="w-6 h-6 rounded-full bg-emerald-700 text-white flex items-center justify-center text-[11px]">
+                    ৩
+                  </span>
+                  <span>নিশ্চিন্ত রিফান্ড ও ডেট পরিবর্তন</span>
+                </div>
+                <ul className="space-y-2 text-xs text-stone-700 leading-relaxed">
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                    <span>
+                      <strong>৭ দিন আগে বাতিল করলে:</strong> অ্যাডভান্সের <strong>১০০% সম্পূর্ণ রিফান্ড</strong> পাবেন।
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                    <span>
+                      <strong>৭ দিনের মধ্যে হলে:</strong> রিফান্ড না হলেও আপনার সুবিধামতো অন্য তারিখে <strong>১ বার সম্পূর্ণ ফ্রি ডেট পরিবর্তন</strong> করতে পারবেন।
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                    <span>
+                      <strong>আবহাওয়া বা জোয়ার-ভাটার কারণে ট্যুর বাতিল হলে:</strong> আপনি নিজের পছন্দমতো <strong>১০০% সম্পূর্ণ রিফান্ড অথবা ফ্রি ডেট পরিবর্তন</strong> বেছে নিতে পারবেন।
+                    </span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="mt-5 pt-4 border-t border-sand-300/80 flex flex-col sm:flex-row items-center justify-between gap-3">
+              <p className="text-xs sm:text-sm text-stone-700 font-semibold text-center sm:text-left">
+                সিঙ্গেল বা ডাবল কেবিন, গ্রুপ বুকিং বা যেকোনো প্রশ্নের জন্য নিশ্চিন্তে মেসেজ করুন—আমরা সবসময় পাশে আছি।
+              </p>
+              <a
+                href={whatsappCabinUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="px-5 py-2.5 btn-3d-whatsapp text-emerald-950 rounded-full font-black text-xs flex items-center gap-2 shrink-0"
+              >
+                <MessageCircle className="w-4 h-4 fill-emerald-950" />
+                <span>WhatsApp-এ কথা বলুন (+8801713880032)</span>
+              </a>
+            </div>
           </div>
         </div>
 

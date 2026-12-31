@@ -32,6 +32,7 @@ import {
 } from 'lucide-react';
 import {
   WINTER_ECO_TOUR,
+  DHAKA_ALL_INCLUSIVE_PACKAGE,
   DHAKA_CABIN_PACKAGE,
   DHAKA_DECK_PACKAGE,
   WOODEN_COTTAGE_ADDON,
@@ -167,9 +168,14 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
     currency === 'USD' ? `$${Math.round(bdt / 118)}` : `৳${bdt.toLocaleString()}`;
 
   const formattedPrice = formatMoney(WINTER_ECO_TOUR.price);
+  const formattedAllInclusivePrice = formatMoney(DHAKA_ALL_INCLUSIVE_PACKAGE.price);
   const formattedCabinPrice = formatMoney(DHAKA_CABIN_PACKAGE.price);
   const formattedDeckPrice = formatMoney(DHAKA_DECK_PACKAGE.price);
   const formattedCottagePrice = formatMoney(WOODEN_COTTAGE_ADDON.pricePerNight);
+
+  const whatsappAllInclusiveUrl = `https://wa.me/8801713880032?text=${encodeURIComponent(
+    `আসসালামু আলাইকুম Island Camping BD! আমি ঢাকা – চরমোন্তাজ – চর হেয়ার – ঢাকা (সবকিছু অন্তর্ভুক্ত — ৬,২০০ টাকা, লঞ্চ কেবিন + লঞ্চ ও দ্বীপের সব খাবার) প্যাকেজটি বুক করতে চাই।`
+  )}`;
 
   const whatsappCharMontazUrl = `https://wa.me/8801713880032?text=${encodeURIComponent(
     `আসসালামু আলাইকুম Island Camping BD! আমি চরমোন্তাজ – সোনারচর – চর হেয়ার (২ দিন ১ রাত — ২,৫০০ টাকা) প্যাকেজটি সম্পর্কে জানতে ও বুক করতে চাই।`
@@ -208,7 +214,7 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
                   ঢাকা ও চরমোন্তাজ থেকে সোনারচর ও চর হেয়ার আইল্যান্ড ক্যাম্পিং! 🏕️✨
                 </h1>
                 <p className="text-xs sm:text-sm text-stone-600 font-semibold mt-1.5 leading-relaxed">
-                  ঢাকা লঞ্চ কেবিন ({formattedCabinPrice}) &bull; লঞ্চ ডেক ({formattedDeckPrice}) &bull; চরমোন্তাজ থেকে ({formattedPrice}) &bull; কাঠের কটেজ (+{formattedCottagePrice}/রাত)
+                  সবকিছু অন্তর্ভুক্ত ({formattedAllInclusivePrice}) &bull; ঢাকা লঞ্চ কেবিন ({formattedCabinPrice}) &bull; লঞ্চ ডেক ({formattedDeckPrice}) &bull; চরমোন্তাজ থেকে ({formattedPrice}) &bull; কাঠের কটেজ (+{formattedCottagePrice}/রাত)
                 </p>
               </div>
 
@@ -252,7 +258,7 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
                       {formattedPrice}
                     </div>
                     <div className="text-[9px] font-bold text-white/90 mt-1">
-                      Dhaka: {formattedDeckPrice}–{formattedCabinPrice}
+                      Dhaka: {formattedDeckPrice}–{formattedAllInclusivePrice}
                     </div>
                   </div>
                   <div className="w-full h-4 flex items-center justify-center gap-[2px] opacity-85" aria-hidden="true">
@@ -504,15 +510,15 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
           </div>
         </div>
 
-        {/* 2. Three Official Evergreen Packages Grid */}
+        {/* 2. Four Official Evergreen Packages Grid */}
         <div className="mb-10 space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
             <div>
               <span className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-campfire">
-                Official Tour Packages • আমাদের ৩টি অফিসিয়াল প্যাকেজ
+                Official Tour Packages • আমাদের অফিসিয়াল প্যাকেজসমূহ
               </span>
               <h2 className="font-serif text-2xl sm:text-3xl font-extrabold text-nature-950 mt-1">
-                সকল ট্যুর প্যাকেজ এক নজরে (All 3 Tour Packages)
+                সকল ট্যুর প্যাকেজ এক নজরে (All 4 Tour Packages)
               </h2>
             </div>
             <span className="text-xs text-stone-600 font-semibold">
@@ -538,25 +544,24 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
             ))}
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-7 items-stretch">
-            {/* Package 1 (Featured): ৳4,900 Dhaka – Char Montaz – Char Hare – Dhaka (Launch Cabin) */}
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
+            {/* Package 1 (Flagship All-Inclusive): ৳6,200 Everything Included */}
             <Tilt3DCard
               maxTilt={5}
-              className="card-3d-olive text-white rounded-[28px] overflow-hidden flex flex-col justify-between ring-2 ring-campfire/80"
+              className="card-3d-olive text-white rounded-[28px] overflow-hidden flex flex-col justify-between ring-2 ring-campfire"
             >
               <div>
-                {/* 2D Illustrated Header */}
                 <div className="relative h-44 w-full overflow-hidden bg-olive-900">
                   <img
                     src="/images/packages/pkg-dhaka-cabin.jpg"
-                    alt="কেবিনসহ লঞ্চ — ঢাকা থেকে চর হেয়ার প্যাকেজ"
+                    alt="সবকিছু অন্তর্ভুক্ত — ঢাকা থেকে চর হেয়ার অল-ইনক্লুসিভ প্যাকেজ"
                     className="w-full h-full object-cover"
                     loading="lazy"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#232B19] via-[#232B19]/25 to-transparent" />
                   <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
-                    <span className="px-3 py-1 rounded-full bg-campfire text-white text-[10px] font-extrabold uppercase tracking-[0.14em] shadow-md">
-                      Package 1 &bull; কেবিনসহ লঞ্চ
+                    <span className="px-3 py-1 rounded-full bg-campfire text-white text-[10px] font-extrabold uppercase tracking-[0.12em] shadow-md">
+                      ⭐ Everything Included
                     </span>
                     <span className="px-2.5 py-0.5 rounded-full bg-black/50 backdrop-blur-sm text-sand-100 text-[11px] font-bold">
                       ২ দিন ১ রাত
@@ -564,19 +569,19 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
                   </div>
                 </div>
 
-                <div className="p-5 sm:p-6 pb-0">
-                  <h3 className="font-serif text-lg sm:text-xl font-extrabold text-white leading-snug">
-                    {DHAKA_CABIN_PACKAGE.title}
+                <div className="p-5 pb-0">
+                  <h3 className="font-serif text-lg font-extrabold text-white leading-snug">
+                    {DHAKA_ALL_INCLUSIVE_PACKAGE.title}
                   </h3>
                   <p className="text-[11px] text-campfire-sunset mt-1.5 font-semibold leading-snug">
-                    🚤 {DHAKA_CABIN_PACKAGE.schedule_note}
+                    ✨ {DHAKA_ALL_INCLUSIVE_PACKAGE.schedule_note}
                   </p>
                   <div className="mt-3 flex items-baseline gap-1.5">
-                    <span className="text-3xl font-black text-campfire-sunset">{formattedCabinPrice}</span>
+                    <span className="text-3xl font-black text-campfire-sunset">{formattedAllInclusivePrice}</span>
                     <span className="text-xs font-semibold text-sand-200">/ প্রতি জন</span>
                   </div>
-                  <ul className="mt-4 space-y-2.5">
-                    {DHAKA_CABIN_PACKAGE.inclusions.map((inc) => (
+                  <ul className="mt-4 space-y-2">
+                    {DHAKA_ALL_INCLUSIVE_PACKAGE.inclusions.map((inc) => (
                       <li key={inc} className="flex items-start gap-2 text-xs text-sand-100 font-medium leading-snug">
                         <CheckCircle2 className="w-4 h-4 text-[#5CE68B] shrink-0 mt-0.5" />
                         <span>{inc}</span>
@@ -584,12 +589,85 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
                     ))}
                   </ul>
                   <div className="mt-3.5 px-3 py-2 rounded-xl bg-white/10 border border-white/15 text-[11px] text-sand-100 leading-snug space-y-1">
-                    <div>🛏️ <strong>কেবিন সুবিধা:</strong> সিঙ্গেল কেবিন ১ জন, ডাবল কেবিন ২ জন — আপনার গ্রুপ অনুযায়ী WhatsApp-এ আরামদায়ক কেবিন নিশ্চিত করা হবে।</div>
-                    <div className="text-sand-300">{DHAKA_CABIN_PACKAGE.launch_meal_note}</div>
+                    <div>🛏️ <strong>কেবিন সুবিধা:</strong> সিঙ্গেল কেবিন ১ জন, ডাবল কেবিন ২ জন — গ্রুপ অনুযায়ী WhatsApp-এ নিশ্চিত করা হবে।</div>
+                    <div className="text-campfire-sunset font-semibold">{DHAKA_ALL_INCLUSIVE_PACKAGE.launch_meal_note}</div>
                   </div>
                 </div>
               </div>
-              <div className="p-5 sm:p-6 pt-5 mt-4 border-t border-white/15 flex flex-col gap-2.5">
+              <div className="p-5 pt-4 mt-4 border-t border-white/15 flex flex-col gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    trackEvent('book_tour_click', { source: 'package_6200_all_inclusive_card', value: 6200, currency: 'BDT' });
+                    onBookTour('dhaka_all_inclusive', false);
+                  }}
+                  className="w-full py-3 px-4 btn-3d-terracotta text-white rounded-full font-extrabold text-xs sm:text-sm flex items-center justify-center"
+                >
+                  <span>Book Online ({formattedAllInclusivePrice})</span>
+                </button>
+                <a
+                  href={whatsappAllInclusiveUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="w-full py-2.5 px-4 btn-3d-whatsapp text-emerald-950 rounded-full font-black text-xs flex items-center justify-center gap-1.5"
+                >
+                  <MessageCircle className="w-4 h-4 fill-emerald-950" />
+                  <span>WhatsApp Query (+8801713880032)</span>
+                </a>
+              </div>
+            </Tilt3DCard>
+
+            {/* Package 2: ৳4,900 Dhaka – Char Montaz – Char Hare – Dhaka (Launch Cabin, No Launch Meals) */}
+            <Tilt3DCard
+              maxTilt={5}
+              className="card-3d rounded-[28px] overflow-hidden flex flex-col justify-between"
+            >
+              <div>
+                {/* 2D Illustrated Header */}
+                <div className="relative h-44 w-full overflow-hidden bg-sand-200">
+                  <img
+                    src="/images/packages/pkg-dhaka-cabin.jpg"
+                    alt="কেবিনসহ লঞ্চ — ঢাকা থেকে চর হেয়ার প্যাকেজ"
+                    className="w-full h-full object-cover"
+                    loading="lazy"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#FCF8F1] via-transparent to-transparent" />
+                  <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                    <span className="px-3 py-1 rounded-full bg-olive-900 text-white text-[10px] font-extrabold uppercase tracking-[0.12em] shadow-sm">
+                      কেবিনসহ লঞ্চ
+                    </span>
+                    <span className="px-2.5 py-0.5 rounded-full bg-sand-50/90 text-nature-950 text-[11px] font-bold shadow-sm">
+                      ২ দিন ১ রাত
+                    </span>
+                  </div>
+                </div>
+
+                <div className="p-5 pb-0">
+                  <h3 className="font-serif text-lg font-extrabold text-nature-950 leading-snug">
+                    {DHAKA_CABIN_PACKAGE.title}
+                  </h3>
+                  <p className="text-[11px] text-olive-700 mt-1.5 font-semibold leading-snug">
+                    🚤 {DHAKA_CABIN_PACKAGE.schedule_note}
+                  </p>
+                  <div className="mt-3 flex items-baseline gap-1.5">
+                    <span className="text-3xl font-black text-nature-950">{formattedCabinPrice}</span>
+                    <span className="text-xs font-semibold text-stone-500">/ প্রতি জন</span>
+                  </div>
+                  <ul className="mt-4 space-y-2">
+                    {DHAKA_CABIN_PACKAGE.inclusions.map((inc) => (
+                      <li key={inc} className="flex items-start gap-2 text-xs text-stone-700 font-medium leading-snug">
+                        <CheckCircle2 className="w-4 h-4 text-olive-700 shrink-0 mt-0.5" />
+                        <span>{inc}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-3.5 px-3 py-2 rounded-xl bg-sand-200/70 border border-sand-300 text-[11px] text-stone-700 leading-snug space-y-1">
+                    <div>🛏️ <strong>কেবিন সুবিধা:</strong> সিঙ্গেল কেবিন ১ জন, ডাবল কেবিন ২ জন — গ্রুপ অনুযায়ী WhatsApp-এ নিশ্চিত করা হবে।</div>
+                    <div className="text-stone-600">{DHAKA_CABIN_PACKAGE.launch_meal_note}</div>
+                  </div>
+                </div>
+              </div>
+              <div className="p-5 pt-4 mt-4 border-t border-sand-200 flex flex-col gap-2.5">
                 <button
                   type="button"
                   onClick={() => {
@@ -604,9 +682,9 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
                   href={whatsappCabinUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="w-full py-2.5 px-4 btn-3d-whatsapp text-emerald-950 rounded-full font-black text-xs flex items-center justify-center gap-1.5"
+                  className="w-full py-2.5 px-4 btn-3d-ivory text-emerald-950 rounded-full font-extrabold text-xs flex items-center justify-center gap-1.5"
                 >
-                  <MessageCircle className="w-4 h-4 fill-emerald-950" />
+                  <MessageCircle className="w-4 h-4 fill-[#25D366] text-[#25D366]" />
                   <span>WhatsApp Query (+8801713880032)</span>
                 </a>
               </div>
@@ -846,24 +924,24 @@ export function WinterEcoTour({ currency = 'BDT', onBookTour }) {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-              {/* Step 1: 50% Advance + Balance */}
+              {/* Step 1: ৳2,000 Advance Token Money + Balance */}
               <div className="bg-white/90 rounded-2xl p-5 border border-sand-300 shadow-sm space-y-2.5">
                 <div className="inline-flex items-center gap-2 text-xs font-black uppercase tracking-wider text-campfire">
                   <span className="w-6 h-6 rounded-full bg-campfire text-white flex items-center justify-center text-[11px]">
                     ১
                   </span>
-                  <span>৫০% অ্যাডভান্সে সিট নিশ্চিত</span>
+                  <span>৳২,০০০ টোকেন মানিতে সিট নিশ্চিত</span>
                 </div>
                 <p className="text-xs sm:text-sm text-stone-700 leading-relaxed">
-                  বুকিং নিশ্চিত করতে মাত্র <strong>৫০% অ্যাডভান্স</strong> দিলেই আপনার লঞ্চ ও ক্যাম্পিং সিট রিজার্ভ হয়ে যাবে:
+                  যেকোনো প্যাকেজে আপনার সিট ও লঞ্চ বুকিং নিশ্চিত করতে মাত্র <strong>৳২,০০০ টাকা (প্রতি জন) টোকেন মানি</strong> অ্যাডভান্স দিলেই হবে:
                 </p>
                 <ul className="space-y-1.5 text-xs font-bold text-nature-950 bg-sand-50 p-3 rounded-xl border border-sand-200">
-                  <li>• ঢাকা লঞ্চ কেবিন: <span className="text-campfire">৳২,৪৫০</span> / জন</li>
-                  <li>• ঢাকা লঞ্চ ডেক: <span className="text-campfire">৳২,০০০</span> / জন</li>
-                  <li>• চর মোন্তাজ ইকো-ট্যুর: <span className="text-campfire">৳১,২৫০</span> / জন</li>
+                  <li>• বুকিং অ্যাডভান্স (Token Money): <span className="text-campfire">৳২,০০০</span> / জন</li>
+                  <li>• সবকিছু অন্তর্ভুক্ত (৳৬,২০০) → বাকি ৳৪,২০০</li>
+                  <li>• কেবিন (৳৪,৯০০) / ডেক (৳৪,০০০) / চর মোন্তাজ (৳২,৫০০)</li>
                 </ul>
                 <p className="text-xs text-stone-600 leading-relaxed">
-                  বাকি <strong>৫০%</strong> চর মোন্তাজে পৌঁছে সরাসরি আইয়ুব খানের হাতে পরিশোধ করবেন।
+                  বাকি টাকা চর মোন্তাজে পৌঁছে সরাসরি আইয়ুব খানের হাতে পরিশোধ করবেন।
                 </p>
               </div>
 

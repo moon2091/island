@@ -126,11 +126,11 @@ export function App() {
     setSelectedCategory('All Camps');
   };
 
-  const handleOpenWinterBooking = (initialPackageId = 'dhaka_cabin', initialWithCottage = false) => {
+  const handleOpenWinterBooking = (initialPackageId = 'dhaka_all_inclusive', initialWithCottage = false) => {
     const charHareCamp =
       campsites.find((c) => c.slug === 'char-hare-mysterious-island') ||
       SEED_CAMPSITES[0];
-    const pkgId = typeof initialPackageId === 'string' ? initialPackageId : 'dhaka_cabin';
+    const pkgId = typeof initialPackageId === 'string' ? initialPackageId : 'dhaka_all_inclusive';
     const withCottage = typeof initialWithCottage === 'boolean' ? initialWithCottage : false;
     setBookingPayload({
       campsite: charHareCamp,

@@ -34,6 +34,7 @@ export const SITE_CONFIG = {
   },
   pricing: {
     usdRate: 118,
+    dhakaAllInclusiveBdt: 6200,
     dhakaCabinBdt: 4900,
     dhakaDeckBdt: 4000,
     charMontazBdt: 2500,
@@ -41,16 +42,13 @@ export const SITE_CONFIG = {
     woodenCottageMaxGuests: 3,
     standardDurationBn: '২ দিন ১ রাত',
     standardDurationEn: '2 Days / 1 Night',
-    advancePercent: 50,
-    dhakaCabinAdvanceBdt: 2450,
-    dhakaDeckAdvanceBdt: 2000,
-    charMontazAdvanceBdt: 1250,
+    tokenMoneyPerPersonBdt: 2000,
   },
   bookingPolicy: {
-    advancePercent: 50,
+    tokenMoneyPerPersonBdt: 2000,
     bkashNumber: '01719368178',
     bkashLabel: 'bKash (Personal): 01719368178 — Aiub Khan',
-    balanceNoteBn: 'বাকি ৫০% চর মোন্তাজে পৌঁছে সরাসরি আইয়ুব খানের হাতে পরিশোধ করবেন।',
+    balanceNoteBn: 'বাকি টাকা চর মোন্তাজে পৌঁছে সরাসরি আইয়ুব খানের হাতে পরিশোধ করবেন।',
     cabinNoteBn:
       'সিঙ্গেল কেবিন ১ জন এবং ডাবল কেবিন ২ জন — আপনার গ্রুপ অনুযায়ী WhatsApp-এ আরামদায়ক প্রাইভেট কেবিন নিশ্চিত করা হবে।',
     cancelFullRefundDays: 7,

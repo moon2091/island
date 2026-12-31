@@ -61,7 +61,7 @@ export function BookingModal({
   const [tourDate, setTourDate] = useState(
     checkIn || new Date(Date.now() + 86400000).toISOString().split('T')[0]
   );
-  const [selectedPkgId, setSelectedPkgId] = useState(initialPackageId || 'dhaka_cabin');
+  const [selectedPkgId, setSelectedPkgId] = useState(initialPackageId || 'dhaka_all_inclusive');
   const [guestSelection, setGuestSelection] = useState(() => {
     const n = Number(guests) || 2;
     return n >= 10 ? '10+' : String(Math.max(1, n));
@@ -76,7 +76,7 @@ export function BookingModal({
   const packageSubtotalBdt = guestCountNum * activePackage.price;
   const cottageSubtotalBdt = cottageCount * WOODEN_COTTAGE_ADDON.pricePerNight;
   const grandTotalBdt = packageSubtotalBdt + cottageSubtotalBdt;
-  const advanceAmountBdt = Math.round(grandTotalBdt / 2);
+  const advanceAmountBdt = Math.min(grandTotalBdt, guestCountNum * 2000);
   const balanceAmountBdt = grandTotalBdt - advanceAmountBdt;
 
   const formatPrice = (amount) => {
@@ -222,9 +222,9 @@ Island Camping Bangladesh-এ আপনার বুকিং রিকোয়ে
 👥 অতিথি সংখ্যা: ${guestSelection} জন (৳${activePackage.price.toLocaleString()} × ${guestCountNum} = ৳${packageSubtotalBdt.toLocaleString()})
 ${cottageLineBn}
 💰 মোট বিল: ৳${grandTotalBdt.toLocaleString()}
-💳 ৫০% অ্যাডভান্স (সিট কনফার্মের জন্য): ৳${advanceAmountBdt.toLocaleString()}
+💳 বুকিং টোকেন মানি (৳২,০০০/জন অ্যাডভান্স): ৳${advanceAmountBdt.toLocaleString()}
 📱 bKash (Personal): 01719368178 — Aiub Khan (রেফারেন্স: ${invoiceId || 'ICB-XXXXXX'})
-💵 বাকি ৫০% (৳${balanceAmountBdt.toLocaleString()}): চর মোন্তাজে পৌঁছে সরাসরি আইয়ুব খানের হাতে
+💵 বাকি টাকা (৳${balanceAmountBdt.toLocaleString()}): চর মোন্তাজে পৌঁছে সরাসরি আইয়ুব খানের হাতে
 
 📌 নিশ্চিন্ত নীতিমালা ও তথ্য:
 • ৭ দিন আগে বাতিল করলে ১০০% রিফান্ড; ৭ দিনের মধ্যে ১ বার ফ্রি ডেট পরিবর্তন; আবহাওয়ার কারণে বাতিল হলে সম্পূর্ণ রিফান্ড বা ফ্রি ডেট পরিবর্তন।
@@ -501,10 +501,10 @@ ${cottageLineBn}
                   </div>
                   <div className="text-right">
                     <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-[11px] font-extrabold border border-emerald-200 inline-block">
-                      ৫০% অ্যাডভান্স: {formatPrice(advanceAmountBdt)}
+                      বুকিং টোকেন মানি: {formatPrice(advanceAmountBdt)}
                     </span>
                     <div className="text-[10px] text-stone-600 font-semibold mt-1">
-                      বাকি ৫০% চর মোন্তাজে পৌঁছে দেবেন
+                      ৳২,০০০/জন অ্যাডভান্স • বাকি চর মোন্তাজে
                     </div>
                   </div>
                 </div>
@@ -607,12 +607,12 @@ ${cottageLineBn}
               </div>
               <div className="pt-1 bg-pink-50/90 border border-pink-200 rounded-xl p-3 space-y-1">
                 <div className="flex justify-between font-extrabold text-pink-900">
-                  <span>৫০% অ্যাডভান্স (সিট কনফার্ম)</span>
+                  <span>বুকিং টোকেন মানি (৳২,০০০/জন অ্যাডভান্স)</span>
                   <span>{formatPrice(advanceAmountBdt)}</span>
                 </div>
                 <div className="text-[11px] text-stone-700 leading-snug">
                   <strong>bKash (Personal): 01719368178 — Aiub Khan</strong><br />
-                  রেফারেন্সে লিখুন: <strong className="text-campfire">{invoiceId}</strong> &bull; বাকি ৫০% ({formatPrice(balanceAmountBdt)}) চর মোন্তাজে পৌঁছে দেবেন।
+                  রেফারেন্সে লিখুন: <strong className="text-campfire">{invoiceId}</strong> &bull; বাকি টাকা ({formatPrice(balanceAmountBdt)}) চর মোন্তাজে পৌঁছে দেবেন।
                 </div>
               </div>
             </div>

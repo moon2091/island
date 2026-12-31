@@ -89,7 +89,7 @@ export async function downloadBookingInvoicePdf({
   const pkgTotal = guests * packagePrice;
   const cottageTotal = cottageCount * cottagePricePerNight;
   const grandTotal = pkgTotal + cottageTotal;
-  const advanceAmount = Math.round(grandTotal / 2);
+  const advanceAmount = Math.min(grandTotal, guests * 2000);
   const balanceAmount = grandTotal - advanceAmount;
   const issueDate = new Date().toLocaleDateString('en-GB', {
     day: '2-digit',
@@ -283,13 +283,13 @@ export async function downloadBookingInvoicePdf({
 
   ctx.fillStyle = '#1F2B22';
   ctx.font = '800 18px "Plus Jakarta Sans", sans-serif';
-  ctx.fillText(`50% ADVANCE: ৳${advanceAmount.toLocaleString()}  |  BALANCE: ৳${balanceAmount.toLocaleString()}`, 100, y + 40);
+  ctx.fillText(`TOKEN ADVANCE: ৳${advanceAmount.toLocaleString()}  |  BALANCE: ৳${balanceAmount.toLocaleString()}`, 100, y + 40);
 
   ctx.fillStyle = '#2D423A';
   ctx.font = '600 17px "Hind Siliguri", "Plus Jakarta Sans", sans-serif';
   wrapText(
     ctx,
-    `bKash (Personal): 01719368178 — Aiub Khan (Ref: ${invoiceId})। বাকি ৫০% চর মোন্তাজে পৌঁছে আইয়ুব খানের হাতে পরিশোধ করবেন।`,
+    `bKash (Personal): 01719368178 — Aiub Khan (Ref: ${invoiceId})। ৳২,০০০/জন টোকেন মানি অ্যাডভান্স, বাকি টাকা চর মোন্তাজে পৌঁছে দেবেন।`,
     100,
     y + 72,
     480,
